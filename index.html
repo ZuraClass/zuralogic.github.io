@@ -1002,7 +1002,7 @@
             <option value="learn">Belajar / pelatihan</option>
             <option value="training">Pelatihan UMKM / kerja sama institusi</option>
             <option value="setup">Setup / customization template</option>
-            <option value="other">Belum yakin, mau diskusi</option>
+            <option value="other" selected>Belum yakin, mau diskusi</option>
           </select>
         </div>
         <div><label class="block text-xs font-extrabold uppercase text-slate-500 mb-1" for="cfBusiness"><span data-en="Business / organization (optional)">Bisnis / organisasi (opsional)</span></label><input id="cfBusiness" autocomplete="organization" maxlength="100" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-600"></div><div class="zl-lead-fields"><div><label class="block text-xs font-extrabold uppercase text-slate-500 mb-1" for="cfStage"><span data-en="Project stage (optional)">Tahap proyek (opsional)</span></label><select id="cfStage" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-600"><option value="" data-en="Select if relevant">Pilih jika sesuai</option><option value="explore" data-en="Exploring requirements">Eksplorasi kebutuhan</option><option value="plan" data-en="Planning a project">Sudah ada rencana</option><option value="ready" data-en="Ready to discuss a quote">Siap membahas penawaran</option></select></div><div><label class="block text-xs font-extrabold uppercase text-slate-500 mb-1" for="cfTimeline"><span data-en="Target timeline (optional)">Target waktu (opsional)</span></label><select id="cfTimeline" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-600"><option value="" data-en="Not decided">Belum ditentukan</option><option value="soon" data-en="As soon as practical">Sesegera mungkin</option><option value="month" data-en="Within 1 month">Dalam 1 bulan</option><option value="quarter" data-en="Within 1–3 months">Dalam 1–3 bulan</option><option value="flexible" data-en="Flexible">Fleksibel</option></select></div></div>
@@ -1764,6 +1764,7 @@ window.addEventListener('DOMContentLoaded', () => {
   applyLang();       // juga memanggil renderDynamic()
   const leadType=window.zlLead&&window.zlLead.prefill(location.search);
   if(leadType){$('#cfType').value=leadType;updateLeadHint();}
+  if(leadType && location.hash === "#contact") requestAnimationFrame(() => $("#contact").scrollIntoView({behavior:"auto",block:"start"}));
   initHeroDemo();
   loadChannel();
   loadHomeProducts();
