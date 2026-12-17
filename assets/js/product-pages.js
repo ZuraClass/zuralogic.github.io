@@ -41,7 +41,7 @@
  function build(p,all,shell,lang='id'){
   const locale=root.ZLLocale;if(!locale)throw Error('Locale renderer missing');const paired=locale.complete(p);if(lang==='en'&&!paired)throw Error('English translation incomplete');
   const localized=locale.localProduct(p,lang),localizedAll=all.map(q=>locale.localProduct(q,lang));
-  const routes=[...locale.core,...all.filter(q=>published(q)&&locale.complete(q)).map(href)];
+  const routes=[...locale.core,...locale.editorial,...all.filter(q=>published(q)&&locale.complete(q)).map(href)];
   return locale.variant(buildRaw(localized,localizedAll,shell),href(p),lang,{title:localized.title+' | Zuralogic',description:clean(localized.description||localized.title).slice(0,155),breadcrumb:localized.title},routes,paired);
  }
  function manifest(list){if(list.some(p=>p&&p.published!==false&&!published(p)))throw Error('Published products require a valid unique slug, title and ID');const base=list.filter(published);if(new Set(base.map(x=>x.slug)).size!==base.length)throw Error('Duplicate product slug');const pages=base.flatMap(p=>[{id:String(p.id),slug:p.slug,lang:'id',path:path(p),url:origin+href(p)},...(root.ZLLocale.complete(p)?[{id:String(p.id),slug:p.slug,lang:'en',path:'en/'+path(p),url:origin+'/en'+href(p)}]:[])]);if(new Set(pages.map(x=>x.path)).size!==pages.length)throw Error('Duplicate product slug');return {pages};}
