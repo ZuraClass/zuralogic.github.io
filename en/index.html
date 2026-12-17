@@ -63,11 +63,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- Versi dipatok supaya ikon brand (instagram, youtube, facebook) tetap tersedia -->
   <script defer src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
-  <script defer src="/assets/js/home/icons.js?v=1"></script>
-  <script defer src="/assets/js/home/studio.js?v=2"></script>
+  <script defer src="/assets/js/home/icons.js?v=2"></script>
+  <script defer src="/assets/js/home/studio.js?v=3"></script>
 
   <script>
-    tailwind.config = {
+    if(window.tailwind) tailwind.config = {
       theme: { extend: {
         fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'] },
         colors: { zura: { navy: '#0A1931', deep: '#152A4A', blue: '#2563EB', light: '#EFF6FF', ice: '#DBEAFE' } }
@@ -290,19 +290,20 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/zl-tokens.css" />
-  <link rel="stylesheet" href="/assets/css/zl-studio.css?v=studio-2" />
+  <link rel="stylesheet" href="/assets/css/zl-studio.css?v=studio-3" />
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zuralogic.com/#organization","name":"Zuralogic","url":"https://zuralogic.com/","logo":{"@type":"ImageObject","url":"https://zuralogic.com/contents/imgheader.png","width":1330,"height":264},"description":"Studio teknologi dan produk digital berbasis di Indonesia yang menawarkan pembuatan website, redesign website, sistem bisnis custom, aplikasi siap pakai, dan edukasi.","sameAs":["https://www.youtube.com/@zuraclass","https://www.instagram.com/zuralogic/","https://www.tiktok.com/@zuralogic","https://www.threads.com/@zuralogic","https://www.facebook.com/zuraclass"]},{"@type":"WebSite","@id":"https://zuralogic.com/#website","url":"https://zuralogic.com/","name":"Zuralogic","publisher":{"@id":"https://zuralogic.com/#organization"},"inLanguage":["id","en"]},{"@type":"WebPage","@id":"https://zuralogic.com/en/#webpage","url":"https://zuralogic.com/en/","name":"Website Development, Business Apps & Automation | Zuralogic","description":"Zuralogic is an Indonesia-based technology studio offering professional websites, website redesign, ready-to-use apps, custom business systems and automation.","isPartOf":{"@id":"https://zuralogic.com/#website"},"about":{"@id":"https://zuralogic.com/#organization"},"inLanguage":"en"},{"@type":"Service","@id":"https://zuralogic.com/services/website-development/#service","name":"Website development","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/website-development/"},{"@type":"Service","@id":"https://zuralogic.com/services/website-redesign/#service","name":"Website redesign","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/website-redesign/"},{"@type":"Service","@id":"https://zuralogic.com/services/business-systems/#service","name":"Custom business systems","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/business-systems/"},{"@type":"Service","@id":"https://zuralogic.com/services/automation/#service","name":"Business automation","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/automation/"}]}</script>
-  <link rel="stylesheet" href="/assets/css/zl-header.css?v=1">
-  <script defer src="/assets/js/header.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/css/zl-header.css?v=2">
+  <script defer src="/assets/js/header.js?v=2"></script>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
-  <script defer src="/assets/js/footer.js?v=1"></script>
+  <script defer src="/assets/js/footer.js?v=2"></script>
   <link rel="stylesheet" href="/assets/css/zl-leads.css?v=1">
   <script defer src="/assets/js/leads.js?v=1"></script>
-<script src="/assets/js/locale.js?v=1"></script>
+<script src="/assets/js/locale.js?v=3"></script>
 <link rel="alternate" hreflang="id" href="https://zuralogic.com/">
 <link rel="alternate" hreflang="en" href="https://zuralogic.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://zuralogic.com/">
+<noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>
 </head>
 
 <body class="studio-home text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
@@ -939,7 +940,7 @@
        ===================================================================== -->
   <footer class="zl-site-footer">
   <div class="zl-footer-inner">
-    <div><a class="zl-brand" href="/en/" aria-label="Zuralogic"><img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic"  /></a>
+    <div><a class="zl-brand" href="/en/" aria-label="Zuralogic"><img loading="lazy" src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic"  /></a>
       <p class="zl-footer-copy"><strong data-footer-id="Teknologi yang bekerja untuk bisnis Anda." data-footer-en="Technology that works for your business.">Technology that works for your business.</strong><span data-footer-id="Tampil lebih profesional, sederhanakan operasional, dan buka peluang pertumbuhan dengan website, aplikasi, serta otomasi yang sesuai kebutuhan bisnis Anda." data-footer-en="Build a stronger digital presence, simplify your operations, and create room to grow with websites, apps, and automation built around your needs.">Build a stronger digital presence, simplify your operations, and create room to grow with websites, apps, and automation built around your needs.</span></p>
     </div>
     <div><h2 data-footer-id="Jelajahi" data-footer-en="Explore">Explore</h2>
@@ -1459,7 +1460,7 @@ function renderChannel() {
   else if (c.views != null) stats.push([fmtN(c.views), t('Total tayangan', 'Total views'), 'eye']);
   box.innerHTML = `
     <div class="flex items-center gap-4 min-w-0">
-      ${c.thumbnail ? `<img src="${esc(c.thumbnail)}" alt="${esc(name)}" referrerpolicy="no-referrer" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-white shadow-xl shrink-0" />`
+      ${c.thumbnail ? `<img src="${esc(c.thumbnail)}" alt="${esc(name)}" loading="lazy" decoding="async" width="96" height="96" referrerpolicy="no-referrer" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-white shadow-xl shrink-0" />`
         : `<span class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-zura-navy to-blue-600 text-white grid place-items-center shrink-0 shadow-xl"><i data-lucide="youtube" class="w-9 h-9"></i></span>`}
       <div class="min-w-0">
         <div class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">${t('Channel YouTube', 'YouTube channel')}</div>
