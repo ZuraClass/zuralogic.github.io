@@ -16,7 +16,7 @@ async function request(path,{method='GET',body,raw=false}={}){
 }
 const ref=()=>'/git/ref/heads/'+encodeURIComponent(branch);
 const read=(p,sha)=>request('/contents/'+p.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(sha),{raw:true});
-function setBusy(on){busy=on;$('editorFields').disabled=on;$('newArticle').disabled=on;$('connect').disabled=on;$('disconnect').disabled=on;$('articleList').querySelectorAll('button').forEach(b=>b.disabled=on);}
+function setBusy(on){busy=on;$('editorFields').disabled=on;$('newArticle').disabled=on;$('connect').disabled=on||!!token;$('disconnect').disabled=on;$('articleList').querySelectorAll('button').forEach(b=>b.disabled=on);}
 async function load(){
  const head=(await request(ref())).object.sha;
  const [raw,home,xml,prod]=await Promise.all(['data/insights.json','index.html','sitemap.xml','data/products.json'].map(p=>read(p,head)));
@@ -40,7 +40,7 @@ function select(a){
 }
 function group(parent,title,remove){const box=make('div',undefined,'cms-group'),row=make('div',undefined,'cms-row');row.append(make('strong',title));if(remove){const button=make('button','Hapus','secondary');button.type='button';button.addEventListener('click',remove);row.append(button);}box.append(row);parent.append(box);return box;}
 function renderCover(){
- const choices=[...new Set([...initialCovers,...snapshot.data.articles.map(a=>a.visual.cover),draft.visual.cover])];
+ const choices=[...new Set([...initialCovers,...snapshot.data.articles.map(a=>a.visual.cover),draft.visual.cover,...(upload?[upload.path]:[])])];
  const el=$('cover');el.replaceChildren();choices.forEach(p=>{const o=make('option',p.split('/').pop());o.value=p;el.append(o);});el.value=draft.visual.cover;$('coverPreview').src=upload&&draft.visual.cover===upload.path?upload.dataURL:draft.visual.cover;
 }
 function renderSections(){
@@ -92,7 +92,7 @@ async function publish(){
  }catch(e){status('editorStatus',e.message,true);}finally{setBusy(false);}
 }
 $('connectForm').addEventListener('submit',async e=>{
- e.preventDefault();if(busy||!keep())return;branch=$('branch').value.trim();token=$('token').value.trim();$('token').value='';
+ e.preventDefault();if(busy||token||!keep())return;branch=$('branch').value.trim();token=$('token').value.trim();$('token').value='';
  if(!branch||!token){status('status','Branch dan token wajib diisi.',true);return;}
  setBusy(true);$('workspace').hidden=true;status('status','Memuat repository…');
  try{await load();$('workspace').hidden=false;$('disconnect').hidden=false;$('branch').disabled=true;$('token').disabled=true;select(snapshot.data.articles[0]);status('status','Terhubung: '+branch+' @ '+snapshot.head.slice(0,8));}
@@ -108,6 +108,25 @@ $('addLink').addEventListener('click',()=>{if(draft.links.length<20){draft.links
 $('addSource').addEventListener('click',()=>{if(draft.sources.length<20){draft.sources.push(['','']);renderLinks();mark();}});
 $('previewID').addEventListener('click',()=>showPreview('id'));$('previewEN').addEventListener('click',()=>showPreview('en'));$('closePreview').addEventListener('click',()=>{$('previewPanel').hidden=true;$('preview').srcdoc='';});
 $('exportDraft').addEventListener('click',()=>{const a=clone(draft);a.slug=$('slug').value.trim();const payload={article:a,...(upload&&a.visual.cover===upload.path?{pendingImage:upload}:{} )};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const link=make('a');link.href=url;link.download='insights-draft.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('importDraft').addEventListener('change',async()=>{
+ const file=$('importDraft').files[0];if(!file||busy)return;if(!keep()){$('importDraft').value='';return;}
+ setBusy(true);const old={draft,editing,upload,dirty};
+ try{
+  if(file.size>3*1024*1024)throw Error('Draft JSON terlalu besar.');
+  const payload=JSON.parse(await file.text()),a=payload.article;
+  I.validate({articles:[a]},snapshot.paths);
+  const existing=snapshot.data.articles.find(x=>x.slug===a.slug);
+  const approved=[...initialCovers,...snapshot.data.articles.map(x=>x.visual.cover)];
+  if(!approved.includes(a.visual.cover)&&!payload.pendingImage)throw Error('Cover draft tidak tersedia di repository.');
+  select(existing||null);draft=clone(a);$('slug').value=a.slug;
+  if(payload.pendingImage&&a.visual.cover===payload.pendingImage.path&&!approved.includes(a.visual.cover)){
+    const encoded=payload.pendingImage.base64;if(typeof encoded!=='string'||encoded.length>2*1024*1024||!/^[A-Za-z0-9+/=]+$/.test(encoded))throw Error('File cover draft tidak valid.');
+    const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+    await prepareImage(new File([bytes],'draft.webp',{type:'image/webp'}));
+  }else if(!approved.includes(a.visual.cover))throw Error('Cover draft tidak valid.');
+  renderFields();mark();status('editorStatus','Draft diimpor, belum dipublikasikan.');
+ }catch(e){draft=old.draft;editing=old.editing;upload=old.upload;dirty=old.dirty;$('slug').value=draft.slug;$('slug').readOnly=!!editing;renderFields();list();$('editingState').textContent=dirty?'Draft belum terbit':'Versi terbit';status('editorStatus',e.message,true);}finally{$('importDraft').value='';setBusy(false);}
+});
 $('publish').addEventListener('click',publish);
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 })();
