@@ -154,3 +154,12 @@ body { margin: 0; background: #f7f9fc; }
 }
 @media (max-width:639px) { #prodStrip { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:359px) { .zl-preview-bottom { grid-template-columns:minmax(0,1fr); } .zl-preview-website { padding:12px; } }
+
+/* Keep interactive states visible after surface normalization. */
+body.overflow-x-hidden { overflow-x: clip; }
+#main .path-card.active, #main .journey-card.active { border-color: var(--zl-primary); box-shadow: 0 0 0 2px #2a46cc25; }
+#main .path-card:focus-visible, #main .journey-card:focus-visible { outline: 3px solid var(--zl-primary); outline-offset: 3px; }
+#nav nav { display: none; }
+#nav #menuBtn { display: inline-flex; align-items: center; justify-content: center; }
+@media(min-width:1024px) { #nav nav { display:flex; } #nav #menuBtn, #nav #mobileMenu { display:none !important; } }
+@media(max-width:639px) { #nav .zl-header-inner > div > .zl-wa { display:none; } }
