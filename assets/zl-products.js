@@ -2,6 +2,7 @@
 (function () {
   let LANG = 'id';
   try { LANG = localStorage.getItem('zl_lang') || ((navigator.language || 'id').toLowerCase().startsWith('id') ? 'id' : 'en'); } catch (e) {}
+  if(document.documentElement.dataset.locale)LANG=document.documentElement.dataset.locale;
   const t = (id, en) => (LANG === 'id' ? id : en);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // path relatif repo ("assets/products/..") -> URL root situs; blob:/data:/http dibiarkan
@@ -172,6 +173,7 @@
   function normalize(d) {
     const ps = (d && Array.isArray(d.products) ? d.products : []).map(p => ({
       id: String(p.id), slug: String(p.slug || p.id), title: String(p.title || ''), category: String(p.category || ''),
+      en: p.en && typeof p.en==='object' ? p.en : null,
       tags: Array.isArray(p.tags) ? p.tags.map(String) : [], description: String(p.description || ''), checkoutUrl: String(p.checkoutUrl || ''),
       lemonCheckoutUrl: String(p.lemonCheckoutUrl || ''), shareImage: p.shareImage || null,
       features: String(p.features || ''), includes: String(p.includes || ''), terms: String(p.terms || ''),
@@ -186,7 +188,9 @@
     try {
       const r = await fetch((url || '/data/products.json') + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' });
       if (!r.ok) throw new Error(r.status);
-      return normalize(await r.json());
+      const data=normalize(await r.json());
+      if(LANG==='en'&&window.ZLLocale&&document.documentElement.dataset.locale) data.products=data.products.map(p=>window.ZLLocale.localProduct(p,'en'));
+      return data;
     } catch (e) { return { products: [], updatedAt: null, error: e.message }; }
   }
   function groupByCategory(list) {
