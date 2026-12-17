@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en" data-locale="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Zuralogic | Technology Studio &amp; Digital Products</title>
+  <meta name="description" content="Meet Zuralogic, an Indonesia-based technology studio offering practical digital products, custom business systems, automation and education." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://zuralogic.com/en/about/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zuralogic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="About Zuralogic | Technology Studio &amp; Digital Products" />
+  <meta property="og:description" content="Meet Zuralogic, an Indonesia-based technology studio offering practical digital products, custom business systems, automation and education." />
+  <meta property="og:url" content="https://zuralogic.com/en/about/" />
+  <meta property="og:image" content="https://zuralogic.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Zuralogic — Technology Studio &amp; Digital Products" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Zuralogic | Technology Studio &amp; Digital Products" />
+  <meta name="twitter:description" content="Meet Zuralogic, an Indonesia-based technology studio offering practical digital products, custom business systems, automation and education." />
+  <meta name="twitter:image" content="https://zuralogic.com/assets/og-image.png" />
+
+  
+  
+  <meta name="theme-color" content="#F4F8FF" />
+  
+  
+  
+  
+  
+  
+  
+  
+  <link rel="icon" type="image/png" href="/contents/favicon.png" />
+  <link rel="apple-touch-icon" href="/contents/favicon.png" />
+  <!-- Google Tag Manager: shared with homepage -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-567FLHZT');</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['Sora','Inter','sans-serif']},colors:{zura:{navy:'#0A1931',deep:'#152A4A',blue:'#2563EB',light:'#EFF6FF',ice:'#DBEAFE'}}}}};</script>
+  
+  <style>
+    body { background: #F4F8FF; }
+    .font-display { font-family: 'Sora', 'Inter', sans-serif; }
+
+    /* ---------- Background grid + blobs ---------- */
+    .bg-grid {
+      background-image: linear-gradient(rgba(37,99,235,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.07) 1px, transparent 1px);
+      background-size: 46px 46px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 15%, #000 25%, transparent 72%);
+      mask-image: radial-gradient(ellipse at 50% 15%, #000 25%, transparent 72%);
+    }
+    @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-22px) } }
+    .blob { animation: floaty 14s ease-in-out infinite; }
+
+    /* ---------- Glass ---------- */
+    .glass {
+      background: linear-gradient(135deg, rgba(255,255,255,.80), rgba(239,246,255,.55));
+      backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255,255,255,.92);
+      box-shadow: 0 18px 40px -18px rgba(10,25,49,.28), inset 0 1px 0 rgba(255,255,255,.95);
+    }
+    .glass-dark {
+      background: linear-gradient(135deg, rgba(10,25,49,.96), rgba(29,78,216,.90));
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(147,197,253,.35);
+      box-shadow: 0 30px 60px -24px rgba(10,25,49,.55);
+    }
+    .frosted-nav { background: rgba(255,255,255,.72); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .text-grad { background: linear-gradient(90deg, #0A1931, #2563EB 60%, #38BDF8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Spotlight yang mengikuti kursor */
+    .spot { position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
+    .spot::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(37,99,235,.16), transparent 45%); }
+    .spot:hover::before { opacity: 1; }
+    .lift:hover { transform: translateY(-5px); box-shadow: 0 28px 50px -20px rgba(10,25,49,.38); }
+
+    /* ---------- Reveal on scroll ---------- */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0ms); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Animated chart parts ---------- */
+    .bar { height: var(--h); transform: scaleY(0); transform-origin: bottom; transition: transform .9s cubic-bezier(.2,.8,.2,1), filter .2s; transition-delay: calc(var(--i) * 70ms); }
+    .in .bar { transform: scaleY(1); }
+    .bar:hover { filter: brightness(1.18); }
+    .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s ease .3s; }
+    .in .draw { stroke-dashoffset: 0; }
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+    .bob { animation: bob 5s ease-in-out infinite; }
+    @keyframes scan { 0% { top: 6% } 50% { top: 86% } 100% { top: 6% } }
+    .scanline { position: absolute; left: 8%; right: 8%; height: 2px; border-radius: 2px; background: #38BDF8; box-shadow: 0 0 12px 2px rgba(56,189,248,.8); animation: scan 2.6s ease-in-out infinite; }
+    @keyframes dash { to { stroke-dashoffset: -24; } }
+    .flow { stroke-dasharray: 6 6; animation: dash 1.2s linear infinite; }
+    @keyframes shimmer { 0% { background-position: -200px 0 } 100% { background-position: 200px 0 } }
+    .skel { background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 400px 100%; animation: shimmer 1.8s linear infinite; }
+    @keyframes pagescroll { 0%, 8% { transform: translateY(0) } 50%, 58% { transform: translateY(-46%) } 100% { transform: translateY(0) } }
+    .pagescroll { animation: pagescroll 12s ease-in-out infinite; }
+    .pagescroll:hover, .browser:hover .pagescroll { animation-play-state: paused; }
+    @keyframes spin360 { to { transform: rotate(360deg) } }
+    .spin-slow { animation: spin360 5s linear infinite; }
+    @keyframes ping2 { 0% { transform: scale(.9); opacity: .7 } 100% { transform: scale(1.8); opacity: 0 } }
+    .ping2 { animation: ping2 2s ease-out infinite; }
+
+    /* ---------- Marquee ---------- */
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .marquee-track { animation: marquee 32s linear infinite; width: max-content; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+
+    /* ---------- Skill tabs ---------- */
+    .skill-panel { display: none; }
+    .skill-panel.active { display: grid; animation: fadeUp .5s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+    .ch-tab.active { background: #0A1931; color: #fff; border-color: #0A1931; box-shadow: 0 10px 24px -10px rgba(10,25,49,.6); }
+    .tab-btn.active { background: #0A1931; color: #fff; border-color: #0A1931; box-shadow: 0 10px 24px -10px rgba(10,25,49,.6); }
+
+    /* ---------- Path cards ---------- */
+    .path-card.active { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.18), 0 24px 48px -20px rgba(10,25,49,.4); }
+    .path-card.active .path-check { opacity: 1; transform: scale(1); }
+    .path-check { opacity: 0; transform: scale(.6); transition: all .3s; }
+
+    /* ---------- Wizard ---------- */
+    .opt { transition: all .2s; }
+    .opt.sel { border-color: #2563EB; background: #EFF6FF; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+
+    /* ---------- Process ---------- */
+    .proc-step .dot { transition: all .5s; background: #fff; color: #64748b; border-color: #cbd5e1; }
+    .proc-step.on .dot { background: #0A1931; color: #fff; border-color: #2563EB; box-shadow: 0 0 0 6px rgba(37,99,235,.15); }
+    .proc-step .body { opacity: .45; transition: opacity .5s; }
+    .proc-step.on .body { opacity: 1; }
+
+    /* 2026 update: unified product, services & training funnels */
+    .journey-card.active { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.12), 0 24px 48px -24px rgba(10,25,49,.36); }
+    .journey-card .path-check { opacity:0; transform:scale(.6); }
+    .journey-card.active .path-check { opacity:1; transform:scale(1); }
+    .path-card.active { border-color: #2563EB; }
+    .product-note { background: linear-gradient(135deg,rgba(219,234,254,.58),rgba(255,255,255,.84)); border:1px solid #dbeafe; }
+    .faq-grid details { background:white; border:1px solid #dbeafe; border-radius:16px; }
+    .faq-grid details summary { cursor:pointer; padding:18px 20px; font-weight:750; list-style:none; display:flex; gap:12px; align-items:center; justify-content:space-between; }
+    .faq-grid details summary::-webkit-details-marker { display:none; }
+    .faq-grid details summary::after { content:'+'; color:#2563EB; font-size:24px; font-weight:400; line-height:1; }
+    .faq-grid details[open] summary::after { content:'−'; }
+    .faq-grid details p { padding:0 20px 20px; margin:0; color:#475569; font-size:14px; line-height:1.8; }
+    :focus-visible { outline: 3px solid #38BDF8; outline-offset: 3px; }
+    @media (max-width: 640px) { .shop-actions a { width:100%; } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .bar { transform: none; } .draw { stroke-dashoffset: 0; }
+    }
+  
+
+    /* About page — visually matched to Home */
+    .about-kicker { font-size:11px; font-weight:800; letter-spacing:.17em; text-transform:uppercase; color:#2563EB; }
+    .about-stage { position:relative; }
+    .route-btn[aria-pressed="true"] { border-color:#2563EB; background:linear-gradient(125deg,#eff6ff,#fff);box-shadow:0 0 0 2px rgba(37,99,235,.13); }
+    .route-body { min-height:172px; }
+    .process-step { position:relative; }
+    .process-step:not(:last-child)::after { content:""; position:absolute; top:22px; right:-20px; width:32px; height:1px; background:#bfdbfe; }
+    .intent-card { transition: transform .25s ease, box-shadow .25s ease; }
+    .intent-card:hover { transform:translateY(-4px);box-shadow:0 24px 45px -22px rgba(10,25,49,.3); }
+    .number-stamp { font-family:'Sora',sans-serif;font-size:12px;font-weight:800;color:#2563EB;letter-spacing:.1em; }
+    .about-faq details { background:#fff;border:1px solid #dbeafe;border-radius:16px;overflow:hidden; }
+    .about-faq summary { cursor:pointer;padding:18px 20px;font-weight:750;list-style:none;display:flex;justify-content:space-between;gap:14px; }
+    .about-faq summary::-webkit-details-marker { display:none; }
+    .about-faq summary:after { content:'+';font-size:23px;color:#2563EB;line-height:1; }
+    .about-faq details[open] summary:after { content:'−'; }
+    .about-faq details p { padding:0 20px 20px;color:#475569;font-size:14px;line-height:1.75; }
+    @media(max-width:1023px){.process-step:not(:last-child)::after{display:none;}}
+    :focus-visible { outline:3px solid #38bdf8;outline-offset:3px; }
+</style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://zuralogic.com/en/about/#webpage","url":"https://zuralogic.com/en/about/","name":"About Zuralogic | Technology Studio & Digital Products","description":"Meet Zuralogic, an Indonesia-based technology studio offering practical digital products, custom business systems, automation and education.","isPartOf":{"@id":"https://zuralogic.com/#website"},"about":{"@id":"https://zuralogic.com/#organization"},"inLanguage":"en"}]}</script>
+  <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
+  <script defer src="/assets/js/footer.js?v=1"></script>
+<link rel="alternate" hreflang="id" href="https://zuralogic.com/about/">
+<link rel="alternate" hreflang="en" href="https://zuralogic.com/en/about/">
+<link rel="alternate" hreflang="x-default" href="https://zuralogic.com/about/">
+<script src="/assets/js/locale.js?v=1"></script>
+</head>
+<body class="text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden min-h-screen">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-3 focus:rounded-xl" href="#main">Skip to content</a>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-567FLHZT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-[70] pointer-events-none"><div id="progress" class="h-full w-0 bg-gradient-to-r from-blue-600 via-sky-400 to-zura-navy"></div></div>
+  <div class="absolute inset-x-0 top-0 h-[950px] bg-grid pointer-events-none -z-10"></div>
+  <div class="absolute inset-x-0 top-0 h-[950px] overflow-hidden pointer-events-none -z-10"><div class="absolute -right-24 top-0 w-[520px] h-[520px] rounded-full bg-blue-400/25 blur-3xl blob"></div><div class="absolute -left-32 top-64 w-[420px] h-[420px] rounded-full bg-sky-300/30 blur-3xl blob"></div></div>
+  <header id="nav" class="sticky top-0 z-50 frosted-nav border-b border-blue-100/70 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
+      <a href="/en/" class="flex items-center gap-3 shrink-0" aria-label="Zuralogic"><img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic" class="h-6 w-auto"  /><span class="hidden sm:inline text-[11px] font-semibold text-slate-500 mt-1">Your Scale-Up Partner</span></a>
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700" aria-label="Main navigation">
+        <a href="/en/products/" data-track="about_nav_products" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Products">Products</span></a>
+        <a href="/en/#start" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Find your path">Find your path</span></a>
+        <a href="/en/#solutions" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Solutions">Solutions</span></a>
+        <a href="/en/#umkm" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="MSME training">MSME training</span></a>
+        <a href="/en/#youtube" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Learn">Learn</span></a>
+        <a href="/en/about/" aria-current="page" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700"><span data-en="About">About</span></a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a id="langBtn" class="px-3 py-2 rounded-xl border border-slate-200 bg-white/80 text-xs font-extrabold text-slate-700 hover:border-blue-400 transition flex items-center gap-1.5" aria-label="Ganti bahasa / Switch language" href="/about/" data-language-link><i data-lucide="languages" class="w-4 h-4 text-blue-600"></i><span id="langLabel">EN</span></a>
+        <a href="/en/#contact" data-track="about_nav_contact" class="hidden sm:inline-flex px-5 py-2.5 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-md transition items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Discuss your project">Discuss your project</span></a>
+        <button id="menuBtn" type="button" class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white/80 text-slate-700" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+    <div id="mobileMenu" hidden class="lg:hidden border-t border-blue-100 bg-white/95 backdrop-blur-xl px-5 py-4"><div class="grid gap-1 text-sm font-semibold text-slate-800">
+      <a href="/en/products/" class="py-2.5 border-b border-slate-100"><span data-en="Products">Products</span></a>
+      <a href="/en/#start" class="py-2.5 border-b border-slate-100"><span data-en="Find your path">Find your path</span></a>
+      <a href="/en/#solutions" class="py-2.5 border-b border-slate-100"><span data-en="Solutions">Solutions</span></a>
+      <a href="/en/#umkm" class="py-2.5 border-b border-slate-100"><span data-en="MSME training">MSME training</span></a>
+      <a href="/en/#youtube" class="py-2.5 border-b border-slate-100"><span data-en="Learn">Learn</span></a>
+      <a href="/en/about/" class="py-2.5 border-b border-slate-100 text-blue-700"><span data-en="About">About</span></a>
+      <a href="/en/#contact" class="mt-3 py-3 rounded-xl bg-zura-navy text-white text-center font-bold"><span data-en="Discuss your project">Discuss your project</span></a>
+    </div></div>
+  </header>
+  <main id="main">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-14 sm:pb-20">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-[11px] sm:text-xs font-extrabold tracking-[.16em] uppercase text-blue-700 reveal in"><i data-lucide="sparkles" class="w-4 h-4"></i><span data-en="About Zuralogic · Business Systems Studio">About Zuralogic · Business Systems Studio</span></div>
+          <h1 class="font-display mt-5 text-[36px] sm:text-5xl lg:text-[58px] leading-[1.12] tracking-tight font-extrabold text-zura-navy reveal in"><span data-en="Technology should solve">Technology should solve</span> <span class="text-grad" data-en="real problems.">real problems.</span></h1>
+          <p class="mt-6 text-base sm:text-lg leading-relaxed text-slate-600 max-w-2xl reveal in" data-en="Zuralogic is an Indonesia-based business systems studio making practical digital products, custom applications and automation. We start with the workflow—not the feature count.">Zuralogic is an Indonesia-based business systems studio making practical digital products, custom applications and automation. We start with the workflow—not the feature count.</p>
+          <div class="mt-7 flex flex-col sm:flex-row flex-wrap gap-3 reveal in"><a href="/en/products/" data-track="about_hero_products" class="px-6 py-3.5 rounded-2xl bg-zura-navy hover:bg-blue-700 text-white font-bold shadow-xl shadow-blue-900/20 transition flex items-center justify-center gap-2"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span data-en="Explore products">Explore products</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a><a href="/en/?intent=build#start" data-track="about_hero_build" class="px-6 py-3.5 rounded-2xl glass hover:border-blue-400 text-zura-navy font-bold transition flex items-center justify-center gap-2"><i data-lucide="workflow" class="w-5 h-5 text-blue-600"></i><span data-en="Find the right solution">Find the right solution</span></a></div>
+        </div>
+        <div class="lg:col-span-5 about-stage reveal in">
+          <div class="glass rounded-[30px] p-5 sm:p-7" data-tilt>
+            <div class="flex items-center justify-between"><span class="text-[11px] font-extrabold tracking-[.14em] uppercase text-slate-500" data-en="Our approach">Our approach</span><div class="flex gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-300"></span><span class="w-2 h-2 rounded-full bg-amber-300"></span><span class="w-2 h-2 rounded-full bg-emerald-300"></span></div></div>
+            <div class="mt-6 space-y-2"><div class="rounded-2xl bg-white border border-blue-100 p-4 flex gap-3 items-center"><span class="w-10 h-10 rounded-xl grid place-items-center bg-blue-50 text-blue-600 shrink-0"><i data-lucide="search" class="w-5 h-5"></i></span><div><b class="text-sm text-zura-navy" data-en="Understand the workflow">Understand the workflow</b><p class="text-xs text-slate-500 mt-1" data-en="People, tasks, constraints and data">People, tasks, constraints and data</p></div></div>
+            <div class="flex justify-center text-blue-400"><i data-lucide="arrow-down" class="w-5 h-5"></i></div>
+            <div class="rounded-2xl bg-gradient-to-br from-zura-navy to-blue-700 text-white p-4 flex gap-3 items-center shadow-lg"><span class="w-10 h-10 rounded-xl grid place-items-center bg-white/15 text-sky-200 shrink-0"><i data-lucide="layout-template" class="w-5 h-5"></i></span><div><b class="text-sm" data-en="Choose the right-sized solution">Choose the right-sized solution</b><p class="text-xs text-blue-100 mt-1" data-en="Template · Setup · Custom build">Template · Setup · Custom build</p></div></div>
+            <div class="flex justify-center text-blue-400"><i data-lucide="arrow-down" class="w-5 h-5"></i></div>
+            <div class="rounded-2xl bg-white border border-blue-100 p-4 flex gap-3 items-center"><span class="w-10 h-10 rounded-xl grid place-items-center bg-emerald-50 text-emerald-600 shrink-0"><i data-lucide="check-circle" class="w-5 h-5"></i></span><div><b class="text-sm text-zura-navy" data-en="Make it usable and maintainable">Make it usable and maintainable</b><p class="text-xs text-slate-500 mt-1" data-en="Document, test, improve by need">Document, test, improve by need</p></div></div></div>
+            <p class="text-xs text-slate-400 mt-5" data-en="Illustration of our principles; not a client performance claim.">Illustration of our principles; not a client performance claim.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10"><div class="glass rounded-2xl p-4 sm:p-5 grid sm:grid-cols-3 gap-3"><div class="flex gap-2 items-center text-sm font-bold text-slate-700"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i><span data-en="Useful features over feature overload">Useful features over feature overload</span></div><div class="flex gap-2 items-center text-sm font-bold text-slate-700"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i><span data-en="Transparent scope & licensing">Transparent scope & licensing</span></div><div class="flex gap-2 items-center text-sm font-bold text-slate-700"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i><span data-en="Grow when the workflow demands it">Grow when the workflow demands it</span></div></div></section>
+    <section id="who" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-24"><div class="grid lg:grid-cols-2 gap-12"><div class="reveal"><div class="about-kicker" data-en="Who we are">Who we are</div><h2 class="font-display mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-zura-navy" data-en="Business systems made practical.">Business systems made practical.</h2><p class="mt-5 leading-relaxed text-slate-600" data-en="We approach digital tools from the reality of daily operations: sales, stock movements, reporting, team access and the small bottlenecks that cost time. Not every business needs an enterprise platform. Sometimes it needs a well-designed, focused system.">We approach digital tools from the reality of daily operations: sales, stock movements, reporting, team access and the small bottlenecks that cost time. Not every business needs an enterprise platform. Sometimes it needs a well-designed, focused system.</p><p class="mt-4 leading-relaxed text-slate-600" data-en="Our work spans ready-made templates, agreed setup services, bespoke applications, and practical technology education through ZuraClass.">Our work spans ready-made templates, agreed setup services, bespoke applications, and practical technology education through ZuraClass.</p></div><div class="glass rounded-3xl p-7 sm:p-8 reveal"><div class="about-kicker" data-en="What guides us">What guides us</div><div class="font-display mt-4 text-2xl sm:text-3xl font-extrabold text-zura-navy leading-tight" data-en="The best system isn't the one with the most features. It's the one people actually use.">The best system isn't the one with the most features. It's the one people actually use.</div><div class="h-px bg-blue-100 my-6"></div><p class="text-slate-600 leading-relaxed" data-en="We aim to make the next useful step clear: buy an existing template, customize it, build something purpose-made, or learn to do it yourself.">We aim to make the next useful step clear: buy an existing template, customize it, build something purpose-made, or learn to do it yourself.</p></div></div></section>
+    <section id="offer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-24"><div class="reveal max-w-3xl"><div class="about-kicker" data-en="How we help">How we help</div><h2 class="font-display mt-3 text-3xl sm:text-4xl font-extrabold text-zura-navy" data-en="Choose the level of help you need.">Choose the level of help you need.</h2><p class="mt-3 text-slate-600" data-en="Not every problem requires a fully custom build. The simplest suitable solution is often the right place to start.">Not every problem requires a fully custom build. The simplest suitable solution is often the right place to start.</p></div>
+      <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="glass intent-card rounded-2xl p-6 flex flex-col"><span class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 grid place-items-center"><i data-lucide="package-check" class="w-6 h-6"></i></span><h3 class="font-display mt-5 text-lg font-extrabold text-zura-navy" data-en="Digital templates">Digital templates</h3><p class="mt-2 text-sm text-slate-600 leading-relaxed" data-en="Ready-made, editable products with features and requirements explained before checkout.">Ready-made, editable products with features and requirements explained before checkout.</p><a href="/en/products/" data-track="about_offer_templates" class="mt-auto pt-5 text-blue-700 font-bold text-sm inline-flex gap-1.5 items-center"><span data-en="Explore products">Explore products</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a></article>
+        <article class="glass intent-card rounded-2xl p-6 flex flex-col"><span class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 grid place-items-center"><i data-lucide="settings-2" class="w-6 h-6"></i></span><h3 class="font-display mt-5 text-lg font-extrabold text-zura-navy" data-en="Setup & customization">Setup & customization</h3><p class="mt-2 text-sm text-slate-600 leading-relaxed" data-en="Configuration, onboarding and agreed feature changes when a template is almost the right fit.">Configuration, onboarding and agreed feature changes when a template is almost the right fit.</p><a href="/en/#contact" data-track="about_offer_setup" class="mt-auto pt-5 text-blue-700 font-bold text-sm inline-flex gap-1.5 items-center"><span data-en="Discuss scope">Discuss scope</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a></article>
+        <article class="glass intent-card rounded-2xl p-6 flex flex-col"><span class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 grid place-items-center"><i data-lucide="workflow" class="w-6 h-6"></i></span><h3 class="font-display mt-5 text-lg font-extrabold text-zura-navy" data-en="Custom systems">Custom systems</h3><p class="mt-2 text-sm text-slate-600 leading-relaxed" data-en="Operational apps, automated reports, integrations, and websites mapped to real workflows.">Operational apps, automated reports, integrations, and websites mapped to real workflows.</p><a href="/en/?intent=build#start" data-track="about_offer_custom" class="mt-auto pt-5 text-blue-700 font-bold text-sm inline-flex gap-1.5 items-center"><span data-en="Create a brief">Create a brief</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a></article>
+        <article class="glass intent-card rounded-2xl p-6 flex flex-col"><span class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 grid place-items-center"><i data-lucide="graduation-cap" class="w-6 h-6"></i></span><h3 class="font-display mt-5 text-lg font-extrabold text-zura-navy" data-en="Learning & training">Learning & training</h3><p class="mt-2 text-sm text-slate-600 leading-relaxed" data-en="ZuraClass tutorials and discussions about practical training for Indonesian MSMEs and institutions.">ZuraClass tutorials and discussions about practical training for Indonesian MSMEs and institutions.</p><a href="/en/#umkm" data-track="about_offer_training" class="mt-auto pt-5 text-blue-700 font-bold text-sm inline-flex gap-1.5 items-center"><span data-en="Training opportunities">Training opportunities</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a></article>
+      </div>
+    </section>
+    <section id="markets" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-24"><div class="reveal max-w-2xl"><div class="about-kicker" data-en="One studio, two ways to serve">One studio, two ways to serve</div><h2 class="font-display mt-3 text-3xl sm:text-4xl font-extrabold text-zura-navy" data-en="Global products. Local impact.">Global products. Local impact.</h2></div><div class="mt-7 grid md:grid-cols-2 gap-5">
+      <article class="glass rounded-3xl p-7 sm:p-9"><div class="flex items-center gap-3"><span class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 grid place-items-center"><i data-lucide="globe-2" class="w-6 h-6"></i></span><div><span class="about-kicker" data-en="Online product sales">Online product sales</span><h3 class="font-display text-xl font-extrabold text-zura-navy">Global digital products</h3></div></div><p class="mt-5 text-slate-600 leading-relaxed" data-en="Our online catalog uses English-first product visuals for a broader audience. Buyers review product details, then select the available payment region at checkout.">Our online catalog uses English-first product visuals for a broader audience. Buyers review product details, then select the available payment region at checkout.</p><a href="/en/products/" data-track="about_market_global" class="mt-5 inline-flex items-center gap-2 text-blue-700 font-bold text-sm"><span data-en="Open the catalog">Open the catalog</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a></article>
+      <article class="glass rounded-3xl p-7 sm:p-9"><div class="flex items-center gap-3"><span class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 grid place-items-center"><i data-lucide="store" class="w-6 h-6"></i></span><div><span class="about-kicker" data-en="Indonesia · MSMEs">Indonesia · MSMEs</span><h3 class="font-display text-xl font-extrabold text-zura-navy" data-en="Practical local learning & implementation">Practical local learning & implementation</h3></div></div><p class="mt-5 text-slate-600 leading-relaxed" data-en="We are open to Indonesian-language webinars, workshops and pilot implementation discussions with MSME communities, organizations and local institutions. Every engagement needs a defined scope and agreement.">We are open to Indonesian-language webinars, workshops and pilot implementation discussions with MSME communities, organizations and local institutions. Every engagement needs a defined scope and agreement.</p><a href="/en/#umkm" data-track="about_market_umkm" class="mt-5 inline-flex items-center gap-2 text-blue-700 font-bold text-sm"><span data-en="Explore collaboration">Explore collaboration</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a></article>
+    </div></section>
+    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-24"><div class="max-w-3xl reveal"><div class="about-kicker" data-en="Find a starting point">Find a starting point</div><h2 class="font-display mt-3 text-3xl sm:text-4xl font-extrabold text-zura-navy" data-en="What kind of challenge are you working on?">What kind of challenge are you working on?</h2><p class="mt-3 text-slate-600" data-en="Pick an example to see a sensible starting approach. This isn't an automatic quote—it helps frame the discussion.">Pick an example to see a sensible starting approach. This isn't an automatic quote—it helps frame the discussion.</p></div>
+      <div class="glass rounded-3xl p-5 sm:p-8 mt-7"><div class="grid sm:grid-cols-4 gap-2" role="group" aria-label="Select use case">
+        <button type="button" class="route-btn rounded-xl p-3.5 border-2 border-blue-100 text-left bg-white" data-use="sales" aria-pressed="true"><i data-lucide="shopping-cart" class="w-5 h-5 text-blue-600"></i><span class="block mt-2 text-sm font-bold text-zura-navy" data-en="Sales & cashier">Sales & cashier</span></button>
+        <button type="button" class="route-btn rounded-xl p-3.5 border-2 border-blue-100 text-left bg-white" data-use="inventory" aria-pressed="false"><i data-lucide="warehouse" class="w-5 h-5 text-blue-600"></i><span class="block mt-2 text-sm font-bold text-zura-navy" data-en="Inventory & warehouse">Inventory & warehouse</span></button>
+        <button type="button" class="route-btn rounded-xl p-3.5 border-2 border-blue-100 text-left bg-white" data-use="automation" aria-pressed="false"><i data-lucide="workflow" class="w-5 h-5 text-blue-600"></i><span class="block mt-2 text-sm font-bold text-zura-navy" data-en="Admin & automation">Admin & automation</span></button>
+        <button type="button" class="route-btn rounded-xl p-3.5 border-2 border-blue-100 text-left bg-white" data-use="training" aria-pressed="false"><i data-lucide="graduation-cap" class="w-5 h-5 text-blue-600"></i><span class="block mt-2 text-sm font-bold text-zura-navy" data-en="Digital training">Digital training</span></button>
+      </div><div id="useCasePanel" class="route-body bg-blue-50/70 border border-blue-100 rounded-2xl p-5 sm:p-6 mt-5" aria-live="polite"></div></div>
+    </section>
+    <section id="approach" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-24"><div class="max-w-3xl reveal"><div class="about-kicker" data-en="Our working principles">Our working principles</div><h2 class="font-display mt-3 text-3xl sm:text-4xl font-extrabold text-zura-navy" data-en="Start with the need. Build with a clear scope.">Start with the need. Build with a clear scope.</h2></div><div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="process-step glass rounded-2xl p-6"><div class="number-stamp">01 / DISCOVER</div><h3 class="font-extrabold text-zura-navy mt-4" data-en="Map the workflow">Map the workflow</h3><p class="text-sm text-slate-600 mt-2" data-en="Clarify users, bottlenecks, data and desired outcomes.">Clarify users, bottlenecks, data and desired outcomes.</p></div>
+        <div class="process-step glass rounded-2xl p-6"><div class="number-stamp">02 / SCOPE</div><h3 class="font-extrabold text-zura-navy mt-4" data-en="Select the right scope">Select the right scope</h3><p class="text-sm text-slate-600 mt-2" data-en="Choose a suitable template, customization or bespoke build.">Choose a suitable template, customization or bespoke build.</p></div>
+        <div class="process-step glass rounded-2xl p-6"><div class="number-stamp">03 / TEST</div><h3 class="font-extrabold text-zura-navy mt-4" data-en="Build and validate">Build and validate</h3><p class="text-sm text-slate-600 mt-2" data-en="Test key tasks and adjust against agreed requirements.">Test key tasks and adjust against agreed requirements.</p></div>
+        <div class="process-step glass rounded-2xl p-6"><div class="number-stamp">04 / HANDOVER</div><h3 class="font-extrabold text-zura-navy mt-4" data-en="Handover & learn">Handover & learn</h3><p class="text-sm text-slate-600 mt-2" data-en="Provide guidance, training or support according to the scope.">Provide guidance, training or support according to the scope.</p></div>
+      </div></section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"><div class="grid lg:grid-cols-5 gap-5 glass-dark rounded-[32px] p-7 sm:p-10 text-white items-center"><div class="lg:col-span-3"><span class="text-xs font-extrabold text-sky-300 tracking-[.15em] uppercase">ZURACLASS</span><h2 class="font-display mt-3 text-2xl sm:text-3xl font-extrabold" data-en="We build systems. We also teach how they work.">We build systems. We also teach how they work.</h2><p class="text-sm text-blue-100/85 mt-3 leading-relaxed" data-en="ZuraClass shares practical AppSheet, Apps Script and business app tutorials. Explore the methods before choosing a product or service.">ZuraClass shares practical AppSheet, Apps Script and business app tutorials. Explore the methods before choosing a product or service.</p></div><div class="lg:col-span-2 flex flex-col gap-3"><a href="https://www.youtube.com/@zuraclass" target="_blank" rel="noopener noreferrer" data-track="about_zuraclass" class="px-5 py-3.5 rounded-xl bg-white text-zura-navy hover:bg-blue-50 font-bold text-sm flex justify-center items-center gap-2"><i data-lucide="youtube" class="w-5 h-5 text-red-600"></i><span data-en="Watch ZuraClass">Watch ZuraClass</span></a><a href="/en/#youtube" data-track="about_youtube_hub" class="px-5 py-3.5 rounded-xl border border-white/30 bg-white/10 hover:bg-white/15 font-bold text-sm flex justify-center items-center gap-2"><span data-en="Browse learning resources">Browse learning resources</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div></section>
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20"><div class="reveal max-w-2xl"><div class="about-kicker">FAQ</div><h2 class="font-display mt-3 text-3xl sm:text-4xl font-extrabold text-zura-navy" data-en="Clear expectations matter.">Clear expectations matter.</h2></div><div class="about-faq mt-7 grid md:grid-cols-2 gap-4">
+        <details><summary><span data-en="Are templates the same as managed software?">Are templates the same as managed software?</span></summary><p data-en="No. A template is a starting point and may require setup, testing and a suitable platform license. Refer to each product page for included features and requirements.">No. A template is a starting point and may require setup, testing and a suitable platform license. Refer to each product page for included features and requirements.</p></details>
+        <details><summary><span data-en="Can buyers outside Indonesia purchase?">Can buyers outside Indonesia purchase?</span></summary><p data-en="Products may offer IDR (Indonesia) and USD (International) checkout choices. Availability depends on product configuration and payment provider acceptance.">Products may offer IDR (Indonesia) and USD (International) checkout choices. Availability depends on product configuration and payment provider acceptance.</p></details>
+        <details><summary><span data-en="Do you offer implementation help?">Do you offer implementation help?</span></summary><p data-en="We can discuss setup, onboarding and customization as separately scoped services, subject to project suitability and availability.">We can discuss setup, onboarding and customization as separately scoped services, subject to project suitability and availability.</p></details>
+        <details><summary><span data-en="Are you partnered with government agencies?">Are you partnered with government agencies?</span></summary><p data-en="We welcome discussions with Indonesian institutions and MSME communities. This page does not claim an existing government partnership, contract or funding award.">We welcome discussions with Indonesian institutions and MSME communities. This page does not claim an existing government partnership, contract or funding award.</p></details>
+    </div></section>
+    <section id="next" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 scroll-mt-24"><div class="glass-dark rounded-[32px] p-8 sm:p-12 text-white text-center"><div class="text-xs font-extrabold uppercase tracking-[.17em] text-sky-300" data-en="Your next step">Your next step</div><h2 class="font-display mt-3 text-3xl sm:text-4xl font-extrabold max-w-3xl mx-auto" data-en="Start small. Make it work. Improve as you grow.">Start small. Make it work. Improve as you grow.</h2><p class="mt-4 max-w-2xl mx-auto text-blue-100/85" data-en="Explore the catalog, turn an idea into a project brief, or discuss a training initiative. Choose what moves your business forward.">Explore the catalog, turn an idea into a project brief, or discuss a training initiative. Choose what moves your business forward.</p><div class="mt-7 flex flex-col sm:flex-row flex-wrap justify-center gap-3"><a href="/en/products/" data-track="about_final_products" class="px-6 py-3.5 rounded-xl bg-white text-zura-navy hover:bg-blue-50 font-extrabold text-sm inline-flex justify-center items-center gap-2"><i data-lucide="shopping-bag" class="w-4 h-4"></i><span data-en="Explore products">Explore products</span></a><a href="/en/?intent=build#start" data-track="about_final_brief" class="px-6 py-3.5 rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 font-bold text-sm inline-flex justify-center items-center gap-2"><i data-lucide="workflow" class="w-4 h-4"></i><span data-en="Find a solution">Find a solution</span></a><a href="/en/#umkm" data-track="about_final_umkm" class="px-6 py-3.5 rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 font-bold text-sm inline-flex justify-center items-center gap-2"><i data-lucide="handshake" class="w-4 h-4"></i><span data-en="Discuss MSME training">Discuss MSME training</span></a></div></div></section>
+  </main>
+  <footer class="zl-site-footer">
+  <div class="zl-footer-inner">
+    <div><a class="zl-brand" href="/en/" aria-label="Zuralogic"><img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic"  /></a>
+      <p class="zl-footer-copy"><strong data-footer-id="Teknologi yang bekerja untuk bisnis Anda." data-footer-en="Technology that works for your business.">Technology that works for your business.</strong><span data-footer-id="Tampil lebih profesional, sederhanakan operasional, dan buka peluang pertumbuhan dengan website, aplikasi, serta otomasi yang sesuai kebutuhan bisnis Anda." data-footer-en="Build a stronger digital presence, simplify your operations, and create room to grow with websites, apps, and automation built around your needs.">Build a stronger digital presence, simplify your operations, and create room to grow with websites, apps, and automation built around your needs.</span></p>
+    </div>
+    <div><h2 data-footer-id="Jelajahi" data-footer-en="Explore">Explore</h2>
+      <a href="/en/services/" data-footer-id="Solusi" data-footer-en="Solutions">Solutions</a><a href="/en/services/website-development/" data-footer-id="Pembuatan website" data-footer-en="Website development">Website development</a><a href="/en/services/website-redesign/" data-footer-id="Redesign website" data-footer-en="Website redesign">Website redesign</a><a href="/en/services/business-systems/" data-footer-id="Sistem bisnis" data-footer-en="Business systems">Business systems</a><a href="/en/services/automation/" data-footer-id="Otomasi bisnis" data-footer-en="Business automation">Business automation</a><a href="/en/products/" data-footer-id="Produk" data-footer-en="Products">Products</a>
+      <a href="/en/#start" data-footer-id="Pilih jalur" data-footer-en="Find your path">Find your path</a><a href="/en/#youtube" data-footer-id="Belajar" data-footer-en="Learn">Learn</a><a href="/en/#umkm" data-footer-id="Pelatihan UMKM" data-footer-en="MSME training">MSME training</a>
+    </div>
+    <div><h2 data-footer-id="Perusahaan &amp; bantuan" data-footer-en="Company &amp; support">Company &amp; support</h2>
+      <a href="/en/about/" data-footer-id="Tentang" data-footer-en="About">About</a><a href="/gethelp/" data-footer-id="Pusat bantuan" data-footer-en="Help Center">Help Center</a>
+      <a href="/en/#contact" data-footer-id="Kontak" data-footer-en="Contact">Contact</a><a href="/terms.html" data-footer-id="Ketentuan layanan" data-footer-en="Terms of Service">Terms of Service</a><a href="/privacy.html" data-footer-id="Kebijakan privasi" data-footer-en="Privacy Policy">Privacy Policy</a>
+    </div>
+  </div>
+  <p class="zl-footer-bottom">© Zuralogic <span id="yr">2026</span></p>
+</footer>
+<script>
+/* Shared language preference with homepage and /products/ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let LANG='id'; try { LANG=localStorage.getItem('zl_lang') || ((navigator.language||'id').toLowerCase().startsWith('id')?'id':'en'); } catch(e){}
+if(document.documentElement.dataset.locale) LANG=document.documentElement.dataset.locale;
+const t=(id,en)=>LANG==='id'?id:en;
+const CASES={
+  sales:{icon:'shopping-bag',id:{title:'Transaksi & kasir',body:'Jika toko memerlukan pencatatan transaksi dan laporan shift kasir, periksa produk POS yang sudah tersedia sebelum memilih pengembangan custom.',cta:'Lihat produk POS',url:'/products/'},en:{title:'Sales & cashier',body:'If a shop needs transaction and shift reporting, review existing POS templates before choosing custom development.',cta:'Explore POS templates',url:'/products/'}},
+  inventory:{icon:'package-check',id:{title:'Stok & operasional gudang',body:'Lokasi barang, stok fisik, dan perpindahan inventory memerlukan alur dan hak akses yang jelas. Mulai dari pemetaan proses sebelum memutuskan teknologinya.',cta:'Susun brief inventori',url:'/?intent=build#start'},en:{title:'Inventory & warehouse',body:'Stock positions and inventory movements need clear roles and workflows. Start by mapping the process before deciding on tools.',cta:'Build an inventory brief',url:'/?intent=build#start'}},
+  automation:{icon:'workflow',id:{title:'Administrasi & laporan berulang',body:'Jika pekerjaan masih bergantung pada salin-tempel data, identifikasi sumber data, aturan bisnis dan output laporan. Otomasi bisa dipertimbangkan setelah prosesnya jelas.',cta:'Diskusikan otomasi',url:'/#contact'},en:{title:'Administration & recurring reports',body:'If recurring tasks still rely on copying data by hand, identify the source, business rules and reporting output before choosing automation.',cta:'Discuss automation',url:'/#contact'}},
+  training:{icon:'graduation-cap',id:{title:'Pelatihan aplikasi untuk UMKM',body:'Untuk komunitas UMKM atau institusi, kita bisa membahas webinar, workshop atau pilot dengan tujuan belajar yang terukur dan kebutuhan peserta yang nyata.',cta:'Diskusikan pelatihan',url:'/#umkm'},en:{title:'Practical digital training',body:'For MSME groups and institutions, explore webinars, workshops or scoped pilots with concrete learning outcomes and participant needs.',cta:'Discuss training',url:'/#umkm'}}
+};
+function renderUse(key){ const c=CASES[key]||CASES.sales, v=c[LANG]; $$('[data-use]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.use===key))); $('#useCasePanel').innerHTML=`<div class="flex items-start gap-4"><span class="w-11 h-11 shrink-0 rounded-xl bg-white text-blue-600 grid place-items-center"><i data-lucide="${c.icon}" class="w-6 h-6"></i></span><div><h3 class="font-display text-lg font-extrabold text-zura-navy">${v.title}</h3><p class="mt-2 text-sm text-slate-600 leading-relaxed">${v.body}</p><a href="${LANG==='en'?ZLLocale.urlFor(v.url,ZLLocale.core):v.url}" data-track="about_usecase_${key}" class="inline-flex mt-4 items-center gap-1.5 text-blue-700 font-bold text-sm">${v.cta}<i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div>`; if(window.lucide)lucide.createIcons(); }
+let activeUse='sales';
+function applyLang(){document.documentElement.lang=LANG;$('#langLabel').textContent=LANG.toUpperCase();$$('[data-en]').forEach(el=>{if(el.dataset.id===undefined) el.dataset.id=el.textContent;el.textContent=LANG==='en'?el.dataset.en:el.dataset.id;});renderUse(activeUse);}
+$('#langBtn').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;track('lang_switch',{lang:LANG==='id'?'en':'id'});ZLLocale.switchPage(e);});
+$$('[data-use]').forEach(b=>b.addEventListener('click',()=>{activeUse=b.dataset.use;renderUse(activeUse);track('about_usecase_pick',{use_case:activeUse});}));
+const menu=$('#menuBtn'),mobile=$('#mobileMenu');menu.addEventListener('click',()=>{mobile.hidden=!mobile.hidden;menu.setAttribute('aria-expanded',String(!mobile.hidden));});$$('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>{mobile.hidden=true;menu.setAttribute('aria-expanded','false');}));
+window.dataLayer=window.dataLayer||[];function track(name,params={}){try{window.dataLayer.push({event:name,...params});}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-track]');if(a)track(a.dataset.track);});
+function scrollUpdate(){const h=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(h>0?scrollY/h*100:0)+'%';$('#nav').classList.toggle('shadow-md',scrollY>10);}addEventListener('scroll',scrollUpdate,{passive:true});addEventListener('resize',scrollUpdate);
+$('#yr').textContent=new Date().getFullYear();applyLang();if(window.lucide)lucide.createIcons();
+if('IntersectionObserver'in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){const ob=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');ob.unobserve(x.target);}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});$$('.reveal').forEach(el=>ob.observe(el));}else{$$('.reveal').forEach(el=>el.classList.add('in'));}
+scrollUpdate();
+</script>
+</body>
+</html>
