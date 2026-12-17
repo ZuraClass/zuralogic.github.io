@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zuralogic — Practical Business Apps, Automation & Digital Solutions</title>
-  <meta name="description" content="Discover ready-to-use business app templates, custom systems, automation and practical training at Zuralogic. Indonesia-based, built for a global audience." />
+  <title>Zuralogic — Digital Products, Websites & Business Systems</title>
+  <meta name="description" content="Professional websites, website redesign, ready-to-use business apps and custom operational systems. Indonesia-based technology studio for a global audience." />
   <meta name="theme-color" content="#F4F8FF" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:site_name" content="Zuralogic" />
-  <meta name="twitter:title" content="Zuralogic — Practical Business Systems" />
+  <meta name="twitter:title" content="Zuralogic — Digital Products & Technology Studio" />
   <link rel="canonical" href="https://zuralogic.com/" />
 
   <!-- Google Tag Manager -->
@@ -28,8 +28,8 @@
 
   <!-- Open Graph (buat file /assets/og-image.png ukuran 1200x630) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Zuralogic — Your Scale-Up Partner" />
-  <meta property="og:description" content="Ready-to-use business templates, custom systems, automation and practical learning. Built in Indonesia, ready for the world." />
+  <meta property="og:title" content="Zuralogic — Digital Products & Technology Studio" />
+  <meta property="og:description" content="Professional websites, ready-to-use applications and custom business systems. Built in Indonesia for a global audience." />
   <meta property="og:url" content="https://zuralogic.com/" />
   <meta property="og:image" content="https://zuralogic.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -279,6 +279,8 @@
       .bar { transform: none; } .draw { stroke-dashoffset: 0; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/zl-tokens.css" />
+  <link rel="stylesheet" href="/assets/css/zl-home.css" />
 </head>
 
 <body class="text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
@@ -314,30 +316,30 @@
   <!-- =====================================================================
        NAVBAR
        ===================================================================== -->
-  <header id="nav" class="sticky top-0 z-50 frosted-nav border-b border-blue-100/70 transition-shadow">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-3 shrink-0" aria-label="Zuralogic">
+  <header id="nav" class="sticky top-0 z-50 zl-site-header border-b border-blue-100/70 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 zl-header-inner flex items-center justify-between gap-4">
+      <a href="/" class="zl-brand flex items-center gap-3 shrink-0" aria-label="Zuralogic">
         <img src="/contents/imgheader.png" alt="Zuralogic" class="h-6 w-auto" />
-        <span class="hidden sm:inline text-[11px] font-semibold text-slate-500 mt-1">Your Scale-Up Partner</span>
+        
       </a>
 
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700">
-        <a href="/products/" data-track="nav_product" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Products">Produk</span></a>
-        <a href="#start" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Find your path">Pilih jalur</span></a>
-        <a href="#solutions" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Solutions">Solusi</span></a>
-        <a href="#umkm" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="MSME training">Pelatihan UMKM</span></a>
-        <a href="#youtube" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Learn">Belajar</span></a>
-        <a href="/about/" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="About">Tentang</span></a>
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700">
+        <a href="/products/" data-track="nav_product" class="zl-nav-link"><span data-en="Products">Produk</span></a>
+        <a href="#start" class="zl-nav-link"><span data-en="Find your path">Pilih jalur</span></a>
+        <a href="#services" class="zl-nav-link"><span data-en="Solutions">Solusi</span></a>
+        <a href="#umkm" class="zl-nav-link"><span data-en="MSME training">Pelatihan UMKM</span></a>
+        <a href="#youtube" class="zl-nav-link"><span data-en="Learn">Belajar</span></a>
+        <a href="/about/" class="zl-nav-link"><span data-en="About">Tentang</span></a>
       </nav>
 
       <div class="flex items-center gap-2">
         <button id="langBtn" class="px-3 py-2 rounded-xl border border-slate-200 bg-white/80 text-xs font-extrabold text-slate-700 hover:border-blue-400 transition flex items-center gap-1.5" aria-label="Ganti bahasa / Switch language">
           <i data-lucide="languages" class="w-4 h-4 text-blue-600"></i><span id="langLabel">ID</span>
         </button>
-        <a data-wa data-track="nav_cta" class="hidden sm:inline-flex px-5 py-2.5 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-md transition items-center gap-2">
-          <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Discuss your project">Diskusikan proyek</span>
+        <a data-wa data-track="nav_cta" class="zl-wa hidden sm:inline-flex px-4 py-2.5 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-md transition items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="WhatsApp">WhatsApp</span>
         </a>
-        <button id="menuBtn" class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white/80 text-slate-700" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        <button id="menuBtn" class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white/80 text-slate-700" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false"><i data-lucide="menu" class="w-5 h-5"></i></button>
       </div>
     </div>
 
@@ -345,11 +347,11 @@
       <div class="grid gap-1 text-sm font-semibold text-slate-800">
         <a href="/products/" class="py-2.5 border-b border-slate-100"><span data-en="Products">Produk</span></a>
         <a href="#start" class="m-link py-2.5 border-b border-slate-100"><span data-en="Find your path">Pilih jalur</span></a>
-        <a href="#solutions" class="m-link py-2.5 border-b border-slate-100"><span data-en="Solutions">Solusi</span></a>
+        <a href="#services" class="m-link py-2.5 border-b border-slate-100"><span data-en="Solutions">Solusi</span></a>
         <a href="#umkm" class="m-link py-2.5 border-b border-slate-100"><span data-en="MSME training">Pelatihan UMKM</span></a>
         <a href="#youtube" class="m-link py-2.5 border-b border-slate-100"><span data-en="Learn">Belajar</span></a>
         <a href="/about/" class="py-2.5 border-b border-slate-100"><span data-en="About">Tentang</span></a>
-        <a data-wa class="m-link mt-3 py-3 rounded-xl bg-zura-navy text-white text-center font-bold"><span data-en="Discuss your project">Diskusikan proyek</span></a>
+        <a data-wa data-track="nav_cta" class="zl-wa m-link mt-3 py-3 rounded-xl bg-zura-navy text-white text-center font-bold"><span data-en="WhatsApp">WhatsApp</span></a>
       </div>
     </div>
   </header>
@@ -361,23 +363,23 @@
   <section id="hero" class="zl-hero max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 xl:pt-16 pb-12">
     <div class="zl-hero-grid">
       <div class="zl-hero-copy relative z-10">
-        <div class="zl-hero-kicker reveal"><i aria-hidden="true"></i><span data-en="Digital products · Custom systems · Learning">Produk digital · Sistem custom · Edukasi</span></div>
+        <div class="zl-hero-kicker reveal"><i aria-hidden="true"></i><span data-en="Digital products · Technology studio">Produk digital · Studio teknologi</span></div>
         <h1 class="zl-hero-title reveal" style="--d:80ms">
-          <span data-en="Business systems">Sistem bisnis yang</span><br>
-          <em data-en="that simplify real work.">mempermudah kerja nyata.</em>
+          <span data-en="Build smarter.">Bisnis lebih cerdas.</span><br>
+          <em data-en="Grow with technology.">Tumbuh dengan teknologi.</em>
         </h1>
-        <p class="zl-hero-lead reveal" style="--d:150ms" data-en="Find ready-to-use apps, simplify your daily workflow with a custom solution, or build the skills yourself. Practical technology, made in Indonesia for businesses worldwide.">Temukan aplikasi siap pakai, sederhanakan operasional lewat solusi custom, atau pelajari cara membangunnya sendiri. Teknologi praktis dari Indonesia untuk bisnis di mana saja.</p>
+        <p class="zl-hero-lead reveal" style="--d:150ms" data-en="Professional websites, ready-to-use applications and custom business systems built around the way you work. Based in Indonesia, serving a global audience.">Website profesional, aplikasi siap pakai, dan sistem custom yang dirancang sesuai kebutuhan bisnis Anda. Berbasis di Indonesia, untuk pasar global.</p>
         <div class="zl-hero-actions reveal" style="--d:220ms">
-          <a href="/products/" data-track="hero_shop" class="zl-action zl-action-primary group">
+          <a href="#services" data-track="hero_explore_solutions" class="zl-action zl-action-primary group">
             <span class="zl-action-icon"><i data-lucide="shopping-bag" class="w-5 h-5"></i></span>
-            <span class="zl-action-text"><span class="zl-action-title" data-en="Explore products">Jelajahi produk</span><span class="zl-action-description" data-en="Features, demos &amp; pricing">Fitur, demo &amp; harga</span></span>
+            <span class="zl-action-text"><span class="zl-action-title" data-en="Explore solutions">Eksplorasi solusi</span><span class="zl-action-description" data-en="Websites, apps &amp; systems">Website, aplikasi &amp; sistem</span></span>
             <i data-lucide="arrow-up-right" class="zl-action-arrow w-4 h-4"></i>
           </a>
-          <button type="button" data-path="build" data-track="hero_build" class="zl-action zl-action-secondary group">
+          <a href="#contact" data-wa data-track="hero_whatsapp" class="zl-action zl-action-secondary zl-hero-wa group">
             <span class="zl-action-icon"><i data-lucide="workflow" class="w-5 h-5"></i></span>
-            <span class="zl-action-text"><span class="zl-action-title" data-en="Discuss a custom system">Diskusikan sistem custom</span><span class="zl-action-description" data-en="Tell us about your workflow">Ceritakan alur kerja Anda</span></span>
+            <span class="zl-action-text"><span class="zl-action-title" data-en="Talk on WhatsApp">Chat WhatsApp</span><span class="zl-action-description" data-en="Discuss your business needs">Diskusikan kebutuhan bisnis</span></span>
             <i data-lucide="arrow-up-right" class="zl-action-arrow w-4 h-4"></i>
-          </button>
+          </a>
         </div>
         <a href="#youtube" data-track="hero_learn" class="zl-hero-learn reveal" style="--d:270ms"><i data-lucide="graduation-cap" class="w-4 h-4"></i><span data-en="Learn to build apps for free on ZuraClass">Belajar membuat aplikasi gratis di ZuraClass</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
         <div class="zl-hero-proof reveal" style="--d:310ms" aria-label="Zuralogic highlights">
@@ -387,73 +389,22 @@
         </div>
       </div>
 
-      <div class="zl-hero-preview">
-        <div id="heroDemo" class="zl-dashboard" aria-label="Interactive example business dashboard with illustrative figures">
-          <div class="zl-board-head">
-            <div class="zl-board-app"><span class="zl-board-logo"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span><div><div class="zl-board-overline">ZURALOGIC · PREVIEW</div><div class="zl-board-heading" data-en="Business control center">Pusat kendali bisnis</div></div></div>
-            <span class="zl-board-pill" data-en="SAMPLE DATA">DATA CONTOH</span>
-          </div>
-          <div class="zl-board-tabs" aria-label="Choose dashboard preview">
-            <button type="button" data-demo="sales" aria-pressed="true"><span data-en="Sales">Penjualan</span></button>
-            <button type="button" data-demo="stock" aria-pressed="false"><span data-en="Inventory">Stok</span></button>
-            <button type="button" data-demo="automation" aria-pressed="false"><span data-en="Automation">Otomasi</span></button>
-          </div>
-          <div class="zl-demo-kpis">
-            <div class="zl-demo-kpi"><small id="demoKpiLabel0" data-en="Monthly sales">Penjualan bulanan</small><strong id="demoKpiValue0">US$12.4k</strong></div>
-            <div class="zl-demo-kpi"><small id="demoKpiLabel1" data-en="Transactions">Transaksi</small><strong id="demoKpiValue1">186</strong></div>
-            <div class="zl-demo-kpi"><small id="demoKpiLabel2" data-en="Items sold">Item terjual</small><strong id="demoKpiValue2">542</strong></div>
-          </div>
-          <div class="zl-demo-grid">
-            <section class="zl-demo-panel" aria-label="Trend line chart">
-              <div class="zl-demo-panel-head"><h3 id="demoLineTitle" data-en="Revenue trend">Tren pendapatan</h3><span id="demoTrend" class="zl-demo-trend">+12.4%</span></div>
-              <svg id="demoLineSvg" class="zl-line-svg" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
-                <defs><linearGradient id="zlHeroArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4db7ff" stop-opacity=".40"></stop><stop offset="100%" stop-color="#4db7ff" stop-opacity="0"></stop></linearGradient></defs>
-                <line class="zl-line-grid" x1="4" x2="296" y1="28" y2="28"></line><line class="zl-line-grid" x1="4" x2="296" y1="64" y2="64"></line><line class="zl-line-grid" x1="4" x2="296" y1="100" y2="100"></line>
-                <path id="demoLineArea" class="zl-line-area" d="M 4 100 L 296 30 L 296 114 L 4 114 Z"></path>
-                <path id="demoLinePath" class="zl-line-path" d="M 4 100 L 296 30"></path>
-                <circle id="demoLineDot" class="zl-line-point" cx="296" cy="30" r="5"></circle>
-              </svg>
-              <div id="demoLineAxis" class="zl-chart-axis"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
-            </section>
-            <section class="zl-demo-panel" aria-label="Donut chart">
-              <div class="zl-demo-panel-head"><h3 id="demoDonutTitle" data-en="Payment methods">Metode pembayaran</h3></div>
-              <div class="zl-donut-wrap">
-                <svg class="zl-donut-svg" viewBox="0 0 120 120" aria-hidden="true">
-                  <circle cx="60" cy="60" r="39" stroke="#1d3a5b" fill="none" stroke-width="11"></circle>
-                  <circle class="zl-donut-seg" data-seg="0" cx="60" cy="60" r="39" stroke="#60c5ff" fill="none" stroke-width="11" stroke-dasharray="114.6 130.4" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
-                  <circle class="zl-donut-seg" data-seg="1" cx="60" cy="60" r="39" stroke="#4e78ee" fill="none" stroke-width="11" stroke-dasharray="75.4 169.6" stroke-dashoffset="-117.6" transform="rotate(-90 60 60)"></circle>
-                  <circle class="zl-donut-seg" data-seg="2" cx="60" cy="60" r="39" stroke="#b494f8" fill="none" stroke-width="11" stroke-dasharray="46 199" stroke-dashoffset="-196" transform="rotate(-90 60 60)"></circle>
-                  <text class="zl-donut-big" x="60" y="54" id="demoDonutValue">100%</text><text class="zl-donut-small" x="60" y="76" id="demoDonutCaption">mix</text>
-                </svg>
-                <ul class="zl-donut-legend" id="demoDonutLegend"><li><i class="zl-donut-dot" style="background:#60c5ff"></i>Card<span>48%</span></li><li><i class="zl-donut-dot" style="background:#4e78ee"></i>Transfer<span>32%</span></li><li><i class="zl-donut-dot" style="background:#b494f8"></i>Cash<span>20%</span></li></ul>
-              </div>
-            </section>
-            <section class="zl-demo-panel" style="grid-column:1/-1" aria-label="Bar chart">
-              <div class="zl-demo-panel-head"><h3 id="demoBarsTitle" data-en="Daily activity">Aktivitas harian</h3><span class="zl-demo-trend" id="demoBarsNote" data-en="7-day view">7 hari</span></div>
-              <div class="zl-bars" id="demoBars">
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="0" style="height:34%"></div></div><small>Mon</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="1" style="height:53%"></div></div><small>Tue</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="2" style="height:69%"></div></div><small>Wed</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="3" style="height:48%"></div></div><small>Thu</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="4" style="height:85%"></div></div><small>Fri</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="5" style="height:73%"></div></div><small>Sat</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="6" style="height:92%"></div></div><small>Sun</small></div>
-              </div>
-            </section>
-          </div>
-          <div class="zl-demo-foot"><strong data-en="Interactive UI concept">Konsep UI interaktif</strong><span data-en="Illustrative figures · Not customer results">Angka ilustratif · Bukan hasil klien</span></div>
-        </div>
-        <div class="zl-hero-smallprint"><span data-en="Three views, one practical idea: make operations easier to understand.">Tiga tampilan, satu tujuan: operasional lebih mudah dipahami.</span><em data-en="No external chart library">Tanpa library chart tambahan</em></div>
+      <div class="zl-ecosystem" aria-hidden="true">
+        <div class="zl-eco-browser"><div class="zl-eco-toolbar"><span></span><span></span><span></span><b>zuralogic.com</b></div><div class="zl-eco-body"><div class="zl-eco-copy"><small>WEBSITE</small><strong>Digital presence.</strong><div></div><div></div><i></i></div><div class="zl-eco-art"><i data-lucide="globe"></i></div></div><div class="zl-eco-tiles"><span></span><span></span><span></span></div></div>
+        <div class="zl-eco-board"><small>BUSINESS SYSTEM</small><strong>Operations overview</strong><div class="zl-eco-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="zl-eco-phone"><small>APP</small><i data-lucide="smartphone"></i><span></span><span></span><span></span></div>
       </div>
     </div>
   </section>
 
+
+<section id="services" class="zl-services max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24"><div class="zl-section-kicker" data-en="What we do">Layanan kami</div><h2 class="zl-section-title" data-en="The right solution for your next step.">Solusi tepat untuk langkah berikutnya.</h2><div class="zl-service-grid"><article class="zl-service-card"><span class="zl-service-icon"><i data-lucide="globe"></i></span><h3 data-en="Website Development">Pembuatan Website</h3><p data-en="Company profiles, landing pages and professional business websites.">Company profile, landing page, dan website bisnis profesional.</p><a href="#contact" data-service-inquiry="website" data-track="service_website"><span data-en="Discuss your project">Diskusikan proyek</span><i data-lucide="arrow-right"></i></a></article><article class="zl-service-card"><span class="zl-service-icon"><i data-lucide="layout-template"></i></span><h3 data-en="Website Redesign">Redesign Website</h3><p data-en="Modernize your design, content structure and user experience.">Modernisasi tampilan, struktur konten, dan pengalaman pengguna.</p><a href="#contact" data-service-inquiry="redesign" data-track="service_redesign"><span data-en="Discuss your project">Diskusikan proyek</span><i data-lucide="arrow-right"></i></a></article><article class="zl-service-card"><span class="zl-service-icon"><i data-lucide="workflow"></i></span><h3 data-en="Custom Business Systems">Sistem Bisnis Custom</h3><p data-en="Operational applications, data integration and workflow automation.">Aplikasi operasional, integrasi data, dan otomasi alur kerja.</p><a href="#contact" data-service-inquiry="webapp" data-track="service_webapp"><span data-en="Discuss your project">Diskusikan proyek</span><i data-lucide="arrow-right"></i></a></article><article class="zl-service-card"><span class="zl-service-icon"><i data-lucide="boxes"></i></span><h3 data-en="Ready-to-use Apps">Aplikasi Siap Pakai</h3><p data-en="Digital products with optional setup and customization.">Produk digital siap pakai dengan opsi setup dan penyesuaian.</p><a href="/products/"  data-track="service_products"><span data-en="Explore products">Jelajahi produk</span><i data-lucide="arrow-right"></i></a></article></div></section>
   <!-- Tech marquee -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
     <div class="glass rounded-2xl px-5 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
       <div class="flex items-center gap-2.5 shrink-0">
         <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500" data-en="Tech I work with">Teknologi yang saya pakai</span>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500" data-en="Our technology toolkit">Teknologi yang kami gunakan</span>
       </div>
       <div class="marquee overflow-hidden flex-1" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
         <div class="marquee-track flex gap-3" id="marqueeTrack"></div>
@@ -528,7 +479,7 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
       <div class="max-w-2xl">
         <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600">Product</div>
-        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-zura-navy tracking-tight" data-en="Explore business-ready templates">Jelajahi template aplikasi untuk bisnis</h2>
+        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-zura-navy tracking-tight" data-en="Ready-to-use digital products">Produk digital siap pakai</h2>
       </div>
       <a href="/products/" data-track="products_all" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:underline"><span data-en="See all products">Lihat semua produk</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
     </div>
@@ -540,11 +491,69 @@
        ===================================================================== -->
   <section id="showcase" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
     <div class="max-w-2xl reveal">
-      <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600" data-en="What I can build">Yang bisa saya bangun</div>
+      <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600" data-en="Technology & capabilities">Teknologi &amp; kapabilitas</div>
       <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-zura-navy tracking-tight" data-en="Flexible tools, grounded in actual workflows.">Teknologi fleksibel, sesuai alur kerja nyata.</h2>
       <p class="mt-3 text-slate-600" data-en="Hover and explore. These are illustrations of how each skill works, not client screenshots.">Coba hover dan jelajahi. Ini ilustrasi cara kerja tiap keahlian, bukan screenshot proyek klien.</p>
     </div>
 
+    <div class="zl-capability-demo mt-8">      <div class="zl-hero-preview">
+        <div id="heroDemo" class="zl-dashboard" aria-label="Interactive example business dashboard with illustrative figures">
+          <div class="zl-board-head">
+            <div class="zl-board-app"><span class="zl-board-logo"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span><div><div class="zl-board-overline">ZURALOGIC · PREVIEW</div><div class="zl-board-heading" data-en="Business control center">Pusat kendali bisnis</div></div></div>
+            <span class="zl-board-pill" data-en="SAMPLE DATA">DATA CONTOH</span>
+          </div>
+          <div class="zl-board-tabs" aria-label="Choose dashboard preview">
+            <button type="button" data-demo="sales" aria-pressed="true"><span data-en="Sales">Penjualan</span></button>
+            <button type="button" data-demo="stock" aria-pressed="false"><span data-en="Inventory">Stok</span></button>
+            <button type="button" data-demo="automation" aria-pressed="false"><span data-en="Automation">Otomasi</span></button>
+          </div>
+          <div class="zl-demo-kpis">
+            <div class="zl-demo-kpi"><small id="demoKpiLabel0" data-en="Monthly sales">Penjualan bulanan</small><strong id="demoKpiValue0">US$12.4k</strong></div>
+            <div class="zl-demo-kpi"><small id="demoKpiLabel1" data-en="Transactions">Transaksi</small><strong id="demoKpiValue1">186</strong></div>
+            <div class="zl-demo-kpi"><small id="demoKpiLabel2" data-en="Items sold">Item terjual</small><strong id="demoKpiValue2">542</strong></div>
+          </div>
+          <div class="zl-demo-grid">
+            <section class="zl-demo-panel" aria-label="Trend line chart">
+              <div class="zl-demo-panel-head"><h3 id="demoLineTitle" data-en="Revenue trend">Tren pendapatan</h3><span id="demoTrend" class="zl-demo-trend">+12.4%</span></div>
+              <svg id="demoLineSvg" class="zl-line-svg" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="zlHeroArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4db7ff" stop-opacity=".40"></stop><stop offset="100%" stop-color="#4db7ff" stop-opacity="0"></stop></linearGradient></defs>
+                <line class="zl-line-grid" x1="4" x2="296" y1="28" y2="28"></line><line class="zl-line-grid" x1="4" x2="296" y1="64" y2="64"></line><line class="zl-line-grid" x1="4" x2="296" y1="100" y2="100"></line>
+                <path id="demoLineArea" class="zl-line-area" d="M 4 100 L 296 30 L 296 114 L 4 114 Z"></path>
+                <path id="demoLinePath" class="zl-line-path" d="M 4 100 L 296 30"></path>
+                <circle id="demoLineDot" class="zl-line-point" cx="296" cy="30" r="5"></circle>
+              </svg>
+              <div id="demoLineAxis" class="zl-chart-axis"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+            </section>
+            <section class="zl-demo-panel" aria-label="Donut chart">
+              <div class="zl-demo-panel-head"><h3 id="demoDonutTitle" data-en="Payment methods">Metode pembayaran</h3></div>
+              <div class="zl-donut-wrap">
+                <svg class="zl-donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="39" stroke="#1d3a5b" fill="none" stroke-width="11"></circle>
+                  <circle class="zl-donut-seg" data-seg="0" cx="60" cy="60" r="39" stroke="#60c5ff" fill="none" stroke-width="11" stroke-dasharray="114.6 130.4" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
+                  <circle class="zl-donut-seg" data-seg="1" cx="60" cy="60" r="39" stroke="#4e78ee" fill="none" stroke-width="11" stroke-dasharray="75.4 169.6" stroke-dashoffset="-117.6" transform="rotate(-90 60 60)"></circle>
+                  <circle class="zl-donut-seg" data-seg="2" cx="60" cy="60" r="39" stroke="#b494f8" fill="none" stroke-width="11" stroke-dasharray="46 199" stroke-dashoffset="-196" transform="rotate(-90 60 60)"></circle>
+                  <text class="zl-donut-big" x="60" y="54" id="demoDonutValue">100%</text><text class="zl-donut-small" x="60" y="76" id="demoDonutCaption">mix</text>
+                </svg>
+                <ul class="zl-donut-legend" id="demoDonutLegend"><li><i class="zl-donut-dot" style="background:#60c5ff"></i>Card<span>48%</span></li><li><i class="zl-donut-dot" style="background:#4e78ee"></i>Transfer<span>32%</span></li><li><i class="zl-donut-dot" style="background:#b494f8"></i>Cash<span>20%</span></li></ul>
+              </div>
+            </section>
+            <section class="zl-demo-panel" style="grid-column:1/-1" aria-label="Bar chart">
+              <div class="zl-demo-panel-head"><h3 id="demoBarsTitle" data-en="Daily activity">Aktivitas harian</h3><span class="zl-demo-trend" id="demoBarsNote" data-en="7-day view">7 hari</span></div>
+              <div class="zl-bars" id="demoBars">
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="0" style="height:34%"></div></div><small>Mon</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="1" style="height:53%"></div></div><small>Tue</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="2" style="height:69%"></div></div><small>Wed</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="3" style="height:48%"></div></div><small>Thu</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="4" style="height:85%"></div></div><small>Fri</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="5" style="height:73%"></div></div><small>Sat</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="6" style="height:92%"></div></div><small>Sun</small></div>
+              </div>
+            </section>
+          </div>
+          <div class="zl-demo-foot"><strong data-en="Interactive UI concept">Konsep UI interaktif</strong><span data-en="Illustrative figures · Not customer results">Angka ilustratif · Bukan hasil klien</span></div>
+        </div>
+        <div class="zl-hero-smallprint"><span data-en="Three views, one practical idea: make operations easier to understand.">Tiga tampilan, satu tujuan: operasional lebih mudah dipahami.</span><em data-en="No external chart library">Tanpa library chart tambahan</em></div>
+      </div></div>
     <div class="mt-7 flex gap-2.5 overflow-x-auto no-scrollbar pb-1 reveal" role="tablist">
       <button class="tab-btn active shrink-0 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 flex items-center gap-2 transition" data-skill="0"><i data-lucide="smartphone" class="w-4 h-4"></i>AppSheet</button>
       <button class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 flex items-center gap-2 transition" data-skill="1"><i data-lucide="workflow" class="w-4 h-4"></i>Apps Script</button>
@@ -797,7 +806,7 @@
         <h3 class="font-display mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight" data-en="Copy, paste, and build faster">Salin, tempel, dan bangun lebih cepat</h3>
       </div>
       <div class="grid md:grid-cols-3 gap-5">
-        <a href="/resource-vault-free/" data-track="res_vault" class="spot lift group rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-5 transition">
+        <a href="https://zuraclass.github.io/resource-vault-free/" data-track="res_vault" class="spot lift group rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-5 transition">
           <span class="w-11 h-11 rounded-xl bg-blue-600 grid place-items-center"><i data-lucide="folder-kanban" class="w-5 h-5"></i></span>
           <h4 class="mt-4 font-bold text-lg">Resource Vault</h4>
           <p class="mt-1.5 text-sm text-blue-100/85" data-en="Free blueprints, scripts and templates for automation.">Blueprint, script, dan template gratis untuk otomasi.</p>
@@ -909,7 +918,8 @@
             <option value="appsheet">Aplikasi operasional (AppSheet)</option>
             <option value="script">Otomasi (Apps Script)</option>
             <option value="webapp">Web App custom</option>
-            <option value="website">Website</option>
+            <option value="website">Pembuatan website</option>
+            <option value="redesign">Redesign website</option>
             <option value="learn">Belajar / pelatihan</option>
             <option value="training">Pelatihan UMKM / kerja sama institusi</option>
             <option value="setup">Setup / customization template</option>
@@ -930,22 +940,22 @@
   <!-- =====================================================================
        FOOTER
        ===================================================================== -->
-  <footer class="bg-white/80 border-t border-slate-200/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-5">
-      <div class="flex items-center gap-3">
-        <img src="/contents/imgheader.png" alt="Zuralogic" class="h-4 w-auto" />
-        <span class="text-xs text-slate-400">• Your Scale-Up Partner</span>
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm font-semibold text-slate-600">
-        <a href="/terms.html" class="hover:text-blue-600 transition">Terms of Service</a>
-        <a href="/privacy.html" class="hover:text-blue-600 transition">Privacy Policy</a>
-        <a href="/gethelp/" class="hover:text-blue-600 transition">Help Center</a>
-        <a href="/about/" class="hover:text-blue-600 transition"><span data-en="About">Tentang</span></a>
-        <a href="#contact" class="hover:text-blue-600 transition"><span data-en="Contact">Kontak</span></a>
-      </div>
-      <p class="text-sm font-medium text-slate-500">© Zuralogic <span id="yr"></span></p>
+  <footer class="zl-site-footer">
+  <div class="zl-footer-inner mx-auto">
+    <div><a class="zl-brand" href="/" aria-label="Zuralogic"><img src="/contents/imgheader.png" alt="Zuralogic" /></a>
+      <p class="text-sm text-slate-600 mt-3" data-en="Digital products and technology studio.">Produk digital dan studio teknologi.</p>
     </div>
-  </footer>
+    <div><h2 data-en="Explore">Jelajahi</h2>
+      <a href="#solutions" data-en="Solutions">Solusi</a><a href="/products/" data-en="Products">Produk</a>
+      <a href="#start" data-en="Find your path">Pilih jalur</a><a href="#youtube" data-en="Learn">Belajar</a><a href="#umkm" data-en="MSME training">Pelatihan UMKM</a>
+    </div>
+    <div><h2 data-en="Company & support">Perusahaan &amp; bantuan</h2>
+      <a href="/about/" data-en="About">Tentang</a><a href="/gethelp/" data-en="Help Center">Pusat bantuan</a>
+      <a href="#contact" data-en="Contact">Kontak</a><a href="/terms.html" data-en="Terms of Service">Ketentuan layanan</a><a href="/privacy.html" data-en="Privacy Policy">Kebijakan privasi</a>
+    </div>
+  </div>
+  <p class="zl-footer-bottom">© Zuralogic <span id="yr"></span></p>
+</footer>
 
   <!-- Floating CTA -->
   <a id="fab" data-wa data-track="fab_cta" style="display:none" class="fixed bottom-5 right-4 sm:right-6 z-40 px-5 py-3 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-2xl shadow-blue-900/30 items-center gap-2 transition">
@@ -1062,6 +1072,7 @@ function applyLang() {
     el.placeholder = LANG === 'en' ? el.dataset.enPh : el.dataset.phId;
   });
   renderDynamic();
+  if (homeProductCache) loadHomeProducts();
   if (typeof renderHeroDemo === 'function') renderHeroDemo(false);
 }
 $('#langBtn').addEventListener('click', () => {
@@ -1167,7 +1178,7 @@ function renderDynamic() {
   // wizard + select options
   renderWizard();
   const sel = $('#cfType'), cur = sel.value;
-  const opts = { appsheet: ['Aplikasi operasional (AppSheet)', 'Operational app (AppSheet)'], script: ['Otomasi (Apps Script)', 'Automation (Apps Script)'], webapp: ['Web App custom', 'Custom Web App'], website: ['Website', 'Website'], learn: ['Belajar / pelatihan', 'Learning / training'], training: ['Pelatihan UMKM / kerja sama institusi', 'MSME training / institutional collaboration'], setup: ['Setup / customization template', 'Template setup / customization'], other: ['Belum yakin, mau diskusi', 'Not sure yet, let\'s talk'] };
+  const opts = { appsheet: ['Aplikasi operasional (AppSheet)', 'Operational app (AppSheet)'], script: ['Otomasi (Apps Script)', 'Automation (Apps Script)'], webapp: ['Web App custom', 'Custom Web App'], website: ['Pembuatan website', 'Website development'], redesign: ['Redesign website', 'Website redesign'], learn: ['Belajar / pelatihan', 'Learning / training'], training: ['Pelatihan UMKM / kerja sama institusi', 'MSME training / institutional collaboration'], setup: ['Setup / customization template', 'Template setup / customization'], other: ['Belum yakin, mau diskusi', 'Not sure yet, let\'s talk'] };
   [...sel.options].forEach(o => o.textContent = LANG === 'id' ? opts[o.value][0] : opts[o.value][1]); sel.value = cur;
 
   renderChannel();
@@ -1350,6 +1361,7 @@ $$('[data-contact-topic]').forEach(a => a.addEventListener('click', () => {
   setTimeout(() => field.focus({preventScroll:true}), 400);
 }));
 
+$('[data-service-inquiry]').forEach(a => a.addEventListener('click', () => { $('#cfType').value = a.dataset.serviceInquiry; setTimeout(() => $('#cfMsg').focus({preventScroll:true}), 400); }));
 /* ======================= Form kontak ======================= */
 $('#contactForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -1461,11 +1473,15 @@ $('#chGrid').addEventListener('click', e => {
 });
 
 /* ======================= Produk (dari data/products.json) ======================= */
+let homeProductCache = null;
 async function loadHomeProducts() {
   try {
+    if (!homeProductCache) {
     const r = await fetch('data/products.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' });
     if (!r.ok) return;
-    const j = await r.json();
+    homeProductCache = await r.json();
+    }
+    const j = homeProductCache;
     const list = (j.products || []).filter(p => p && p.id && p.title && p.published !== false)
       .sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0)).slice(0, 6);
     if (!list.length) return;
@@ -1546,8 +1562,15 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 
 /* ======================= Mobile menu ======================= */
-$('#menuBtn').addEventListener('click', () => { const m = $('#mobileMenu'); m.style.display = m.style.display === 'none' ? 'block' : 'none'; });
-$$('.m-link').forEach(a => a.addEventListener('click', () => { $('#mobileMenu').style.display = 'none'; }));
+function setMobileMenu(open, restoreFocus = false) {
+  $('#mobileMenu').style.display = open ? 'block' : 'none';
+  $('#menuBtn').setAttribute('aria-expanded', String(open));
+  if (restoreFocus) $('#menuBtn').focus();
+}
+$('#menuBtn').addEventListener('click', () => setMobileMenu($('#menuBtn').getAttribute('aria-expanded') !== 'true'));
+$('#mobileMenu a').forEach(a => a.addEventListener('click', () => setMobileMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuBtn').getAttribute('aria-expanded') === 'true') setMobileMenu(false, true); });
+window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setMobileMenu(false); });
 
 /* ======================= Zuralogic hero demo V3 =======================
    Curated illustrative numbers; never presented as real client performance.
