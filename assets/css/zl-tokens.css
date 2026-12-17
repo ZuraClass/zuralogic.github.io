@@ -1,0 +1,21 @@
+/* Zuralogic homepage design tokens — Phase 1B */
+:root {
+  --zl-primary: #2a46cc;
+  --zl-bright: #3082ff;
+  --zl-navy: #0a1931;
+  --zl-canvas: #f7f9fc;
+  --zl-surface: #fff;
+  --zl-soft-blue: #edf3ff;
+  --zl-border: #e2e8f0;
+  --zl-muted: #475569;
+  --zl-text: #0f172a;
+  --zl-whatsapp: #128c7e;
+  --zl-radius-control: 12px;
+  --zl-radius-card: 20px;
+  --zl-content-width: 1280px;
+  --zl-gutter: clamp(16px, 3vw, 32px);
+  --zl-section-space: clamp(56px, 8vw, 112px);
+  --zl-font-body: Inter, sans-serif;
+  --zl-font-display: Sora, Inter, sans-serif;
+  --zl-transition: 180ms ease;
+}
