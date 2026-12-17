@@ -1,0 +1,23 @@
+/* Homepage-only foundation. Existing section styles remain intact. */
+body { background: var(--zl-canvas); }
+#nav.zl-site-header { background: var(--zl-surface); border-bottom: 1px solid var(--zl-border); backdrop-filter: none; }
+#nav .zl-header-inner { max-width: var(--zl-content-width); padding-inline: var(--zl-gutter); min-height: 72px; height: auto; padding-block: 10px; gap: 12px; }
+#nav .zl-brand img { width: clamp(112px, 15vw, 180px); height: auto; max-height: 38px; object-fit: contain; }
+#nav .zl-nav-link { color: var(--zl-muted); padding: 12px 10px; border-radius: 8px; transition: background var(--zl-transition), color var(--zl-transition); }
+#nav .zl-nav-link:hover { color: var(--zl-primary); background: var(--zl-soft-blue); }
+#nav .zl-wa { background: var(--zl-primary); color: white; border-radius: var(--zl-radius-control); min-height: 44px; justify-content: center; }
+#nav .zl-wa:hover { background: var(--zl-navy); }
+#nav button { min-height: 44px; min-width: 44px; border-radius: var(--zl-radius-control); }
+#nav a:focus-visible, #nav button:focus-visible, .zl-site-footer a:focus-visible { outline: 3px solid var(--zl-primary); outline-offset: 3px; }
+#mobileMenu { max-height: calc(100dvh - 72px); overflow-y: auto; }
+#mobileMenu a { min-height: 44px; }
+.zl-site-footer { background: var(--zl-surface); border-top: 1px solid var(--zl-border); }
+.zl-footer-inner { max-width: var(--zl-content-width); padding: 32px var(--zl-gutter); display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; }
+.zl-footer-inner a { color: var(--zl-muted); text-decoration: none; display: block; padding-block: 5px; overflow-wrap: anywhere; }
+.zl-footer-inner a:hover { color: var(--zl-primary); text-decoration: underline; }
+.zl-footer-inner h2 { font: 700 14px var(--zl-font-body); color: var(--zl-text); margin-bottom: 8px; }
+.zl-footer-inner .zl-brand img { width: 150px; height: auto; }
+.zl-footer-bottom { border-top: 1px solid var(--zl-border); padding: 16px var(--zl-gutter); text-align: center; color: var(--zl-muted); font-size: 13px; }
+@media (max-width: 767px) { .zl-footer-inner { grid-template-columns: 1fr 1fr; } .zl-footer-inner > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 360px) { #nav .zl-header-inner { gap: 6px; padding-inline: 12px; } }
+@media (prefers-reduced-motion: reduce) { #nav *, .zl-site-footer * { transition: none !important; } }
