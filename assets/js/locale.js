@@ -29,6 +29,12 @@ function variant(html,path,lang,meta={},paths=core,paired=true){
  html=html.split(/(<script\b[^>]*>[\s\S]*?<\/script>)/gi).map((part,i)=>i%2?part:en?plainEnglish(part).replace(/href="(\/[^"]*)"/g,(_,h)=>'href="'+urlFor(h,paths)+'"'):part).join('');
  if(en)html=html.replace(/<a\b[^>]*\bdata-wa-en="[^"]*"[^>]*>/gi,tag=>tag.replace(/href="[^"]*"/,'href="'+tag.match(/data-wa-en="([^"]*)"/)[1]+'"'));
  html=switchLink(html,path,lang,paired);
+ // Shared page hardening is part of generation, not a manual post-publish patch.
+ html=html.replaceAll('zl-header.css?v=1','zl-header.css?v=2').replaceAll('header.js?v=1','header.js?v=2').replaceAll('services.js?v=3','services.js?v=4').replaceAll('footer.js?v=1','footer.js?v=2').replaceAll('product-detail.js?v=1','product-detail.js?v=2').replaceAll('locale.js?v=1','locale.js?v=3');
+ html=html.replace(/<footer\b[\s\S]*?<\/footer>/i,footer=>footer.replace(/<img\b[^>]*>/g,tag=>tag.includes('loading=')?tag:tag.replace('<img ','<img loading="lazy" ')));
+ if(html.includes('class="zl-site-header"')&&!html.includes('#nav #mobileMenu{display:block!important;max-height:none}'))html=html.replace('</head>','<noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>\n</head>');
+ html=html.replace(/<main\b[^>]*\bid="main"[^>]*>/i,tag=>tag.includes('tabindex=')?tag:tag.replace('<main ','<main tabindex="-1" '));
+
  if(!html.includes('/assets/js/locale.js'))html=html.replace('</head>','<script src="/assets/js/locale.js?v=3"></script>\n</head>');
  return html;
 }
