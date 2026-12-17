@@ -385,6 +385,8 @@
   <script defer src="/assets/js/header.js?v=1"></script>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
   <script defer src="/assets/js/footer.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/css/zl-leads.css?v=1">
+  <script defer src="/assets/js/leads.js?v=1"></script>
 </head>
 
 <body class="studio-home text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
@@ -797,6 +799,7 @@
        ===================================================================== -->
 
 
+<section id="studio-case" class="studio-section"><div class="zl-lead-evidence"><div><div class="studio-section-label" data-en="OUR OWN PROJECT / ZURALOGIC.COM">PROYEK INTERNAL / ZURALOGIC.COM</div><h2 data-en="See how we put our approach into practice.">Lihat cara kami menerapkan pendekatan ini.</h2><p><span data-en="The website you are browsing is our own internal project: a redesigned user experience, new service pages, and product integration without replacing the existing checkout flow.">Website yang sedang Anda buka adalah contoh proyek internal kami: redesign pengalaman pengguna, pengembangan halaman layanan, dan integrasi produk tanpa mengganti alur checkout existing.</span></p><a href="/services/website-redesign/"><span data-en="Explore our redesign approach">Pelajari pendekatan redesign</span> ↗</a></div><ul><li><span data-en="Responsive design and consistent visual identity.">Desain responsif dan identitas visual konsisten.</span></li><li><span data-en="Service navigation and bilingual content.">Navigasi layanan dan konten bilingual.</span></li><li><span data-en="SEO foundation with product and WhatsApp integration.">Fondasi SEO serta integrasi produk dan WhatsApp.</span></li><li><span data-en="An internal work example, not a claim of client outcomes.">Contoh pekerjaan internal, bukan klaim hasil proyek klien.</span></li></ul></div></section>
   <!-- Portfolio (otomatis tampil kalau CONFIG.projects diisi) -->
   <section id="projects" style="display:none" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-20">
     <div class="max-w-2xl reveal">
@@ -975,10 +978,10 @@
       <div class="absolute -right-20 -top-24 w-80 h-80 rounded-full bg-sky-400/20 blur-3xl pointer-events-none"></div>
       <div class="relative">
         <div class="text-xs font-extrabold uppercase tracking-[.2em] text-sky-300" data-en="08 / LET'S TALK">08 / AYO NGOBROL</div>
-        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight" data-en="Tell us what you need to improve.">Ceritakan proses yang ingin kamu benahi.</h2>
-        <p class="mt-3 text-blue-100/90" data-en="Share a little context so we can discuss an appropriate approach, scope and next steps—without committing to a project yet.">Ceritakan konteksnya agar kita bisa mendiskusikan pendekatan, scope, dan langkah berikutnya—tanpa harus langsung memulai proyek.</p>
+        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight" data-en="Tell us what you want to achieve.">Ceritakan tujuan bisnis Anda.</h2>
+        <p class="mt-3 text-blue-100/90" data-en="Share your goals, current challenges and ideal outcome. We can discuss the right approach, scope and next steps before you commit to a project.">Ceritakan tujuan, kendala, dan hasil yang Anda inginkan. Kita bisa membahas pendekatan, cakupan, dan langkah berikutnya sebelum Anda memutuskan memulai proyek.</p>
         <div class="mt-6 flex flex-col sm:flex-row gap-3">
-          <a id="ctaWa" style="display:none" data-track="contact_wa" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm flex items-center justify-center gap-2 transition"><i data-lucide="message-circle" class="w-5 h-5"></i>Let's Talk on </a>
+          <a id="ctaWa" style="display:none" data-track="contact_wa" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm flex items-center justify-center gap-2 transition"><i data-lucide="message-circle" class="w-5 h-5"></i><span data-en="Chat directly on WhatsApp">Chat langsung via WhatsApp</span></a>
           <a id="ctaMail" style="display:none" data-track="contact_mail" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm flex items-center justify-center gap-2 transition"><i data-lucide="mail" class="w-5 h-5"></i>Email</a>
         </div>
       </div>
@@ -986,7 +989,7 @@
       <form id="contactForm" class="relative bg-white/95 rounded-2xl p-5 sm:p-6 text-slate-800 space-y-4 shadow-2xl">
         <div>
           <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1" for="cfName" data-en="Your name">Nama kamu</label>
-          <input id="cfName" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
+          <input id="cfName" required autocomplete="name" maxlength="80" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" />
         </div>
         <div>
           <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1" for="cfType" data-en="I need">Saya butuh</label>
@@ -999,15 +1002,16 @@
             <option value="learn">Belajar / pelatihan</option>
             <option value="training">Pelatihan UMKM / kerja sama institusi</option>
             <option value="setup">Setup / customization template</option>
-            <option value="other">Belum yakin, mau diskusi</option>
+            <option value="other" selected>Belum yakin, mau diskusi</option>
           </select>
         </div>
+        <div><label class="block text-xs font-extrabold uppercase text-slate-500 mb-1" for="cfBusiness"><span data-en="Business / organization (optional)">Bisnis / organisasi (opsional)</span></label><input id="cfBusiness" autocomplete="organization" maxlength="100" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-600"></div><div class="zl-lead-fields"><div><label class="block text-xs font-extrabold uppercase text-slate-500 mb-1" for="cfStage"><span data-en="Project stage (optional)">Tahap proyek (opsional)</span></label><select id="cfStage" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-600"><option value="" data-en="Select if relevant">Pilih jika sesuai</option><option value="explore" data-en="Exploring requirements">Eksplorasi kebutuhan</option><option value="plan" data-en="Planning a project">Sudah ada rencana</option><option value="ready" data-en="Ready to discuss a quote">Siap membahas penawaran</option></select></div><div><label class="block text-xs font-extrabold uppercase text-slate-500 mb-1" for="cfTimeline"><span data-en="Target timeline (optional)">Target waktu (opsional)</span></label><select id="cfTimeline" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-600"><option value="" data-en="Not decided">Belum ditentukan</option><option value="soon" data-en="As soon as practical">Sesegera mungkin</option><option value="month" data-en="Within 1 month">Dalam 1 bulan</option><option value="quarter" data-en="Within 1–3 months">Dalam 1–3 bulan</option><option value="flexible" data-en="Flexible">Fleksibel</option></select></div></div>
         <div>
           <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1" for="cfMsg" data-en="Describe your case">Ceritakan kasusmu</label>
-          <textarea id="cfMsg" rows="4" required placeholder="Contoh: Tim gudang kami masih catat stok di kertas..." data-en-ph="Example: Our warehouse team still tracks stock on paper..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"></textarea>
+          <textarea id="cfMsg" rows="4" required maxlength="1500" aria-describedby="cfHint" placeholder="Ceritakan masalah dan hasil yang diinginkan." data-en-ph="Describe your problem and desired outcome." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"></textarea><p id="cfHint" class="zl-lead-help mt-2" aria-live="polite">Ceritakan masalah utama dan hasil yang ingin dicapai.</p>
         </div>
-        <button type="submit" data-track="contact_submit" class="w-full py-3 rounded-xl bg-zura-navy hover:bg-blue-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"><i data-lucide="send" class="w-4 h-4"></i><span data-en="Send my brief">Kirim brief saya</span></button>
-        <p class="text-[11px] text-slate-500 text-center" data-en="We prepare a message in WhatsApp or email for your review. Nothing is submitted to a server by this form.">Form ini menyiapkan pesan di WhatsApp atau email untuk kamu periksa. Belum ada data yang dikirim ke server melalui form ini.</p>
+        <button type="submit" data-track="contact_submit" class="w-full py-3 rounded-xl bg-zura-navy hover:bg-blue-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"><i data-lucide="send" class="w-4 h-4"></i><span data-en="Continue to WhatsApp">Lanjut ke WhatsApp</span></button>
+        <p class="text-[11px] text-slate-500 text-center" data-en="Review your brief in WhatsApp before sending. This form does not submit your details to our server. Do not include passwords or sensitive data.">Periksa brief di WhatsApp sebelum mengirim. Form ini tidak mengirim data ke server kami. Jangan sertakan kata sandi atau data sensitif.</p>
       </form>
     </div>
   </section>
@@ -1152,6 +1156,7 @@ function applyLang() {
     el.placeholder = LANG === 'en' ? el.dataset.enPh : el.dataset.phId;
   });
   renderDynamic();
+  updateLeadHint();
   if (homeProductCache) loadHomeProducts();
   if (typeof renderHeroDemo === 'function') renderHeroDemo(false);
 }
@@ -1433,7 +1438,7 @@ $$('#showcase [data-skill]').forEach(b => {
 function pickSolution(k) {
   const s = SOLUTIONS.find(x => x.k === k);
   const map = { stok: 'appsheet', hse: 'appsheet', absen: 'appsheet', pos: 'webapp', invoice: 'script', dash: 'webapp' };
-  $('#cfType').value = map[k] || 'other';
+  $('#cfType').value = map[k] || 'other'; updateLeadHint();
   $('#cfMsg').value = t(`Saya tertarik dengan solusi "${s.id[0]}". Kondisi saat ini: `, `I'm interested in the "${s.en[0]}" solution. Current situation: `);
   track('solution_pick', { solution: k });
   $('#contact').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
@@ -1444,23 +1449,27 @@ function pickSolution(k) {
 $$('[data-contact-topic]').forEach(a => a.addEventListener('click', () => {
   const topic = a.dataset.contactTopic;
   const select = $('#cfType'), field = $('#cfMsg');
-  select.value = topic === 'umkm' ? 'training' : 'setup';
+  select.value = topic === 'umkm' ? 'training' : 'setup'; updateLeadHint();
   field.value = topic === 'umkm'
     ? t('Kami ingin berdiskusi tentang webinar/pelatihan digitalisasi UMKM atau kerja sama institusi. Organisasi dan sasaran peserta: ', 'We would like to discuss MSME digital training or an institutional collaboration. Organization and audience: ')
     : t('Kami ingin mendiskusikan bantuan instalasi atau penyesuaian template. Produk dan kebutuhan: ', 'We would like help with template setup or customization. Product and requirements: ');
   setTimeout(() => field.focus({preventScroll:true}), 400);
 }));
 
-$$('[data-service-inquiry]').forEach(a => a.addEventListener('click', () => { $('#cfType').value = a.dataset.serviceInquiry; setTimeout(() => $('#cfMsg').focus({preventScroll:true}), 400); }));
+$$('[data-service-inquiry]').forEach(a => a.addEventListener('click', () => { $('#cfType').value = a.dataset.serviceInquiry; updateLeadHint(); setTimeout(() => $('#cfMsg').focus({preventScroll:true}), 400); }));
 /* ======================= Form kontak ======================= */
+function updateLeadHint() {
+  if(window.zlLead) $('#cfHint').textContent=window.zlLead.hint($('#cfType').value,LANG);
+}
+$('#cfType').addEventListener('change',updateLeadHint);
 $('#contactForm').addEventListener('submit', e => {
   e.preventDefault();
-  const sel = $('#cfType');
-  const text = t(
-    `Halo Zuralogic, saya ${$('#cfName').value}.\nKebutuhan: ${sel.options[sel.selectedIndex].textContent}\n\n${$('#cfMsg').value}`,
-    `Hi Zuralogic, I'm ${$('#cfName').value}.\nNeed: ${sel.options[sel.selectedIndex].textContent}\n\n${$('#cfMsg').value}`
-  );
-  track('contact_form_submit', { type: sel.value });
+  const sel=$('#cfType'),name=$('#cfName').value.trim(),message=$('#cfMsg').value.trim();
+  if(!name||!message){(name?$('#cfMsg'):$('#cfName')).focus();toast(t('Isi nama dan kebutuhan Anda.','Please enter your name and requirements.'));return;}
+  const selectedText=id=>{const el=$(id);return el.value?el.options[el.selectedIndex].textContent:'';};
+  const brief={name,type:selectedText('#cfType'),business:$('#cfBusiness').value,stage:selectedText('#cfStage'),timeline:selectedText('#cfTimeline'),message};
+  const text=window.zlLead?window.zlLead.compose(brief,LANG):t(`Halo Zuralogic, saya ${name}.\nKebutuhan: ${brief.type}\n\n${message}`,`Hi Zuralogic, I'm ${name}.\nNeed: ${brief.type}\n\n${message}`);
+  track('contact_form_submit',{type:sel.value});
   sendMessage(text);
 });
 
@@ -1753,6 +1762,9 @@ window.addEventListener('DOMContentLoaded', () => {
   wireLinks();
   renderYT();
   applyLang();       // juga memanggil renderDynamic()
+  const leadType=window.zlLead&&window.zlLead.prefill(location.search);
+  if(leadType){$('#cfType').value=leadType;updateLeadHint();}
+  if(leadType && location.hash === "#contact") requestAnimationFrame(() => $("#contact").scrollIntoView({behavior:"auto",block:"start"}));
   initHeroDemo();
   loadChannel();
   loadHomeProducts();
