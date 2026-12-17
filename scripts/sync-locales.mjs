@@ -19,12 +19,6 @@ const meta={
  '/about/':{title:'About Zuralogic | Technology Studio & Digital Products',description:'Meet Zuralogic, an Indonesia-based technology studio offering practical digital products, custom business systems, automation and education.'}
 };
 const data=JSON.parse(read('data/products.json')),insights=JSON.parse(read('data/insights.json')),old=JSON.parse(read('data/product-pages.json')),next=G.manifest(data.products);
-const slugs=insights.articles.map(a=>a.slug);
-if(new Set(slugs).size!==slugs.length||slugs.some(s=>!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).test(s)))throw Error('Invalid or duplicate Insights slug');
-for(const a of insights.articles){
- const pair=x=>Array.isArray(x)&&x.length===2&&x.every(v=>typeof v==='string'&&v.trim());
- if(!pair(a.title)||!pair(a.summary)||!pair(a.category)||!Array.isArray(a.sections)||!a.sections.length||a.sections.some(x=>!Array.isArray(x)||x.length!==4||x.some(v=>typeof v!=='string'||!v.trim()))||!Array.isArray(a.links)||!Array.isArray(a.sources))throw Error('Incomplete bilingual article: '+a.slug);
-}
 const productRoutes=data.products.filter(p=>G.published(p)&&L.complete(p)).map(G.href);
 const insightRoutes=['/insights/',...insights.articles.map(I.route)];
 const routes=[...L.core,...insightRoutes,...productRoutes];
@@ -37,21 +31,11 @@ for(const route of L.core){
 }
 const shell=G.shellFrom(outputs.get('index.html'));
 for(const page of next.pages)outputs.set(page.path,G.build(data.products.find(p=>String(p.id)===page.id),data.products,shell,page.lang));
-const editorialShell=I.shellFrom(outputs.get('index.html'));
-for(const a of [null,...insights.articles])for(const lang of ['id','en']){
- const route=a?I.route(a):'/insights/';
- const file=(lang==='en'?'en/':'')+route.slice(1)+'index.html';
- outputs.set(file,I.build(insights,editorialShell,lang,a,productRoutes));
-}
 let xml=G.sitemap(read('sitemap.xml'),old,next);
-const origin='https://zuralogic.com';
-const editorialUrls=new Set(insightRoutes.flatMap(p=>[origin+p,origin+'/en'+p]));
-// Do not silently leave deleted articles indexable. Retirement requires a deliberate redirect/removal decision.
-const oldEditorial=[...xml.matchAll(/<loc>(https:\/\/zuralogic\.com\/(?:en\/)?insights\/(?:[a-z0-9-]+\/)?)<\/loc>/g)].map(m=>m[1]);
-if(oldEditorial.some(u=>!editorialUrls.has(u)))throw Error('Retired Insights URLs: handle redirect/removal and sitemap explicitly before sync.');
-const coreUrls=[...L.core.map(p=>origin+'/en'+p),...editorialUrls];
+const origin='https://zuralogic.com',coreUrls=L.core.map(p=>origin+'/en'+p);
 xml=xml.replace('</urlset>',coreUrls.filter(u=>!xml.includes('<loc>'+u+'</loc>')).map(u=>'  <url><loc>'+u+'</loc></url>\n').join('')+'</urlset>');
-outputs.set('sitemap.xml',xml);outputs.set('data/product-pages.json',JSON.stringify(next,null,2)+'\n');
+for(const f of I.publication(insights,outputs.get('index.html'),xml,productRoutes))outputs.set(f.path,f.text);
+outputs.set('data/product-pages.json',JSON.stringify(next,null,2)+'\n');
 const active=new Set(next.pages.map(p=>p.path));
 const stale=old.pages.filter(p=>!active.has(p.path)&&/^(?:en\/)?products\/[a-z0-9-]+\/index\.html$/.test(p.path)&&!p.path.endsWith('/share/index.html'));
 for(const [file,body] of outputs)write(file,body);

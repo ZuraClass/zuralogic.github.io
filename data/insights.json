@@ -58,7 +58,32 @@
           "Prepare a project brief"
         ]
       ],
-      "sources": []
+      "sources": [],
+      "visual": {
+        "cover": "/assets/insights/website-brief-checklist.svg",
+        "alt": [
+          "Ilustrasi wireframe website dan checklist kebutuhan",
+          "Illustration of a website wireframe and requirements checklist"
+        ],
+        "caption": [
+          "Ilustrasi: susun konten dan tujuan sebelum merancang website.",
+          "Illustration: organize content and goals before designing a website."
+        ],
+        "steps": [
+          [
+            "Tujuan & audiens",
+            "Goals & audience"
+          ],
+          [
+            "Konten & struktur",
+            "Content & structure"
+          ],
+          [
+            "Uji & serah terima",
+            "Test & handover"
+          ]
+        ]
+      }
     },
     {
       "slug": "website-redesign-checklist",
@@ -123,7 +148,32 @@
           "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
           "Google Search Central — Site moves with URL changes"
         ]
-      ]
+      ],
+      "visual": {
+        "cover": "/assets/insights/website-redesign-checklist.svg",
+        "alt": [
+          "Ilustrasi dua layout website dengan alur redesign",
+          "Illustration of two website layouts and a redesign workflow"
+        ],
+        "caption": [
+          "Ilustrasi: evaluasi tampilan lama, lalu validasi rancangan baru.",
+          "Illustration: assess the old layout and validate the new design."
+        ],
+        "steps": [
+          [
+            "Audit kondisi awal",
+            "Audit current site"
+          ],
+          [
+            "Pertahankan fungsi",
+            "Preserve functions"
+          ],
+          [
+            "Validasi perubahan",
+            "Validate changes"
+          ]
+        ]
+      }
     },
     {
       "slug": "choose-business-app-platform",
@@ -188,7 +238,32 @@
           "https://developers.google.com/apps-script/guides/services/quotas",
           "Google Apps Script — Quotas and limits"
         ]
-      ]
+      ],
+      "visual": {
+        "cover": "/assets/insights/choose-business-app-platform.svg",
+        "alt": [
+          "Ilustrasi tiga perangkat dan sistem data terhubung",
+          "Illustration of three devices connected to a data system"
+        ],
+        "caption": [
+          "Ilustrasi: platform dipilih berdasarkan kebutuhan alur kerja.",
+          "Illustration: choose the platform around workflow requirements."
+        ],
+        "steps": [
+          [
+            "Petakan workflow",
+            "Map workflow"
+          ],
+          [
+            "Bandingkan platform",
+            "Compare platforms"
+          ],
+          [
+            "Uji prototipe",
+            "Test prototype"
+          ]
+        ]
+      }
     },
     {
       "slug": "business-automation-first-workflow",
@@ -258,7 +333,32 @@
           "https://developers.google.com/apps-script/guides/services/quotas",
           "Google Apps Script — Quotas and limits"
         ]
-      ]
+      ],
+      "visual": {
+        "cover": "/assets/insights/business-automation-first-workflow.svg",
+        "alt": [
+          "Ilustrasi pipeline dari spreadsheet menuju laporan",
+          "Illustration of a pipeline from spreadsheet to report"
+        ],
+        "caption": [
+          "Ilustrasi: alur otomasi dengan validasi sebelum distribusi.",
+          "Illustration: an automation pipeline with validation before distribution."
+        ],
+        "steps": [
+          [
+            "Input & validasi",
+            "Input & validation"
+          ],
+          [
+            "Proses & rekap",
+            "Process & aggregate"
+          ],
+          [
+            "Review & distribusi",
+            "Review & distribute"
+          ]
+        ]
+      }
     },
     {
       "slug": "pos-vs-store-management",
@@ -323,7 +423,32 @@
           "Discuss a custom system"
         ]
       ],
-      "sources": []
+      "sources": [],
+      "visual": {
+        "cover": "/assets/insights/pos-vs-store-management.svg",
+        "alt": [
+          "Ilustrasi terminal kasir, struk, dan dashboard persediaan",
+          "Illustration of a POS terminal, receipt and inventory dashboard"
+        ],
+        "caption": [
+          "Ilustrasi: transaksi kasir dan pengelolaan stok memiliki fokus berbeda.",
+          "Illustration: cashier transactions and inventory management serve different needs."
+        ],
+        "steps": [
+          [
+            "Transaksi & kas",
+            "Sales & cash"
+          ],
+          [
+            "Stok & laporan",
+            "Stock & reporting"
+          ],
+          [
+            "Evaluasi biaya",
+            "Evaluate costs"
+          ]
+        ]
+      }
     }
   ]
 }
