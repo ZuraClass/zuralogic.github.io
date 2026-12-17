@@ -1077,7 +1077,25 @@ function applyLang() {
   if (homeProductCache) loadHomeProducts();
   if (typeof renderHeroDemo === 'function') renderHeroDemo(false);
 }
-$('#langBtn').addEventListener('click', e => { if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return; track('lang_switch',{lang:LANG==='id'?'en':'id'}); ZLLocale.switchPage(e); });
+$('#langBtn').addEventListener('click', e => { if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return; track('lang_switch',{lang:LANG==='id'?'en':'id'}); saveLocaleDraft(); ZLLocale.switchPage(e); });
+
+// Short-lived, same-tab draft only when the visitor explicitly switches language.
+const localeDraftKey='zl_locale_draft_v1';
+const localeDraftFields=['cfName','cfType','cfBusiness','cfStage','cfTimeline','cfMsg'];
+function saveLocaleDraft(){
+  try{sessionStorage.setItem(localeDraftKey,JSON.stringify({at:Date.now(),target:LANG==='id'?'en':'id',fields:Object.fromEntries(localeDraftFields.map(id=>[id,$('#'+id).value])),wizard:{step:WZ.step,type:WZ.type,features:[...WZ.features],scale:WZ.scale}}));}catch(e){}
+}
+function restoreLocaleDraft(){
+  try{
+    const raw=sessionStorage.getItem(localeDraftKey);sessionStorage.removeItem(localeDraftKey);
+    if(!raw)return;const d=JSON.parse(raw);if(d.target!==LANG||Date.now()-d.at>120000)return;
+    localeDraftFields.forEach(id=>{if(typeof d.fields?.[id]==='string')$('#'+id).value=d.fields[id];});
+    const w=d.wizard||{};WZ.type=W_TYPES.some(x=>x.k===w.type)?w.type:null;WZ.scale=W_SCALES.some(x=>x.k===w.scale)?w.scale:null;
+    WZ.features=new Set((Array.isArray(w.features)?w.features:[]).filter(k=>W_FEATS.some(x=>x.k===k)));
+    WZ.step=Number.isInteger(w.step)&&w.step>=0&&w.step<=3&&WZ.type&&(w.step<3||WZ.scale)?w.step:0;
+    updateLeadHint();renderWizard();
+  }catch(e){}
+}
 
 /* ======================= Data konten ======================= */
 const TECH = () => ['Google AppSheet', 'Google Apps Script', 'Google Sheets', 'Google Workspace', 'Web App', 'HTML · CSS · JavaScript', t('Integrasi API', 'API Integration'), t('Laporan PDF Otomatis', 'Automatic PDF Reports'), t('Otomasi Email', 'Email Automation')];
@@ -1677,6 +1695,7 @@ window.addEventListener('DOMContentLoaded', () => {
   applyLang();       // juga memanggil renderDynamic()
   const leadType=window.zlLead&&window.zlLead.prefill(location.search);
   if(leadType){$('#cfType').value=leadType;updateLeadHint();}
+  restoreLocaleDraft();
   if(leadType && location.hash === "#contact") requestAnimationFrame(() => $("#contact").scrollIntoView({behavior:"auto",block:"start"}));
   initHeroDemo();
   loadChannel();
