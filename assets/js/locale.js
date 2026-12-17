@@ -3,6 +3,7 @@
 'use strict';
 const origin='https://zuralogic.com';
 const core=['/','/services/','/services/website-development/','/services/website-redesign/','/services/business-systems/','/services/automation/','/products/','/about/'];
+const editorial=['/insights/'];
 const fields=['title','category','description','features','includes','terms'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const complete=p=>!!p?.en&&fields.every(k=>k==='title'||k==='category'||k==='description'||String(p[k]||'').trim()?typeof p.en[k]==='string'&&!!p.en[k].trim():true);
@@ -32,6 +33,6 @@ function variant(html,path,lang,meta={},paths=core,paired=true){
  return html;
 }
 function switchPage(e){if(e)e.preventDefault();const a=document.getElementById('langBtn');if(!a)return;const target=a.getAttribute('href');if(!target)return;const next=document.documentElement.dataset.locale==='en'?'id':'en';try{localStorage.setItem('zl_lang',next);}catch(_){}location.assign(target+location.search+location.hash);}
-root.ZLLocale={core,fields,complete,localProduct,productRoute,urlFor,variant,switchPage};
+root.ZLLocale={core,editorial,fields,complete,localProduct,productRoute,urlFor,variant,switchPage};
  if(typeof document!=='undefined'&&document.documentElement.dataset.locale){try{localStorage.setItem('zl_lang',document.documentElement.dataset.locale);}catch(_){}}
 })(typeof window!=='undefined'?window:this);
