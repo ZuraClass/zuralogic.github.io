@@ -1,0 +1,329 @@
+{
+  "articles": [
+    {
+      "slug": "website-brief-checklist",
+      "category": [
+        "Website",
+        "Website"
+      ],
+      "title": [
+        "Checklist sebelum membuat website bisnis",
+        "A practical checklist before building a business website"
+      ],
+      "summary": [
+        "Siapkan tujuan, konten, anggaran dan kriteria penerimaan sebelum meminta penawaran website.",
+        "Prepare goals, content, budget and acceptance criteria before requesting a website quote."
+      ],
+      "sections": [
+        [
+          "Mulai dari hasil, bukan desain",
+          "Start with outcomes, not design",
+          "Tentukan satu tindakan utama yang harus dilakukan pengunjung: menghubungi tim, meminta penawaran, melihat katalog, atau membeli. Sebuah company profile dan landing page kampanye memiliki kebutuhan berbeda. Misalnya, perusahaan jasa instalasi dapat memprioritaskan permintaan survei, sedangkan toko digital memprioritaskan halaman produk.",
+          "Choose the primary action visitors should take: contact the team, request a quote, browse a catalog or buy. A company profile and campaign landing page have different needs. For example, an installation company may prioritize survey requests, while a digital store prioritizes product pages."
+        ],
+        [
+          "Siapkan bahan yang diperlukan",
+          "Prepare the inputs",
+          "Buat daftar layanan, target pelanggan, area layanan, informasi kontak, logo resmi, foto yang boleh digunakan, dan jawaban atas pertanyaan umum. Tentukan siapa yang menyetujui konten. Pisahkan bahan yang sudah siap dari bahan yang masih harus dibuat agar scope penawaran tidak kabur.",
+          "List services, target customers, service areas, contact details, official branding, licensed photos and common questions. Assign a content approver. Separate available material from content that still needs to be produced so the quote has a clear scope."
+        ],
+        [
+          "Tentukan struktur dan integrasi",
+          "Define structure and integrations",
+          "Mulai dari halaman beranda, layanan, tentang, dan kontak. Tambahkan halaman produk atau artikel jika memang dibutuhkan. Catat apakah form mengarah ke WhatsApp, email, CRM, atau checkout pihak ketiga. Tentukan pemilik domain, hosting, dan akun terkait; jangan sertakan password dalam brief.",
+          "Start with home, services, about and contact pages. Add product or editorial pages when needed. Record whether forms lead to WhatsApp, email, CRM or third-party checkout. Identify the owners of the domain, hosting and accounts; do not include passwords in a brief."
+        ],
+        [
+          "Sepakati pengujian sebelum rilis",
+          "Agree on launch acceptance tests",
+          "Minta pengujian navigasi dan form pada ponsel serta desktop, pengecekan link, judul halaman, metadata, dan akses pengelolaan. Tentukan apa saja yang termasuk dalam dokumentasi, revisi, serta dukungan setelah serah terima. Biaya hosting, lisensi dan pemeliharaan perlu dibedakan dari biaya pembangunan awal.",
+          "Request mobile and desktop navigation and form tests, link checks, page titles, metadata and management access. Agree on documentation, revisions and post-handover support. Separate hosting, licensing and maintenance costs from initial development."
+        ],
+        [
+          "Contoh brief yang bisa langsung dipakai",
+          "A brief you can reuse",
+          "Tujuan: memperoleh inquiry untuk jasa instalasi. Audiens: pemilik usaha di kota yang dilayani. Halaman: beranda, layanan, tentang, kontak. CTA: WhatsApp dengan konteks layanan. Bahan: logo dan daftar layanan tersedia; foto masih disiapkan. Kriteria selesai: tampilan mobile rapi, semua link dan CTA berfungsi, akses serta dokumentasi diserahkan. Target waktu dan anggaran: dibahas bersama penyedia.",
+          "Goal: generate installation service inquiries. Audience: business owners in served cities. Pages: home, services, about, contact. CTA: WhatsApp with service context. Assets: logo and service list ready; photos pending. Acceptance: usable mobile layout, working links and CTAs, access and documentation handed over. Timeline and budget: discuss with the provider."
+        ]
+      ],
+      "links": [
+        [
+          "/services/website-development/",
+          "Layanan pembuatan website",
+          "Website development services"
+        ],
+        [
+          "/?service=website-development#contact",
+          "Siapkan brief proyek",
+          "Prepare a project brief"
+        ]
+      ],
+      "sources": []
+    },
+    {
+      "slug": "website-redesign-checklist",
+      "category": [
+        "Website",
+        "Website"
+      ],
+      "title": [
+        "Kapan website bisnis perlu redesign? Checklist audit sebelum memulai",
+        "When should you redesign your business website? An audit checklist"
+      ],
+      "summary": [
+        "Bedakan masalah desain, navigasi dan teknis; pertahankan URL serta fungsi penting saat redesign.",
+        "Separate visual, navigation and technical issues; preserve important URLs and functions during a redesign."
+      ],
+      "sections": [
+        [
+          "Kenali masalah sebenarnya",
+          "Identify the actual problem",
+          "Redesign layak dipertimbangkan ketika informasi layanan sulit ditemukan, tampilan mobile tidak nyaman, atau pengunjung bingung mengambil tindakan berikutnya. Namun, jika masalahnya hanya link kontak rusak atau gambar terlalu berat, perbaikan terarah mungkin lebih efektif daripada mengganti seluruh website.",
+          "Consider redesign when services are hard to find, mobile usability is poor or visitors cannot identify their next action. If the issue is only a broken contact link or oversized images, a targeted fix may be more effective than a full redesign."
+        ],
+        [
+          "Inventarisasi sebelum mengubah apa pun",
+          "Inventory before changing anything",
+          "Catat URL halaman, metadata, formulir, nomor kontak, integrasi pembayaran, aset dan event tracking. Simpan salinan source serta konfigurasi yang diperlukan. Gunakan data Search Console dan analytics yang tersedia untuk memahami halaman yang sudah mendatangkan pengunjung; jika datanya terbatas, jangan menebak hasil konversi.",
+          "Record page URLs, metadata, forms, contact details, payment integrations, assets and tracking events. Keep a copy of the source and required configuration. Use available Search Console and analytics data to identify existing traffic sources; if data is limited, do not guess conversion outcomes."
+        ],
+        [
+          "Lindungi jalur yang sudah bekerja",
+          "Protect what already works",
+          "Jika URL masih relevan, pertahankan. Jika harus berubah, petakan URL lama ke tujuan baru yang benar-benar setara, perbarui internal link dan sitemap, serta gunakan redirect permanen jika hosting mendukungnya. Jangan mengarahkan semua halaman lama ke homepage tanpa mempertimbangkan konteksnya.",
+          "Retain relevant URLs. If they must change, map old URLs to genuinely equivalent destinations, update internal links and the sitemap, and use permanent redirects where hosting supports them. Avoid sending every old page to the homepage regardless of context."
+        ],
+        [
+          "Buat checklist regresi",
+          "Create a regression checklist",
+          "Uji pencarian produk, login jika ada, formulir, tombol WhatsApp, checkout, language switcher, menu mobile dan navigasi keyboard. Bandingkan metadata sebelum dan sesudah. Gunakan staging atau branch review untuk perubahan besar; siapkan cara kembali ke versi sebelumnya jika fungsi penting gagal.",
+          "Test product search, login where applicable, forms, WhatsApp, checkout, language switching, mobile navigation and keyboard access. Compare metadata before and after. Use staging or a review branch for major changes and prepare a rollback if key functions fail."
+        ],
+        [
+          "Contoh nyata dari website ini",
+          "A real example from this website",
+          "Zuralogic.com sendiri menjadi contoh proyek internal: halaman layanan ditambahkan, navigasi dan footer diseragamkan, URL produk lama dipertahankan, dan versi Inggris menggunakan jalur terpisah. Ini menjelaskan pendekatan implementasi, bukan klaim peningkatan trafik atau hasil klien. Untuk proyek Anda, gunakan daftar fungsi wajib sebagai dasar scope redesign.",
+          "Zuralogic.com is our internal example: service pages were added, navigation and footer standardized, legacy product routes retained and English pages given separate paths. This describes the implementation approach, not a claim of traffic improvement or client results. For your project, use a must-keep functionality list to define the redesign scope."
+        ]
+      ],
+      "links": [
+        [
+          "/services/website-redesign/",
+          "Layanan redesign website",
+          "Website redesign services"
+        ],
+        [
+          "/#studio-case",
+          "Lihat proyek internal Zuralogic",
+          "See Zuralogic's internal project"
+        ]
+      ],
+      "sources": [
+        [
+          "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+          "Google Search Central — Site moves with URL changes"
+        ]
+      ]
+    },
+    {
+      "slug": "choose-business-app-platform",
+      "category": [
+        "Sistem bisnis",
+        "Business systems"
+      ],
+      "title": [
+        "AppSheet, Apps Script, atau web app custom: mana yang cocok?",
+        "AppSheet, Apps Script or a custom web app: which fits your business?"
+      ],
+      "summary": [
+        "Pilih teknologi berdasarkan alur kerja, akses, jumlah pengguna, integrasi dan biaya pemeliharaan.",
+        "Choose technology based on workflows, access, users, integrations and maintenance costs."
+      ],
+      "sections": [
+        [
+          "Petakan proses sebelum memilih platform",
+          "Map the process before choosing a platform",
+          "Tulis siapa yang memasukkan data, siapa yang menyetujui, apa yang berubah, dan laporan apa yang diperlukan. Misalnya proses barang masuk melibatkan penerimaan, pengecekan, pembaruan stok, dan laporan. Tentukan apakah pengguna bekerja dari ponsel, desktop, atau keduanya. Platform dipilih setelah kebutuhan tersebut jelas.",
+          "Write down who enters data, who approves it, what changes and what reports are required. Receiving inventory, for example, involves receipt, verification, stock updates and reporting. Identify whether users work on mobile, desktop or both. Choose the platform after these needs are clear."
+        ],
+        [
+          "Kapan mempertimbangkan AppSheet",
+          "When to consider AppSheet",
+          "AppSheet dapat menjadi titik awal ketika kebutuhan didominasi form, daftar, pencatatan lapangan dan workflow data terstruktur. Periksa model lisensi dan akses pengguna sebelum deployment. Template seperti ZURA POS Lite menawarkan titik awal untuk transaksi dan kas kasir, tetapi kesesuaian dengan perangkat dan lisensi harus diperiksa.",
+          "AppSheet can be a starting point when forms, lists, field records and structured workflows dominate. Check licensing and user access before deployment. Templates like ZURA POS Lite provide a starting point for sales and cash management, but device compatibility and licensing must be checked."
+        ],
+        [
+          "Kapan mempertimbangkan Apps Script",
+          "When to consider Apps Script",
+          "Apps Script cocok dipertimbangkan untuk otomasi atau aplikasi yang erat dengan Google Workspace. Contohnya membuat laporan dari spreadsheet atau aplikasi web yang menggunakan Google Sheets sebagai penyimpanan. Perhatikan kuota, durasi eksekusi, izin, konkurensi dan kebutuhan penanganan error. ZURA SM menggunakan pendekatan ini; konfigurasi standar ditujukan untuk satu kasir aktif.",
+          "Consider Apps Script for automation or applications closely tied to Google Workspace, such as spreadsheet reporting or a web app using Google Sheets for storage. Assess quotas, execution time, permissions, concurrency and error handling. ZURA SM uses this approach; its standard configuration is intended for one active cashier."
+        ],
+        [
+          "Kapan web app custom lebih masuk akal",
+          "When a custom web app makes more sense",
+          "Pertimbangkan pengembangan custom jika kebutuhan UI, kontrol akses, integrasi, transaksi bersamaan atau arsitektur database tidak cocok dengan platform yang ada. Pengembangan custom tidak otomatis lebih baik: hosting, keamanan, backup, pemantauan dan pemeliharaan harus ikut dihitung.",
+          "Consider custom development if UI, access control, integration, concurrent transactions or database architecture requirements do not fit existing platforms. Custom development is not automatically better: hosting, security, backup, monitoring and maintenance must be considered."
+        ],
+        [
+          "Gunakan keputusan bertahap",
+          "Make a staged decision",
+          "Mulai dari satu workflow yang dapat diuji. Tentukan volume data, jumlah pengguna aktif, perangkat, data sensitif, kebutuhan laporan, anggaran awal dan biaya berulang. Buat prototipe dengan data contoh; uji akses dan skenario gagal sebelum melibatkan data operasional asli. Jika template sudah memenuhi kebutuhan, tidak perlu membangun ulang dari nol.",
+          "Start with one testable workflow. Specify data volume, active users, devices, sensitive data, reporting needs, initial budget and recurring costs. Prototype with sample data and test permissions and failure cases before using operational data. If a template meets the requirements, there is no need to rebuild from scratch."
+        ]
+      ],
+      "links": [
+        [
+          "/services/business-systems/",
+          "Diskusikan sistem bisnis",
+          "Discuss business systems"
+        ],
+        [
+          "/products/",
+          "Bandingkan aplikasi siap pakai",
+          "Compare ready-to-use apps"
+        ]
+      ],
+      "sources": [
+        [
+          "https://developers.google.com/apps-script/guides/services/quotas",
+          "Google Apps Script — Quotas and limits"
+        ]
+      ]
+    },
+    {
+      "slug": "business-automation-first-workflow",
+      "category": [
+        "Otomasi",
+        "Automation"
+      ],
+      "title": [
+        "Cara memulai otomasi bisnis dari satu pekerjaan berulang",
+        "How to start business automation with one repetitive workflow"
+      ],
+      "summary": [
+        "Gunakan contoh laporan mingguan untuk memetakan input, aturan, output, dan penanganan error.",
+        "Use a weekly reporting example to map inputs, rules, outputs and failure handling."
+      ],
+      "sections": [
+        [
+          "Pilih pekerjaan yang stabil dan terukur",
+          "Choose a stable, measurable task",
+          "Cari tugas yang berulang, punya aturan jelas, dan bisa dikoreksi jika gagal. Contoh: rekap penjualan mingguan dari spreadsheet. Catat waktu pengerjaan manual dan frekuensi aktual selama beberapa siklus. Jangan langsung mengotomasi keputusan yang belum punya aturan atau proses persetujuan yang jelas.",
+          "Find a repetitive task with clear rules and recoverable failures. Example: weekly sales reporting from a spreadsheet. Record actual manual effort and frequency over several cycles. Avoid automating decisions that lack clear rules or an approval process."
+        ],
+        [
+          "Buat kontrak input dan output",
+          "Define input and output contracts",
+          "Untuk laporan mingguan, input dapat berupa tanggal transaksi, ID unik, nilai transaksi dan status. Output berupa rekap periode yang sudah ditentukan. Tentukan zona waktu, transaksi batal, duplikasi, kolom kosong dan siapa penerima laporan. Gunakan data contoh untuk menguji kasus ini.",
+          "For weekly reporting, inputs may include transaction date, unique ID, amount and status. Output is a summary for a defined period. Specify time zone, canceled transactions, duplicates, missing columns and report recipients. Use sample data to test these cases."
+        ],
+        [
+          "Rancang alur yang dapat diulang",
+          "Design a repeatable workflow",
+          "Alur contoh: baca data, validasi format, pilih periode, hitung rekap, buat draft laporan, minta review bila diperlukan, lalu distribusikan. Simpan identitas periode dan status eksekusi untuk mencegah pengiriman ganda. Jika ada data invalid, tandai dan hentikan pengiriman jika diperlukan.",
+          "Example workflow: read data, validate format, select period, aggregate, prepare a draft, request review if required, then distribute. Record the period ID and execution status to prevent duplicate sends. Flag invalid data and stop distribution when necessary."
+        ],
+        [
+          "Pertimbangkan izin, kuota dan pemulihan",
+          "Consider permissions, quotas and recovery",
+          "Batasi akses ke data yang benar-benar diperlukan. Jika menggunakan Apps Script, cek kuota layanan yang sesuai dengan akun dan kebutuhan. Siapkan log yang tidak menyimpan rahasia, notifikasi ketika gagal, dan cara menjalankan ulang tanpa membuat laporan ganda. Pertahankan jalur manual untuk kondisi darurat.",
+          "Limit access to the data actually needed. If using Apps Script, check applicable service quotas for the account and workflow. Prepare logs without secrets, failure notifications and a safe rerun procedure that does not duplicate reports. Retain a manual fallback."
+        ],
+        [
+          "Ukur manfaat secara realistis",
+          "Measure benefits realistically",
+          "Contoh ilustratif: pekerjaan 45 menit tiap minggu yang setelah otomasi membutuhkan 10 menit review menghemat 35 menit per siklus, atau sekitar 140 menit dalam empat minggu. Kurangi waktu pemeliharaan dan koreksi untuk mengukur manfaat bersih. Angka ini contoh perhitungan, bukan hasil proyek Zuralogic.",
+          "Illustrative example: a weekly task taking 45 minutes that requires 10 minutes of review after automation saves 35 minutes per cycle, or about 140 minutes over four weeks. Subtract maintenance and correction time to estimate net benefit. These figures illustrate the calculation, not a Zuralogic project result."
+        ]
+      ],
+      "links": [
+        [
+          "/services/automation/",
+          "Layanan otomasi bisnis",
+          "Business automation services"
+        ],
+        [
+          "/resources/formula-library/",
+          "Jelajahi Formula Library",
+          "Explore Formula Library"
+        ],
+        [
+          "/?service=automation#contact",
+          "Siapkan brief otomasi",
+          "Prepare an automation brief"
+        ]
+      ],
+      "sources": [
+        [
+          "https://developers.google.com/apps-script/guides/services/quotas",
+          "Google Apps Script — Quotas and limits"
+        ]
+      ]
+    },
+    {
+      "slug": "pos-vs-store-management",
+      "category": [
+        "Aplikasi bisnis",
+        "Business apps"
+      ],
+      "title": [
+        "Aplikasi kasir atau sistem manajemen toko? Panduan memilih",
+        "POS or store management system? A practical buying guide"
+      ],
+      "summary": [
+        "Bandingkan kebutuhan transaksi, closing kasir, stok dan laporan sebelum membeli template.",
+        "Compare sales, cash closing, inventory and reporting needs before buying a template."
+      ],
+      "sections": [
+        [
+          "Tentukan masalah utama toko",
+          "Identify the store's main problem",
+          "Jika masalah utama adalah mencatat transaksi dan mencocokkan uang kas saat tutup shift, aplikasi kasir dengan pencatatan kas mungkin cukup. Jika toko juga harus melacak barang masuk, stok fisik, dan dashboard penjualan, sistem manajemen toko menjadi pilihan yang patut dipertimbangkan.",
+          "If the main challenge is recording sales and reconciling cash at shift close, a POS with cash records may be sufficient. If the store must also track incoming goods, physical stock and sales dashboards, a store management system is worth considering."
+        ],
+        [
+          "ZURA POS Lite: fokus kasir dan shift",
+          "ZURA POS Lite: cashier and shift focus",
+          "Template AppSheet ini menyediakan katalog visual, transaksi, pencatatan pembayaran, struk, modal awal, additional cash, cash drop dan laporan closing. Database menggunakan Google Sheets pada akun pembeli. Lisensi AppSheet jika diperlukan tidak termasuk harga template; cek juga kompatibilitas perangkat cetak.",
+          "This AppSheet template offers a visual catalog, transactions, payment records, receipts, initial cash, additional cash, cash drops and closing reports. Its database uses Google Sheets in the buyer's account. AppSheet licensing, if needed, is excluded from the template price; also verify printing device compatibility."
+        ],
+        [
+          "ZURA SM: fokus operasional toko",
+          "ZURA SM: store operations focus",
+          "Template berbasis Apps Script dan Google Sheets mencakup dashboard, POS dengan pengurangan stok barang stok, barang masuk, stock opname, peran Admin dan Kasir, serta pengaturan struk. Konfigurasi standar ditujukan untuk satu kasir aktif; penggunaan beberapa kasir bersamaan memerlukan konfigurasi tambahan.",
+          "The Apps Script and Google Sheets template includes a dashboard, POS with stock deductions for stock items, incoming goods, stocktaking, Admin and Cashier roles and receipt settings. The standard configuration is intended for one active cashier; multiple simultaneous cashiers require additional configuration."
+        ],
+        [
+          "Uji skenario sebelum membeli",
+          "Test scenarios before buying",
+          "Buat daftar contoh transaksi tunai dan non-tunai, pengembalian atau koreksi, barang stok dan non-stok, akses pengguna, laporan yang wajib ada, serta perangkat yang digunakan. Tanyakan apakah skenario yang belum tercantum didukung. Jangan menganggap template otomatis memenuhi kebutuhan multi-cabang atau integrasi akuntansi.",
+          "List sample cash and non-cash transactions, returns or corrections, stock and non-stock items, user access, required reports and devices. Ask whether scenarios not explicitly listed are supported. Do not assume a template automatically meets multi-branch or accounting integration requirements."
+        ],
+        [
+          "Hitung total biaya penggunaan",
+          "Consider total cost of use",
+          "Kedua produk ditawarkan sebagai pembelian template sekali bayar, bukan perangkat kasir fisik. Periksa biaya platform pihak ketiga, setup, perangkat, pemeliharaan dan kustomisasi. Baca isi paket dan ketentuan pada halaman produk sebelum checkout. Jika kebutuhan tidak sesuai produk standar, diskusikan sistem custom terlebih dahulu.",
+          "Both products are offered as one-time template purchases, not physical POS hardware. Consider third-party platform fees, setup, devices, maintenance and customization. Review package contents and terms on the product page before checkout. If standard products do not fit, discuss a custom system first."
+        ]
+      ],
+      "links": [
+        [
+          "/products/zura-pos-lite-aplikasi-kasir-siap-pakai-untuk-usaha-kecil/",
+          "Lihat ZURA POS Lite",
+          "Explore ZURA POS Lite"
+        ],
+        [
+          "/products/zura-sm-aplikasi-manajemen-toko-berbasis-web/",
+          "Lihat ZURA SM",
+          "Explore ZURA SM"
+        ],
+        [
+          "/services/business-systems/",
+          "Diskusikan sistem custom",
+          "Discuss a custom system"
+        ]
+      ],
+      "sources": []
+    }
+  ]
+}
