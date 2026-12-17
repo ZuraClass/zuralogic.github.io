@@ -177,3 +177,8 @@ body.studio-home{margin:0;background:var(--studio-paper);color:var(--studio-ink)
 }
 @media(max-width:359px){.studio-mode-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-app-mock{gap:6px}.studio-app-detail{padding:8px}}
 @media(prefers-reduced-motion:reduce){.studio-mode-panel,.studio-orbit>span,.studio-system-chart i{animation:none!important}.studio-btn{transition:none!important}}
+
+/* Motion toggle and quieter service illustrations. */
+.studio-auto{min-height:32px;display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #405779;border-radius:6px;color:#d4e0f6;font-size:10px;white-space:nowrap}
+.studio-auto i{width:6px;height:6px;background:#8295b1;border-radius:50%;flex:none}.studio-auto[aria-pressed=true] i{background:#80d7b5}
+.studio-service-art{opacity:.55}@media(max-width:639px){.studio-service-art{opacity:.28}}
