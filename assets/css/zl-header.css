@@ -40,3 +40,11 @@
 
 #nav .zl-nav-link[aria-current="page"]{background:#edf2ff;color:#2a46cc}
 @media(min-width:1024px) and (max-width:1140px){#nav .zl-header-inner{gap:10px;padding-inline:24px}#nav .zl-desktop-nav{gap:3px}#nav .zl-nav-link,#nav .zl-nav-group>summary{padding-inline:10px}}
+
+/* Phase 08: keyboard navigation, anchor clearance and compact small-screen header. */
+html{scroll-padding-top:88px}
+.zl-skip-link{position:fixed;z-index:1000;top:8px;left:8px;transform:translateY(-160%);padding:12px 16px;background:#fff;color:#101e36;font:700 14px/1.4 Inter,system-ui,sans-serif;border:2px solid #2563eb;border-radius:8px}.zl-skip-link:focus{transform:none;outline:3px solid #6499ff;outline-offset:2px}
+#nav .zl-header-inner,#nav .zl-nav-link,#nav .zl-nav-group>summary,#nav .zl-wa,#nav .zl-lang{box-sizing:border-box}
+@media(max-width:639px){html{scroll-padding-top:76px}}
+@media(max-width:350px){#nav .zl-header-inner{padding-inline:12px}#nav .zl-brand img{width:105px}#nav .zl-header-actions{gap:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

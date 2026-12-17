@@ -1,0 +1,65 @@
+// From repository root: node scripts/check-site.mjs
+// Dependency-free static release gate. It does not replace browser, PSI or live checks.
+import fs from 'node:fs';
+const origin='https://zuralogic.com';
+const read=p=>fs.readFileSync(p,'utf8');
+const exists=p=>fs.existsSync(p);
+const fileFor=p=>p==='/'?'index.html':p.endsWith('/')?p.slice(1)+'index.html':p.slice(1);
+const getAttr=(tag,key)=>tag.match(new RegExp('(?:^|\\s)'+key+'="([^"]*)"','i'))?.[1];
+const plain=s=>s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,m=>m.match(/^<script\b[^>]*>/i)[0]).replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'').replace(/<!--[\s\S]*?-->/g,'');
+const allURLs=xml=>[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+function auditSite(read,exists,selected){
+ const errors=[],xml=read('sitemap.xml'),urls=allURLs(xml),urlSet=new Set(urls),cache=new Map();
+ const fail=(file,message)=>errors.push(file+': '+message);
+ const load=path=>{if(!cache.has(path)){const html=read(path),body=plain(html),ids=[...body.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);cache.set(path,{html,body,ids});}return cache.get(path);};
+ if(!urls.length||urls.length!==urlSet.size)fail('sitemap.xml','Empty or duplicate URLs');
+ const targets=selected||urls;
+ for(const url of targets){
+  if(!url.startsWith(origin+'/')){fail('sitemap.xml','Unexpected URL '+url);continue;}
+  const path=fileFor(url.slice(origin.length));
+  if(!exists(path)){fail(path,'Missing sitemap destination');continue;}
+  const {html,body,ids}=load(path);
+  const canonical=[...html.matchAll(/<link\b[^>]*>/gi)].filter(m=>getAttr(m[0],'rel')==='canonical').map(m=>getAttr(m[0],'href'));
+  if(canonical.length!==1||canonical[0]!==url)fail(path,'Invalid canonical');
+  if((body.match(/<h1\b/gi)||[]).length!==1)fail(path,'Expected one H1');
+  if(new Set(ids).size!==ids.length)fail(path,'Duplicate static HTML ID');
+  const robots=[...html.matchAll(/<meta\b[^>]*>/gi)].find(m=>getAttr(m[0],'name')==='robots');
+  if(robots&&/noindex/i.test(getAttr(robots[0],'content')||''))fail(path,'Noindex URL in sitemap');
+  const alternates=[...html.matchAll(/<link\b[^>]*>/gi)].filter(m=>getAttr(m[0],'hreflang')).map(m=>[getAttr(m[0],'hreflang'),getAttr(m[0],'href')]);
+  if(alternates.length){
+   const base=url.startsWith(origin+'/en/')?origin+url.slice((origin+'/en').length):url;
+   const expected={id:base,en:origin+'/en'+base.slice(origin.length),'x-default':base};
+   if(alternates.length!==3||new Set(alternates.map(a=>a[0])).size!==3||alternates.some(([lang,href])=>expected[lang]!==href||!urlSet.has(href)))fail(path,'Invalid ID/EN/x-default cluster');
+   for(const [,href] of alternates){
+    if(!href||!urlSet.has(href))continue;
+    const dest=fileFor(href.slice(origin.length));
+    if(!exists(dest)){fail(path,'Missing alternate '+href);continue;}
+    const links=[...load(dest).html.matchAll(/<link\b[^>]*>/gi)].filter(m=>getAttr(m[0],'hreflang')).map(m=>getAttr(m[0],'href'));
+    if(!links.includes(url))fail(path,'Missing reciprocal hreflang '+href);
+   }
+  }
+  for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+   try{if(m[1].includes('application/ld+json'))JSON.parse(m[2]);else if(!/\bsrc=|type=["']module/.test(m[1]))new Function(m[2]);}
+   catch(e){fail(path,'Script/JSON-LD syntax: '+e.message);}
+  }
+  for(const m of body.matchAll(/<(?:a|img|script|link|iframe|source)\b[^>]*>/gi)){
+   const href=getAttr(m[0],'href')||getAttr(m[0],'src');
+   if(!href)continue;
+   let local=href.startsWith(origin+'/')?href.slice(origin.length):href;
+   if(local.startsWith('#')){
+    const id=local.slice(1);if(id&&!ids.includes(id))fail(path,'Missing local anchor '+local);continue;
+   }
+   if(!local.startsWith('/')||local.startsWith('//'))continue;
+   const [pathname,hash='']=local.split('#'),target=fileFor(pathname.split('?')[0]);
+   if(!exists(target)){fail(path,'Missing local path '+href);continue;}
+   if(hash&&target.endsWith('.html')&&!load(target).ids.includes(hash))fail(path,'Missing destination anchor '+href);
+  }
+ }
+ for(const p of ['auth/index.html','catalog/index.html','insights-admin/index.html']){
+  if(!exists(p)||!/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(read(p)))fail(p,'Admin/auth must remain noindex');
+ }
+ return {checked:targets.length,total:urls.length,errors};
+}
+const report=auditSite(read,exists);
+if(report.errors.length){console.error(report.errors.join('\n'));console.error('Failed: '+report.errors.length+' issues.');process.exitCode=1;}
+else console.log('PASS: '+report.checked+' sitemap pages, canonical, hreflang, static internal links/anchors, inline JS and JSON-LD; admin noindex.');

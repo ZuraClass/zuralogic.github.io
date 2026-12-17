@@ -3,6 +3,10 @@
   'use strict';
   const header=document.getElementById('nav');
   if(!header)return;
+  const lang=document.documentElement.lang==='en'?'en':'id';
+  const main=document.querySelector('main');if(main&&!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
+  header.querySelectorAll('nav a[href],.zl-mobile-nav a[href]').forEach(a=>{const u=new URL(a.href,location.href);if(u.origin===location.origin&&!u.hash&&!u.search&&u.pathname===location.pathname)a.setAttribute('aria-current','page');});
+  const languageLink=header.querySelector('[data-language-link]');if(languageLink)languageLink.setAttribute('aria-label',lang==='id'?'Switch to English':'Ganti ke Bahasa Indonesia');
   const groups=Array.from(header.querySelectorAll('.zl-nav-group'));
   const menu=document.getElementById('mobileMenu'), toggle=document.getElementById('menuBtn');
   function closeGroups(except){groups.forEach(g=>{if(g!==except)g.open=false;});}

@@ -63,11 +63,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- Versi dipatok supaya ikon brand (instagram, youtube, facebook) tetap tersedia -->
   <script defer src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
-  <script defer src="/assets/js/home/icons.js?v=1"></script>
-  <script defer src="/assets/js/home/studio.js?v=2"></script>
+  <script defer src="/assets/js/home/icons.js?v=2"></script>
+  <script defer src="/assets/js/home/studio.js?v=3"></script>
 
   <script>
-    tailwind.config = {
+    if(window.tailwind) tailwind.config = {
       theme: { extend: {
         fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'] },
         colors: { zura: { navy: '#0A1931', deep: '#152A4A', blue: '#2563EB', light: '#EFF6FF', ice: '#DBEAFE' } }
@@ -290,16 +290,17 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/zl-tokens.css" />
-  <link rel="stylesheet" href="/assets/css/zl-studio.css?v=studio-2" />
+  <link rel="stylesheet" href="/assets/css/zl-studio.css?v=studio-3" />
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zuralogic.com/#organization","name":"Zuralogic","url":"https://zuralogic.com/","logo":{"@type":"ImageObject","url":"https://zuralogic.com/contents/imgheader.png","width":1330,"height":264},"description":"Studio teknologi dan produk digital berbasis di Indonesia yang menawarkan pembuatan website, redesign website, sistem bisnis custom, aplikasi siap pakai, dan edukasi.","sameAs":["https://www.youtube.com/@zuraclass","https://www.instagram.com/zuralogic/","https://www.tiktok.com/@zuralogic","https://www.threads.com/@zuralogic","https://www.facebook.com/zuraclass"]},{"@type":"WebSite","@id":"https://zuralogic.com/#website","url":"https://zuralogic.com/","name":"Zuralogic","publisher":{"@id":"https://zuralogic.com/#organization"},"inLanguage":["id","en"]},{"@type":"WebPage","@id":"https://zuralogic.com/en/#webpage","url":"https://zuralogic.com/en/","name":"Website Development, Business Apps & Automation | Zuralogic","description":"Zuralogic is an Indonesia-based technology studio offering professional websites, website redesign, ready-to-use apps, custom business systems and automation.","isPartOf":{"@id":"https://zuralogic.com/#website"},"about":{"@id":"https://zuralogic.com/#organization"},"inLanguage":"en"},{"@type":"Service","@id":"https://zuralogic.com/services/website-development/#service","name":"Website development","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/website-development/"},{"@type":"Service","@id":"https://zuralogic.com/services/website-redesign/#service","name":"Website redesign","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/website-redesign/"},{"@type":"Service","@id":"https://zuralogic.com/services/business-systems/#service","name":"Custom business systems","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/business-systems/"},{"@type":"Service","@id":"https://zuralogic.com/services/automation/#service","name":"Business automation","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/automation/"}]}</script>
-  <link rel="stylesheet" href="/assets/css/zl-header.css?v=1">
-  <script defer src="/assets/js/header.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/css/zl-header.css?v=2">
+  <script defer src="/assets/js/header.js?v=2"></script>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
-  <script defer src="/assets/js/footer.js?v=1"></script>
+  <script defer src="/assets/js/footer.js?v=2"></script>
   <link rel="stylesheet" href="/assets/css/zl-leads.css?v=1">
   <script defer src="/assets/js/leads.js?v=1"></script>
-<script src="/assets/js/locale.js?v=1"></script>
+<script src="/assets/js/locale.js?v=3"></script>
+<noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>
 <link rel="alternate" hreflang="id" href="https://zuralogic.com/">
 <link rel="alternate" hreflang="en" href="https://zuralogic.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://zuralogic.com/">
@@ -340,7 +341,7 @@
        ===================================================================== -->
   <header id="nav" class="zl-site-header"><div class="zl-header-inner"><a href="/en/" class="zl-brand" aria-label="Zuralogic"><img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic"></a><nav class="zl-desktop-nav" aria-label="Main navigation"><details class="zl-nav-group"><summary><span data-en="Solutions">Solutions</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="zl-dropdown"><a href="/en/services/"><span data-en="All services">All services</span></a><a href="/en/services/website-development/"><span data-en="Website development">Website development</span></a><a href="/en/services/website-redesign/"><span data-en="Website redesign">Website redesign</span></a><a href="/en/services/business-systems/"><span data-en="Custom business systems">Custom business systems</span></a><a href="/en/services/automation/"><span data-en="Business automation">Business automation</span></a><a href="#start"><span data-en="Find your path">Find your path</span></a></div></details><a href="/en/products/" class="zl-nav-link" data-track="nav_product"><span data-en="Products">Products</span></a><a href="/en/insights/" class="zl-nav-link"><span data-en="Insights">Insights</span></a><details class="zl-nav-group"><summary><span data-en="Learn">Learn</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="zl-dropdown"><a href="#youtube"><span data-en="ZuraClass & tutorials">ZuraClass & tutorials</span></a><a href="/resources/formula-library/"><span data-en="Formula Library">Formula Library</span></a><a href="/resources/svg-iconpack-free/"><span data-en="SVG Icon Library">SVG Icon Library</span></a><a href="#umkm"><span data-en="MSME training">MSME training</span></a></div></details><a href="/en/about/" class="zl-nav-link"><span data-en="About">About</span></a></nav><div class="zl-header-actions"><a id="langBtn" class="zl-lang" aria-label="Ganti bahasa / Switch language" href="/" data-language-link><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6m-7 0 6-6m-8-3h12M8 2v3m4 0c-1 5-4 9-9 12m12 4 4-10 4 10m-7-3h6"/></svg><span id="langLabel">EN</span></a><a class="zl-wa" href="https://wa.me/6282177755114" data-wa data-track="nav_cta" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/></svg><span>WhatsApp</span></a><button type="button" id="menuBtn" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div><div id="mobileMenu" style="display:none"><div class="zl-mobile-nav"><details class="zl-nav-group"><summary><span data-en="Solutions">Solutions</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="zl-dropdown"><a href="/en/services/"><span data-en="All services">All services</span></a><a href="/en/services/website-development/"><span data-en="Website development">Website development</span></a><a href="/en/services/website-redesign/"><span data-en="Website redesign">Website redesign</span></a><a href="/en/services/business-systems/"><span data-en="Custom business systems">Custom business systems</span></a><a href="/en/services/automation/"><span data-en="Business automation">Business automation</span></a><a href="#start"><span data-en="Find your path">Find your path</span></a></div></details><a href="/en/products/" class="zl-nav-link" data-track="nav_product"><span data-en="Products">Products</span></a><a href="/en/insights/" class="zl-nav-link"><span data-en="Insights">Insights</span></a><details class="zl-nav-group"><summary><span data-en="Learn">Learn</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="zl-dropdown"><a href="#youtube"><span data-en="ZuraClass & tutorials">ZuraClass & tutorials</span></a><a href="/resources/formula-library/"><span data-en="Formula Library">Formula Library</span></a><a href="/resources/svg-iconpack-free/"><span data-en="SVG Icon Library">SVG Icon Library</span></a><a href="#umkm"><span data-en="MSME training">MSME training</span></a></div></details><a href="/en/about/" class="zl-nav-link"><span data-en="About">About</span></a><a class="zl-wa" href="https://wa.me/6282177755114" data-wa data-track="nav_cta" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/></svg><span>WhatsApp</span></a></div></div></header>
 
-  <main id="main">
+  <main tabindex="-1" id="main">
   <!-- =====================================================================
        HERO V3 · premium layout + practical conversion paths
        ===================================================================== -->
@@ -939,7 +940,7 @@
        ===================================================================== -->
   <footer class="zl-site-footer">
   <div class="zl-footer-inner">
-    <div><a class="zl-brand" href="/en/" aria-label="Zuralogic"><img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic"  /></a>
+    <div><a class="zl-brand" href="/en/" aria-label="Zuralogic"><img loading="lazy" src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic"  /></a>
       <p class="zl-footer-copy"><strong data-footer-id="Teknologi yang bekerja untuk bisnis Anda." data-footer-en="Technology that works for your business.">Technology that works for your business.</strong><span data-footer-id="Tampil lebih profesional, sederhanakan operasional, dan buka peluang pertumbuhan dengan website, aplikasi, serta otomasi yang sesuai kebutuhan bisnis Anda." data-footer-en="Build a stronger digital presence, simplify your operations, and create room to grow with websites, apps, and automation built around your needs.">Build a stronger digital presence, simplify your operations, and create room to grow with websites, apps, and automation built around your needs.</span></p>
     </div>
     <div><h2 data-footer-id="Jelajahi" data-footer-en="Explore">Explore</h2>
@@ -1459,7 +1460,7 @@ function renderChannel() {
   else if (c.views != null) stats.push([fmtN(c.views), t('Total tayangan', 'Total views'), 'eye']);
   box.innerHTML = `
     <div class="flex items-center gap-4 min-w-0">
-      ${c.thumbnail ? `<img src="${esc(c.thumbnail)}" alt="${esc(name)}" referrerpolicy="no-referrer" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-white shadow-xl shrink-0" />`
+      ${c.thumbnail ? `<img src="${esc(c.thumbnail)}" alt="${esc(name)}" loading="lazy" decoding="async" width="96" height="96" referrerpolicy="no-referrer" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-white shadow-xl shrink-0" />`
         : `<span class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-zura-navy to-blue-600 text-white grid place-items-center shrink-0 shadow-xl"><i data-lucide="youtube" class="w-9 h-9"></i></span>`}
       <div class="min-w-0">
         <div class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">${t('Channel YouTube', 'YouTube channel')}</div>

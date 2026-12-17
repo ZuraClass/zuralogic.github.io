@@ -2,10 +2,19 @@
 (function () {
   'use strict';
   function init() {
+    // Pause only decorative continuous animations; never hide content or stop an active interaction.
+    if('IntersectionObserver' in window){
+      const motion=document.querySelectorAll('.blob,.bob,.scanline,.flow,.pagescroll,.spin-slow,.ping2,.marquee-track,.studio-orbit>span');
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('zl-motion-paused',!entry.isIntersecting)),{rootMargin:'120px'});
+      motion.forEach(el=>observer.observe(el));
+    }
+    function syncVisibility(){document.documentElement.classList.toggle('zl-page-hidden',document.hidden);}
+    document.addEventListener('visibilitychange',syncVisibility);syncVisibility();
     const lab = document.querySelector('.studio-lab');
     if (!lab) return;
     const tabs = Array.from(lab.querySelectorAll('[data-studio-mode]'));
     const panels = Array.from(lab.querySelectorAll('[data-studio-panel]'));
+    if(!tabs.length)return;
     let current = 0, paused = false, visible = true;
     const auto = lab.querySelector("[data-studio-auto]");
     function setPaused(value) { paused = value; if (auto) auto.setAttribute("aria-pressed", String(!paused)); }
