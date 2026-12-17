@@ -29,6 +29,15 @@ function themeHTML(html,path){
   const patterns={home:/<section\b[^>]*id="hero"[^>]*>/,service:/<section class="hero(?: [^"]*)?">/,insights:/<section class="insights-hero">/,product:/<div class="pd-top">/,about:/<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-14 sm:pb-20">/,catalog:/<div class="max-w-2xl fade-up">/,resource:/<div class="mb-10 text-center max-w-3xl mx-auto">/,help:/<main\b[^>]*>/,legal:/<div class="relative rounded-3xl overflow-hidden border border-blue-200\/90 bg-gradient-to-r from-zura-navy via-zura-deep to-blue-800 text-white p-8 sm:p-12 shadow-xl">/};
   html=html.replace(patterns[type],tag=>tag.slice(0,-1)+' data-zl-aurora="'+type+'">');
  }
+ const english=/<html\b[^>]*\blang="en"/i.test(html);
+ const action=(href,id,en)=>'<a class="zl-aurora-action" href="'+href+'" data-aurora-action><span data-en="'+en+'">'+(english?en:id)+'</span><span aria-hidden="true"> ↗</span></a>';
+ if(type==='catalog'&&!html.includes('data-aurora-action'))html=html.replace(/(<\/p>)(\s*<\/div>\s*<!-- Controls -->)/,(_,end,rest)=>end+action('#q','Jelajahi produk','Browse products')+rest);
+ if(type==='insights'&&!html.includes('data-aurora-action')){
+  const hub=p==='/insights/';
+  if(hub)html=html.replace('<div class="shell insights-body">','<div class="shell insights-body" id="zl-insight-guides">');
+  html=html.replace('</div><figure class="insights-hero-figure">',()=>action(hub?'#zl-insight-guides':'#step-1',hub?'Jelajahi panduan':'Baca panduan',hub?'Explore guides':'Read the guide')+'</div><figure class="insights-hero-figure">');
+ }
+
  return html;
 }
 
