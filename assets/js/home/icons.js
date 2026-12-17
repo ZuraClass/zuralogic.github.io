@@ -2,6 +2,15 @@
 (function () {
   'use strict';
   const paths = {
+    'x':'M6 6l12 12M18 6 6 18','arrow-down':'M12 5v14m-7-7 7 7 7-7','chevron-down':'m6 9 6 6 6-6','chevron-left':'m15 18-6-6 6-6','chevron-right':'m9 18 6-6-6-6',
+    'shopping-cart':'M2 3h3l3 12h11l2-8H6M10 20h.01M18 20h.01','eye':'M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+    'image':'M3 3h18v18H3ZM3 16l5-5 4 4 3-3 6 6M16 7h.01','images':'M6 3h15v15H6ZM3 7v14h14M6 14l4-4 4 4 2-2 5 5',
+    'maximize-2':'M14 3h7v7M21 3l-7 7M3 14v7h7M3 21l7-7','link':'M10 13l4-4m-6 6-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m4 10a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2',
+    'share-2':'M6 12l12-7M6 12l12 7M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+    'headset':'M3 13V11a9 9 0 0 1 18 0v6c0 3-3 4-7 4M3 12h4v7H3ZM17 12h4v7h-4Z',
+    'sparkles':'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6ZM5 16v6m-3-3h6M20 14v6m-3-3h6',
+    'store':'M3 10h18v11H3ZM2 10l2-7h16l2 7M9 21v-7h6v7',
+    'warehouse':'M3 9l9-6 9 6v12H3ZM7 21v-9h10v9M7 16h10',
     'arrow-left':'M19 12H5m7 7-7-7 7-7','arrow-right':'M5 12h14m-7-7 7 7-7 7','arrow-up-right':'M7 17 17 7M7 7h10v10',
     'menu':'M4 6h16M4 12h16M4 18h16','check':'m5 12 4 4L19 6','check-circle-2':'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7 12l3 3 7-7',
     'message-circle':'M21 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4Z','messages-square':'M3 4h14v11H7l-4 3V4Zm16 4h2v12l-4-3h-6',
@@ -40,7 +49,7 @@
     'list':'M8 5h13M8 12h13M8 19h13M3 5h1m-1 7h1m-1 7h1',
     'plus-circle':'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7 12h10m-5-5v10'
   };
-  const aliases = {'blocks':'boxes','building-2':'home','clipboard-check':'file-text','file-check-2':'file-text','folder-kanban':'layout-dashboard','gauge':'bar-chart-3','list-video':'list','video':'youtube','bell-plus':'bell','key-round':'lock','settings-2':'settings','shapes':'boxes','scan-line':'qr-code','plug-zap':'zap','rocket':'zap','flame':'zap','hammer':'settings','handshake':'users','mouse-pointer-click':'check','pen-tool':'file-text','rotate-ccw':'arrow-left','at-sign':'mail','sigma':'bar-chart-3','wifi-off':'info'};
+  const aliases = {'check-circle':'check-circle-2','globe-2':'globe','package-open':'package','blocks':'boxes','building-2':'home','clipboard-check':'file-text','file-check-2':'file-text','folder-kanban':'layout-dashboard','gauge':'bar-chart-3','list-video':'list','video':'youtube','bell-plus':'bell','key-round':'lock','settings-2':'settings','shapes':'boxes','scan-line':'qr-code','plug-zap':'zap','rocket':'zap','flame':'zap','hammer':'settings','handshake':'users','mouse-pointer-click':'check','pen-tool':'file-text','rotate-ccw':'arrow-left','at-sign':'mail','sigma':'bar-chart-3','wifi-off':'info'};
   window.zlFallbackIcons = function () {
     document.querySelectorAll('i[data-lucide]').forEach(function (el) {
       const name = el.getAttribute('data-lucide');
