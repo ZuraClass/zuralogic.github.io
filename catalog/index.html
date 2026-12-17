@@ -495,7 +495,7 @@ function openEditor(id) {
     isNew: !p, id: p ? p.id : 'p' + Date.now().toString(36) + rid().slice(0, 3), slug: p ? p.slug : '',
     title: p ? p.title : '', category: p ? p.category : '', tags: p ? [...p.tags] : [], description: p ? p.description : '',
     en: {...(p&&p.en||{})},
-    published: p ? p.published : true, createdAt: p ? p.createdAt : null, checkoutUrl: p ? (p.checkoutUrl || '') : '',
+    baseUpdatedAt: p ? p.updatedAt : null, published: p ? p.published : true, createdAt: p ? p.createdAt : null, checkoutUrl: p ? (p.checkoutUrl || '') : '',
     lemonCheckoutUrl: p ? (p.lemonCheckoutUrl || '') : '', shareImage: p ? (p.shareImage || null) : null,
     features: p ? (p.features || '') : '', includes: p ? (p.includes || '') : '', terms: p ? (p.terms || '') : '',
     normalPrice: p && p.normalPrice !== null ? String(p.normalPrice) : '',
@@ -745,7 +745,7 @@ async function saveEditor() {
     setBusy(files.length ? `Mengunggah ${files.length} gambar & menyimpan…` : 'Menyimpan…');
     const fresh = await loadRemote(), now = new Date().toISOString();
     const idx = fresh.products.findIndex(p => p.id === e.id);
-    if(!e.isNew && (idx<0 || !S.data.products.some(p=>p.id===e.id&&p.updatedAt===fresh.products[idx].updatedAt)))throw conflict();
+    if(!e.isNew && (idx<0 || e.baseUpdatedAt!==fresh.products[idx].updatedAt))throw conflict();
     let slug = e.slug;
     if (!slug) { const rawBase = slugify(e.title); const base = rawBase === 'share' ? 'share-product' : rawBase; slug = base; let n = 2; while (fresh.products.some(p => p.slug === slug && p.id !== e.id)) slug = base + '-' + n++; }
     const prod = { id: e.id, slug, title: e.title.trim(), category: e.category.trim(), tags: e.tags, description: e.description, features: e.features.trim(), includes: e.includes.trim(), terms: e.terms.trim(),
