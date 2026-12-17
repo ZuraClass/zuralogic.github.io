@@ -1,0 +1,37 @@
+/* Shared Studio V1 header — homepage and service pages. No utility CDN needed. */
+#nav.zl-site-header{position:sticky;top:0;z-index:50;background:#fff;color:#101e36;border-bottom:1px solid #dce3ee;box-shadow:none;font:600 14px/1.4 Inter,system-ui,sans-serif;overflow:visible}
+#nav .zl-header-inner{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:76px;padding:12px clamp(20px,4vw,48px)}
+#nav .zl-brand{display:flex;align-items:center;flex:none}
+#nav .zl-brand img{display:block;width:clamp(110px,14vw,160px);height:auto;max-height:34px;object-fit:contain}
+#nav .zl-desktop-nav{display:none;align-items:center;gap:8px}
+#nav .zl-nav-link,#nav .zl-nav-group>summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:12px 14px;color:#34445f;border-radius:8px;font:600 14px/1.4 Inter,system-ui,sans-serif;white-space:nowrap;text-decoration:none}
+#nav .zl-nav-link:hover,#nav .zl-nav-group>summary:hover,#nav .zl-nav-group[open]>summary{background:#edf2ff;color:#2a46cc}
+#nav .zl-nav-group{position:relative;margin:0;padding:0}
+#nav .zl-nav-group>summary{cursor:pointer;list-style:none}
+#nav .zl-nav-group>summary::-webkit-details-marker{display:none}
+#nav .zl-nav-group>summary::marker{content:""}
+#nav .zl-nav-group>summary svg{width:14px;height:14px;transition:transform .16s ease}
+#nav .zl-nav-group[open]>summary svg{transform:rotate(180deg)}
+#nav .zl-dropdown{position:absolute;top:calc(100% + 7px);left:0;min-width:250px;width:max-content;max-width:310px;display:grid;padding:6px;border:1px solid #dce3ee;border-radius:12px;background:white;box-shadow:0 14px 36px #101e3620;z-index:60}
+#nav .zl-nav-group:not([open])>.zl-dropdown{display:none}
+#nav .zl-dropdown a{display:flex;align-items:center;gap:10px;padding:11px 12px;min-height:44px;color:#34445f;border-radius:7px;text-decoration:none;white-space:normal;font-size:14px}
+#nav .zl-dropdown a:hover,#nav .zl-dropdown a[aria-current=page]{background:#edf2ff;color:#2a46cc}
+#nav .zl-dropdown a:first-child{font-weight:700;border-bottom:1px solid #e7ecf4;border-radius:7px 7px 0 0}
+#nav .zl-header-actions{display:flex;align-items:center;gap:8px;flex:none}
+#nav button{font:700 12px/1.4 Inter,system-ui,sans-serif;min-width:44px;min-height:44px;border-radius:9px;cursor:pointer}
+#nav .zl-lang,#nav #menuBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 11px;background:white;border:1px solid #dce3ee;color:#34445f}
+#nav .zl-lang svg{color:#2563eb;width:16px;height:16px}
+#nav #menuBtn svg{width:20px;height:20px}
+#nav .zl-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:9px;background:#09152a;color:white;white-space:nowrap;font:700 14px/1.4 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:none}
+#nav .zl-wa svg{width:16px;height:16px;flex:none}
+#nav .zl-wa:hover{background:#2a46cc}
+#nav :focus-visible{outline:3px solid #6499ff;outline-offset:3px}
+#nav #mobileMenu{background:white;border-top:1px solid #dce3ee;max-height:calc(100dvh - 76px);overflow-y:auto;padding:12px clamp(20px,4vw,48px) 16px}
+#nav .zl-mobile-nav{display:grid;gap:3px}
+#nav .zl-mobile-nav>.zl-nav-link,#nav .zl-mobile-nav>.zl-nav-group>summary{width:100%;justify-content:space-between;border-bottom:1px solid #edf1f7;white-space:normal}
+#nav .zl-mobile-nav .zl-dropdown{position:static;min-width:0;width:100%;max-width:none;box-shadow:none;border:0;border-left:2px solid #dce3ee;border-radius:0;padding:2px 0 2px 10px;margin:4px 0}
+#nav .zl-mobile-nav .zl-wa{margin-top:8px}
+@media(min-width:1024px){#nav .zl-desktop-nav{display:flex}#nav #menuBtn,#nav #mobileMenu{display:none!important}}
+@media(max-width:1023px){#nav .zl-desktop-nav{display:none}#nav #menuBtn{display:inline-flex}}
+@media(max-width:639px){#nav .zl-header-inner{min-height:64px;padding:10px 18px;gap:8px}#nav .zl-header-actions>.zl-wa{display:none}#nav #mobileMenu{max-height:calc(100dvh - 64px);padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){#nav .zl-nav-group>summary svg{transition:none}}

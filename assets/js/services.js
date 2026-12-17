@@ -9,7 +9,7 @@
   function apply(){
     document.documentElement.lang=lang;
     trans.forEach(el=>{el.textContent=lang==='en'?el.dataset.en:el.dataset.id;});
-    if(langBtn){langBtn.textContent=lang.toUpperCase();langBtn.setAttribute('aria-label',lang==='id'?'Switch to English':'Ganti ke Bahasa Indonesia');}
+    if(langBtn){const label=langBtn.querySelector('#langLabel');if(label)label.textContent=lang.toUpperCase();langBtn.setAttribute('aria-label',lang==='id'?'Switch to English':'Ganti ke Bahasa Indonesia');}
     document.querySelectorAll('[data-wa-en]').forEach(a=>{a.href=lang==='en'?a.dataset.waEn:a.dataset.waId;});
   }
   if(langBtn)langBtn.addEventListener('click',()=>{lang=lang==='id'?'en':'id';try{localStorage.setItem('zl_lang',lang);}catch(e){}apply();});
