@@ -56,7 +56,7 @@
   <!-- Versi dipatok supaya ikon brand (instagram, youtube, facebook) tetap tersedia -->
   <script defer src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
   <script defer src="/assets/js/home/icons.js?v=1"></script>
-  <script defer src="/assets/js/home/studio.js?v=1"></script>
+  <script defer src="/assets/js/home/studio.js?v=2"></script>
 
   <script>
     tailwind.config = {
@@ -282,7 +282,7 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/zl-tokens.css" />
-  <link rel="stylesheet" href="/assets/css/zl-studio.css?v=studio-1" />
+  <link rel="stylesheet" href="/assets/css/zl-studio.css?v=studio-2" />
 </head>
 
 <body class="studio-home text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
@@ -385,7 +385,7 @@
             <div class="studio-stage-note"><i data-lucide="check-circle-2"></i><span data-en="Modern design · Clear navigation · Better experience">Desain modern · Navigasi jelas · Pengalaman lebih baik</span></div>
           </div>
           <div id="studio-panel-systems" class="studio-mode-panel" role="tabpanel" aria-labelledby="studio-tab-systems" data-studio-panel="systems" hidden>
-            <div class="studio-system-mock"><div class="studio-system-top"><div><small data-en="OPERATIONS / DEMO">OPERASIONAL / DEMO</small><strong data-en="Workflow overview">Ringkasan alur kerja</strong></div><span>● LIVE</span></div><div class="studio-system-kpis"><div><small data-en="Tasks">Tugas</small><b>128</b></div><div><small data-en="Completed">Selesai</small><b>96%</b></div><div><small data-en="Reports">Laporan</small><b>24</b></div></div><div class="studio-system-chart" aria-hidden="true"><i style="--bar:36%;--delay:0ms"></i><i style="--bar:61%;--delay:60ms"></i><i style="--bar:48%;--delay:120ms"></i><i style="--bar:75%;--delay:180ms"></i><i style="--bar:58%;--delay:240ms"></i><i style="--bar:92%;--delay:300ms"></i><i style="--bar:81%;--delay:360ms"></i><i style="--bar:100%;--delay:420ms"></i></div></div>
+            <div class="studio-system-mock"><div class="studio-system-top"><div><small data-en="OPERATIONS / DEMO">OPERASIONAL / DEMO</small><strong data-en="Workflow overview">Ringkasan alur kerja</strong></div><span>● DEMO</span></div><div class="studio-system-kpis"><div><small data-en="Tasks">Tugas</small><b>128</b></div><div><small data-en="Completed">Selesai</small><b>96%</b></div><div><small data-en="Reports">Laporan</small><b>24</b></div></div><div class="studio-system-chart" aria-hidden="true"><i style="--bar:36%;--delay:0ms"></i><i style="--bar:61%;--delay:60ms"></i><i style="--bar:48%;--delay:120ms"></i><i style="--bar:75%;--delay:180ms"></i><i style="--bar:58%;--delay:240ms"></i><i style="--bar:92%;--delay:300ms"></i><i style="--bar:81%;--delay:360ms"></i><i style="--bar:100%;--delay:420ms"></i></div></div>
             <div class="studio-stage-note"><i data-lucide="check-circle-2"></i><span data-en="Centralized data · Automation · Dashboards · Sample figures">Data terpusat · Otomasi · Dashboard · Angka contoh</span></div>
           </div>
           <div id="studio-panel-apps" class="studio-mode-panel" role="tabpanel" aria-labelledby="studio-tab-apps" data-studio-panel="apps" hidden>
@@ -393,7 +393,7 @@
             <div class="studio-stage-note"><i data-lucide="check-circle-2"></i><span data-en="Digital products · Customization options · Sample data">Produk digital · Opsi penyesuaian · Data contoh</span></div>
           </div>
         </div>
-        <div class="studio-lab-footer"><span data-en="Interactive concept · Not a client project">Konsep interaktif · Bukan proyek klien</span><a href="#showcase"><span data-en="More demos">Lihat demo lainnya</span><i data-lucide="arrow-right"></i></a></div>
+        <div class="studio-lab-footer"><button type="button" class="studio-auto" data-studio-auto aria-pressed="true"><i aria-hidden="true"></i><span data-en="Auto preview">Demo otomatis</span></button><span data-en="Interactive concept · Not a client project">Konsep interaktif · Bukan proyek klien</span><a href="#showcase"><span data-en="More demos">Lihat demo lainnya</span><i data-lucide="arrow-right"></i></a></div>
       </div>
     </div>
     <div class="studio-shell studio-hero-foot"><span><span data-en="Based in Indonesia">Berbasis di Indonesia</span></span><span><span data-en="Built for businesses worldwide">Untuk bisnis di mana saja</span></span><span><span data-en="Products · Services · Learning">Produk · Layanan · Edukasi</span></span></div>
@@ -457,64 +457,7 @@
     </div>
 
 
-    <div class="studio-dashboard-feature"><div><div class="studio-section-label" data-en="Interactive business system">Sistem bisnis interaktif</div><h3 data-en="See your operations clearly.">Lihat operasional dengan jelas.</h3><p data-en="Switch between sales, inventory and automation scenarios to explore how business data can be presented.">Ganti skenario penjualan, stok, dan otomasi untuk melihat bagaimana data bisnis dapat disajikan.</p></div>      <div class="zl-hero-preview">
-        <div id="heroDemo" class="zl-dashboard" aria-label="Interactive example business dashboard with illustrative figures">
-          <div class="zl-board-head">
-            <div class="zl-board-app"><span class="zl-board-logo"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span><div><div class="zl-board-overline">ZURALOGIC · PREVIEW</div><div class="zl-board-heading" data-en="Business control center">Pusat kendali bisnis</div></div></div>
-            <span class="zl-board-pill" data-en="SAMPLE DATA">DATA CONTOH</span>
-          </div>
-          <div class="zl-board-tabs" aria-label="Choose dashboard preview">
-            <button type="button" data-demo="sales" aria-pressed="true"><span data-en="Sales">Penjualan</span></button>
-            <button type="button" data-demo="stock" aria-pressed="false"><span data-en="Inventory">Stok</span></button>
-            <button type="button" data-demo="automation" aria-pressed="false"><span data-en="Automation">Otomasi</span></button>
-          </div>
-          <div class="zl-demo-kpis">
-            <div class="zl-demo-kpi"><small id="demoKpiLabel0" data-en="Monthly sales">Penjualan bulanan</small><strong id="demoKpiValue0">US$12.4k</strong></div>
-            <div class="zl-demo-kpi"><small id="demoKpiLabel1" data-en="Transactions">Transaksi</small><strong id="demoKpiValue1">186</strong></div>
-            <div class="zl-demo-kpi"><small id="demoKpiLabel2" data-en="Items sold">Item terjual</small><strong id="demoKpiValue2">542</strong></div>
-          </div>
-          <div class="zl-demo-grid">
-            <section class="zl-demo-panel" aria-label="Trend line chart">
-              <div class="zl-demo-panel-head"><h3 id="demoLineTitle" data-en="Revenue trend">Tren pendapatan</h3><span id="demoTrend" class="zl-demo-trend">+12.4%</span></div>
-              <svg id="demoLineSvg" class="zl-line-svg" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
-                <defs><linearGradient id="zlHeroArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4db7ff" stop-opacity=".40"></stop><stop offset="100%" stop-color="#4db7ff" stop-opacity="0"></stop></linearGradient></defs>
-                <line class="zl-line-grid" x1="4" x2="296" y1="28" y2="28"></line><line class="zl-line-grid" x1="4" x2="296" y1="64" y2="64"></line><line class="zl-line-grid" x1="4" x2="296" y1="100" y2="100"></line>
-                <path id="demoLineArea" class="zl-line-area" d="M 4 100 L 296 30 L 296 114 L 4 114 Z"></path>
-                <path id="demoLinePath" class="zl-line-path" d="M 4 100 L 296 30"></path>
-                <circle id="demoLineDot" class="zl-line-point" cx="296" cy="30" r="5"></circle>
-              </svg>
-              <div id="demoLineAxis" class="zl-chart-axis"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
-            </section>
-            <section class="zl-demo-panel" aria-label="Donut chart">
-              <div class="zl-demo-panel-head"><h3 id="demoDonutTitle" data-en="Payment methods">Metode pembayaran</h3></div>
-              <div class="zl-donut-wrap">
-                <svg class="zl-donut-svg" viewBox="0 0 120 120" aria-hidden="true">
-                  <circle cx="60" cy="60" r="39" stroke="#1d3a5b" fill="none" stroke-width="11"></circle>
-                  <circle class="zl-donut-seg" data-seg="0" cx="60" cy="60" r="39" stroke="#60c5ff" fill="none" stroke-width="11" stroke-dasharray="114.6 130.4" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
-                  <circle class="zl-donut-seg" data-seg="1" cx="60" cy="60" r="39" stroke="#4e78ee" fill="none" stroke-width="11" stroke-dasharray="75.4 169.6" stroke-dashoffset="-117.6" transform="rotate(-90 60 60)"></circle>
-                  <circle class="zl-donut-seg" data-seg="2" cx="60" cy="60" r="39" stroke="#b494f8" fill="none" stroke-width="11" stroke-dasharray="46 199" stroke-dashoffset="-196" transform="rotate(-90 60 60)"></circle>
-                  <text class="zl-donut-big" x="60" y="54" id="demoDonutValue">100%</text><text class="zl-donut-small" x="60" y="76" id="demoDonutCaption">mix</text>
-                </svg>
-                <ul class="zl-donut-legend" id="demoDonutLegend"><li><i class="zl-donut-dot" style="background:#60c5ff"></i>Card<span>48%</span></li><li><i class="zl-donut-dot" style="background:#4e78ee"></i>Transfer<span>32%</span></li><li><i class="zl-donut-dot" style="background:#b494f8"></i>Cash<span>20%</span></li></ul>
-              </div>
-            </section>
-            <section class="zl-demo-panel" style="grid-column:1/-1" aria-label="Bar chart">
-              <div class="zl-demo-panel-head"><h3 id="demoBarsTitle" data-en="Daily activity">Aktivitas harian</h3><span class="zl-demo-trend" id="demoBarsNote" data-en="7-day view">7 hari</span></div>
-              <div class="zl-bars" id="demoBars">
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="0" style="height:34%"></div></div><small>Mon</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="1" style="height:53%"></div></div><small>Tue</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="2" style="height:69%"></div></div><small>Wed</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="3" style="height:48%"></div></div><small>Thu</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="4" style="height:85%"></div></div><small>Fri</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="5" style="height:73%"></div></div><small>Sat</small></div>
-                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="6" style="height:92%"></div></div><small>Sun</small></div>
-              </div>
-            </section>
-          </div>
-          <div class="zl-demo-foot"><strong data-en="Interactive UI concept">Konsep UI interaktif</strong><span data-en="Illustrative figures · Not customer results">Angka ilustratif · Bukan hasil klien</span></div>
-        </div>
-        <div class="zl-hero-smallprint"><span data-en="Three views, one practical idea: make operations easier to understand.">Tiga tampilan, satu tujuan: operasional lebih mudah dipahami.</span><em data-en="No external chart library">Tanpa library chart tambahan</em></div>
-      </div></div>
+
     <div class="mt-7 flex gap-2.5 overflow-x-auto no-scrollbar pb-1 reveal" role="tablist">
       <button class="tab-btn active shrink-0 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 flex items-center gap-2 transition" type="button" role="tab" id="skill-tab-0" aria-controls="skill-panel-0" aria-selected="true" tabindex="0" data-skill="0"><i data-lucide="smartphone" class="w-4 h-4"></i>AppSheet</button>
       <button class="tab-btn shrink-0 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 flex items-center gap-2 transition" type="button" role="tab" id="skill-tab-1" aria-controls="skill-panel-1" aria-selected="false" tabindex="-1" data-skill="1"><i data-lucide="workflow" class="w-4 h-4"></i>Apps Script</button>
@@ -656,6 +599,64 @@
         </div>
       </div>
     </div>
+    <div class="studio-dashboard-feature"><div><div class="studio-section-label" data-en="Interactive business system">Sistem bisnis interaktif</div><h3 data-en="See your operations clearly.">Lihat operasional dengan jelas.</h3><p data-en="Switch between sales, inventory and automation scenarios to explore how business data can be presented.">Ganti skenario penjualan, stok, dan otomasi untuk melihat bagaimana data bisnis dapat disajikan.</p></div>      <div class="zl-hero-preview">
+        <div id="heroDemo" class="zl-dashboard" aria-label="Interactive example business dashboard with illustrative figures">
+          <div class="zl-board-head">
+            <div class="zl-board-app"><span class="zl-board-logo"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span><div><div class="zl-board-overline">ZURALOGIC · PREVIEW</div><div class="zl-board-heading" data-en="Business control center">Pusat kendali bisnis</div></div></div>
+            <span class="zl-board-pill" data-en="SAMPLE DATA">DATA CONTOH</span>
+          </div>
+          <div class="zl-board-tabs" aria-label="Choose dashboard preview">
+            <button type="button" data-demo="sales" aria-pressed="true"><span data-en="Sales">Penjualan</span></button>
+            <button type="button" data-demo="stock" aria-pressed="false"><span data-en="Inventory">Stok</span></button>
+            <button type="button" data-demo="automation" aria-pressed="false"><span data-en="Automation">Otomasi</span></button>
+          </div>
+          <div class="zl-demo-kpis">
+            <div class="zl-demo-kpi"><small id="demoKpiLabel0" data-en="Monthly sales">Penjualan bulanan</small><strong id="demoKpiValue0">US$12.4k</strong></div>
+            <div class="zl-demo-kpi"><small id="demoKpiLabel1" data-en="Transactions">Transaksi</small><strong id="demoKpiValue1">186</strong></div>
+            <div class="zl-demo-kpi"><small id="demoKpiLabel2" data-en="Items sold">Item terjual</small><strong id="demoKpiValue2">542</strong></div>
+          </div>
+          <div class="zl-demo-grid">
+            <section class="zl-demo-panel" aria-label="Trend line chart">
+              <div class="zl-demo-panel-head"><h3 id="demoLineTitle" data-en="Revenue trend">Tren pendapatan</h3><span id="demoTrend" class="zl-demo-trend">+12.4%</span></div>
+              <svg id="demoLineSvg" class="zl-line-svg" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="zlHeroArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4db7ff" stop-opacity=".40"></stop><stop offset="100%" stop-color="#4db7ff" stop-opacity="0"></stop></linearGradient></defs>
+                <line class="zl-line-grid" x1="4" x2="296" y1="28" y2="28"></line><line class="zl-line-grid" x1="4" x2="296" y1="64" y2="64"></line><line class="zl-line-grid" x1="4" x2="296" y1="100" y2="100"></line>
+                <path id="demoLineArea" class="zl-line-area" d="M 4 100 L 296 30 L 296 114 L 4 114 Z"></path>
+                <path id="demoLinePath" class="zl-line-path" d="M 4 100 L 296 30"></path>
+                <circle id="demoLineDot" class="zl-line-point" cx="296" cy="30" r="5"></circle>
+              </svg>
+              <div id="demoLineAxis" class="zl-chart-axis"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+            </section>
+            <section class="zl-demo-panel" aria-label="Donut chart">
+              <div class="zl-demo-panel-head"><h3 id="demoDonutTitle" data-en="Payment methods">Metode pembayaran</h3></div>
+              <div class="zl-donut-wrap">
+                <svg class="zl-donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="39" stroke="#1d3a5b" fill="none" stroke-width="11"></circle>
+                  <circle class="zl-donut-seg" data-seg="0" cx="60" cy="60" r="39" stroke="#60c5ff" fill="none" stroke-width="11" stroke-dasharray="114.6 130.4" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
+                  <circle class="zl-donut-seg" data-seg="1" cx="60" cy="60" r="39" stroke="#4e78ee" fill="none" stroke-width="11" stroke-dasharray="75.4 169.6" stroke-dashoffset="-117.6" transform="rotate(-90 60 60)"></circle>
+                  <circle class="zl-donut-seg" data-seg="2" cx="60" cy="60" r="39" stroke="#b494f8" fill="none" stroke-width="11" stroke-dasharray="46 199" stroke-dashoffset="-196" transform="rotate(-90 60 60)"></circle>
+                  <text class="zl-donut-big" x="60" y="54" id="demoDonutValue">100%</text><text class="zl-donut-small" x="60" y="76" id="demoDonutCaption">mix</text>
+                </svg>
+                <ul class="zl-donut-legend" id="demoDonutLegend"><li><i class="zl-donut-dot" style="background:#60c5ff"></i>Card<span>48%</span></li><li><i class="zl-donut-dot" style="background:#4e78ee"></i>Transfer<span>32%</span></li><li><i class="zl-donut-dot" style="background:#b494f8"></i>Cash<span>20%</span></li></ul>
+              </div>
+            </section>
+            <section class="zl-demo-panel" style="grid-column:1/-1" aria-label="Bar chart">
+              <div class="zl-demo-panel-head"><h3 id="demoBarsTitle" data-en="Daily activity">Aktivitas harian</h3><span class="zl-demo-trend" id="demoBarsNote" data-en="7-day view">7 hari</span></div>
+              <div class="zl-bars" id="demoBars">
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="0" style="height:34%"></div></div><small>Mon</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="1" style="height:53%"></div></div><small>Tue</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="2" style="height:69%"></div></div><small>Wed</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="3" style="height:48%"></div></div><small>Thu</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="4" style="height:85%"></div></div><small>Fri</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="5" style="height:73%"></div></div><small>Sat</small></div>
+                <div class="zl-bar-col"><div class="zl-bar-shell"><div class="zl-bar-fill" data-demo-bar="6" style="height:92%"></div></div><small>Sun</small></div>
+              </div>
+            </section>
+          </div>
+          <div class="zl-demo-foot"><strong data-en="Interactive UI concept">Konsep UI interaktif</strong><span data-en="Illustrative figures · Not customer results">Angka ilustratif · Bukan hasil klien</span></div>
+        </div>
+        <div class="zl-hero-smallprint"><span data-en="Three views, one practical idea: make operations easier to understand.">Tiga tampilan, satu tujuan: operasional lebih mudah dipahami.</span><em data-en="No external chart library">Tanpa library chart tambahan</em></div>
+      </div></div>
   </section>
 
   <!-- PRODUCT FIT: actionable self-service guidance -->
