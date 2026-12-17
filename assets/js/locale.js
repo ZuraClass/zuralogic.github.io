@@ -17,6 +17,30 @@ function switchLink(html,path,lang,paired=true){
  const target=lang==='en'?path:enPath(path);
  return html.replace(/<button\b([^>]*\bid="langBtn"[^>]*)>([\s\S]*?)<\/button>/i,(_,attrs,body)=>paired?'<a'+attrs.replace(/\s+type="button"/,'').replace(/\s+data-lang-toggle\b/,'')+' href="'+target+'" data-language-link>'+body.replace(/(<span id="langLabel">)[^<]*/,'$1'+lang.toUpperCase())+'</a>':_).replace(/<a\b([^>]*\bid="langBtn"[^>]*)>[\s\S]*?<\/a>/i,(tag)=>paired?tag.replace(/href="[^"]*"/,'href="'+target+'"').replace(/(<span id="langLabel">)[^<]*/,'$1'+lang.toUpperCase()):tag.replace(/href="[^"]*"/,'href="/en/products/"'));
 }
+
+function themeHTML(html,path){
+ const p=path.replace(/^\/en(?=\/)/,'');
+ const type=p==='/'?'home':p==='/about/'?'about':p==='/products/'?'catalog':p.startsWith('/products/')?'product':p.startsWith('/services/')?'service':p.startsWith('/insights/')?'insights':p==='/gethelp/'?'help':p.startsWith('/resources/')?'resource':/\/(?:privacy|terms)\.html$/.test(p)?'legal':'';
+ if(!type)return html;
+ if(!html.includes('data-zl-theme='))html=html.replace(/<body\b([^>]*)>/i,(_,a)=>'<body'+a+' data-zl-theme="'+type+'">');
+ if(!html.includes('/assets/css/zl-aurora.css'))html=html.replace('</head>','<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=11">\n<script defer src="/assets/js/aurora.js?v=11"></script>\n</head>');
+ html=html.replaceAll('/assets/js/locale.js?v=4','/assets/js/locale.js?v=4');
+ if(!html.includes('data-zl-aurora=')){
+  const patterns={home:/<section\b[^>]*id="hero"[^>]*>/,service:/<section class="hero(?: [^"]*)?">/,insights:/<section class="insights-hero">/,product:/<div class="pd-top">/,about:/<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-14 sm:pb-20">/,catalog:/<div class="max-w-2xl fade-up">/,resource:/<div class="mb-10 text-center max-w-3xl mx-auto">/,help:/<main\b[^>]*>/,legal:/<div class="relative rounded-3xl overflow-hidden border border-blue-200\/90 bg-gradient-to-r from-zura-navy via-zura-deep to-blue-800 text-white p-8 sm:p-12 shadow-xl">/};
+  html=html.replace(patterns[type],tag=>tag.slice(0,-1)+' data-zl-aurora="'+type+'">');
+ }
+ const english=/<html\b[^>]*\blang="en"/i.test(html);
+ const action=(href,id,en)=>'<a class="zl-aurora-action" href="'+href+'" data-aurora-action><span data-en="'+en+'">'+(english?en:id)+'</span><span aria-hidden="true"> ↗</span></a>';
+ if(type==='catalog'&&!html.includes('data-aurora-action'))html=html.replace(/(<\/p>)(\s*<\/div>\s*<!-- Controls -->)/,(_,end,rest)=>end+action('#q','Jelajahi produk','Browse products')+rest);
+ if(type==='insights'&&!html.includes('data-aurora-action')){
+  const hub=p==='/insights/';
+  if(hub)html=html.replace('<div class="shell insights-body">','<div class="shell insights-body" id="zl-insight-guides">');
+  html=html.replace('</div><figure class="insights-hero-figure">',()=>action(hub?'#zl-insight-guides':'#step-1',hub?'Jelajahi panduan':'Baca panduan',hub?'Explore guides':'Read the guide')+'</div><figure class="insights-hero-figure">');
+ }
+
+ return html;
+}
+
 function variant(html,path,lang,meta={},paths=core,paired=true){
  const en=lang==='en',url=origin+(en?enPath(path):path);
  html=html.replace(/<html\b([^>]*)>/i,(_,a)=>'<html'+a.replace(/\s+lang="[^"]*"/,'').replace(/\s+data-locale="[^"]*"/,'')+' lang="'+lang+'" data-locale="'+lang+'">');
@@ -31,15 +55,15 @@ function variant(html,path,lang,meta={},paths=core,paired=true){
  if(en)html=html.replace(/<a\b[^>]*\bdata-wa-en="[^"]*"[^>]*>/gi,tag=>tag.replace(/href="[^"]*"/,'href="'+tag.match(/data-wa-en="([^"]*)"/)[1]+'"'));
  html=switchLink(html,path,lang,paired);
  // Shared page hardening is part of generation, not a manual post-publish patch.
- html=html.replaceAll('zl-header.css?v=1','zl-header.css?v=2').replaceAll('header.js?v=1','header.js?v=2').replaceAll('services.js?v=3','services.js?v=4').replaceAll('footer.js?v=1','footer.js?v=2').replaceAll('product-detail.js?v=1','product-detail.js?v=2').replaceAll('locale.js?v=1','locale.js?v=3');
+ html=html.replaceAll('zl-header.css?v=1','zl-header.css?v=2').replaceAll('header.js?v=1','header.js?v=2').replaceAll('services.js?v=3','services.js?v=4').replaceAll('footer.js?v=1','footer.js?v=2').replaceAll('product-detail.js?v=1','product-detail.js?v=2').replaceAll('locale.js?v=1','locale.js?v=4');
  html=html.replace(/<footer\b[\s\S]*?<\/footer>/i,footer=>footer.replace(/<img\b[^>]*>/g,tag=>tag.includes('loading=')?tag:tag.replace('<img ','<img loading="lazy" ')));
  if(html.includes('class="zl-site-header"')&&!html.includes('#nav #mobileMenu{display:block!important;max-height:none}'))html=html.replace('</head>','<noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>\n</head>');
  html=html.replace(/<main\b[^>]*\bid="main"[^>]*>/i,tag=>tag.includes('tabindex=')?tag:tag.replace('<main ','<main tabindex="-1" '));
 
- if(!html.includes('/assets/js/locale.js'))html=html.replace('</head>','<script src="/assets/js/locale.js?v=3"></script>\n</head>');
- return html;
+ if(!html.includes('/assets/js/locale.js'))html=html.replace('</head>','<script src="/assets/js/locale.js?v=4"></script>\n</head>');
+ return themeHTML(html,path);
 }
 function switchPage(e){if(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;if(e)e.preventDefault();const a=document.getElementById('langBtn');if(!a)return;const target=a.getAttribute('href');if(!target)return;const next=document.documentElement.dataset.locale==='en'?'id':'en';try{localStorage.setItem('zl_lang',next);}catch(_){}location.assign(target+location.search+location.hash);}
-root.ZLLocale={core,editorial,fields,complete,localProduct,productRoute,urlFor,variant,switchPage};
+root.ZLLocale={core,editorial,fields,complete,localProduct,productRoute,urlFor,variant,switchPage,themeHTML};
  if(typeof document!=='undefined'&&document.documentElement.dataset.locale){try{localStorage.setItem('zl_lang',document.documentElement.dataset.locale);}catch(_){}}
 })(typeof window!=='undefined'?window:this);
