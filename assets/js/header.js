@@ -17,8 +17,8 @@
     if(active){active.open=false;active.querySelector('summary').focus();e.preventDefault();}
     else closeGroups();
   });
-  // Homepage already owns its mobile-menu handlers; use the same controls on services.
-  if(!document.body.classList.contains('studio-home')&&menu&&toggle){
+  // The same mobile-menu controller runs on every Studio header.
+  if(menu&&toggle){
     function setMenu(open,focus){menu.style.display=open?'block':'none';toggle.setAttribute('aria-expanded',String(open));if(!open)closeGroups();if(focus)toggle.focus();}
     toggle.addEventListener('click',()=>setMenu(toggle.getAttribute('aria-expanded')!=='true'));
     menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
