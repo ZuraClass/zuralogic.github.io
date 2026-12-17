@@ -114,7 +114,9 @@ $('importDraft').addEventListener('change',async()=>{
  try{
   if(file.size>3*1024*1024)throw Error('Draft JSON terlalu besar.');
   const payload=JSON.parse(await file.text()),a=payload.article;
-  I.validate({articles:[a]},snapshot.paths);
+  const tuple=(x,n,max)=>Array.isArray(x)&&x.length===n&&x.every(v=>typeof v==='string'&&v.length<=max);
+  const rows=(x,n,max,count)=>Array.isArray(x)&&x.length<=count&&x.every(v=>tuple(v,n,max));
+  if(!a||typeof a.slug!=='string'||a.slug.length>100||!tuple(a.title,2,200)||!tuple(a.category,2,100)||!tuple(a.summary,2,500)||!rows(a.sections,4,10000,24)||!a.sections.length||!rows(a.links,3,1000,20)||!rows(a.sources,2,1000,20)||!a.visual||typeof a.visual.cover!=='string'||!tuple(a.visual.alt,2,250)||!tuple(a.visual.caption,2,300)||!rows(a.visual.steps,2,120,3)||a.visual.steps.length!==3)throw Error('Format draft tidak valid.');
   const existing=snapshot.data.articles.find(x=>x.slug===a.slug);
   const approved=[...initialCovers,...snapshot.data.articles.map(x=>x.visual.cover)];
   if(!approved.includes(a.visual.cover)&&!payload.pendingImage)throw Error('Cover draft tidak tersedia di repository.');
