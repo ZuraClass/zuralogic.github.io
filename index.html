@@ -279,6 +279,8 @@
       .bar { transform: none; } .draw { stroke-dashoffset: 0; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/zl-tokens.css" />
+  <link rel="stylesheet" href="/assets/css/zl-home.css" />
 </head>
 
 <body class="text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
@@ -314,30 +316,30 @@
   <!-- =====================================================================
        NAVBAR
        ===================================================================== -->
-  <header id="nav" class="sticky top-0 z-50 frosted-nav border-b border-blue-100/70 transition-shadow">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-3 shrink-0" aria-label="Zuralogic">
+  <header id="nav" class="sticky top-0 z-50 zl-site-header border-b border-blue-100/70 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 zl-header-inner flex items-center justify-between gap-4">
+      <a href="/" class="zl-brand flex items-center gap-3 shrink-0" aria-label="Zuralogic">
         <img src="/contents/imgheader.png" alt="Zuralogic" class="h-6 w-auto" />
-        <span class="hidden sm:inline text-[11px] font-semibold text-slate-500 mt-1">Your Scale-Up Partner</span>
+        
       </a>
 
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700">
-        <a href="/products/" data-track="nav_product" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Products">Produk</span></a>
-        <a href="#start" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Find your path">Pilih jalur</span></a>
-        <a href="#solutions" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Solutions">Solusi</span></a>
-        <a href="#umkm" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="MSME training">Pelatihan UMKM</span></a>
-        <a href="#youtube" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="Learn">Belajar</span></a>
-        <a href="/about/" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"><span data-en="About">Tentang</span></a>
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700">
+        <a href="/products/" data-track="nav_product" class="zl-nav-link"><span data-en="Products">Produk</span></a>
+        <a href="#start" class="zl-nav-link"><span data-en="Find your path">Pilih jalur</span></a>
+        <a href="#solutions" class="zl-nav-link"><span data-en="Solutions">Solusi</span></a>
+        <a href="#umkm" class="zl-nav-link"><span data-en="MSME training">Pelatihan UMKM</span></a>
+        <a href="#youtube" class="zl-nav-link"><span data-en="Learn">Belajar</span></a>
+        <a href="/about/" class="zl-nav-link"><span data-en="About">Tentang</span></a>
       </nav>
 
       <div class="flex items-center gap-2">
         <button id="langBtn" class="px-3 py-2 rounded-xl border border-slate-200 bg-white/80 text-xs font-extrabold text-slate-700 hover:border-blue-400 transition flex items-center gap-1.5" aria-label="Ganti bahasa / Switch language">
           <i data-lucide="languages" class="w-4 h-4 text-blue-600"></i><span id="langLabel">ID</span>
         </button>
-        <a data-wa data-track="nav_cta" class="hidden sm:inline-flex px-5 py-2.5 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-md transition items-center gap-2">
-          <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Discuss your project">Diskusikan proyek</span>
+        <a data-wa data-track="nav_cta" class="zl-wa hidden sm:inline-flex px-4 py-2.5 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-md transition items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="WhatsApp">WhatsApp</span>
         </a>
-        <button id="menuBtn" class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white/80 text-slate-700" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        <button id="menuBtn" class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white/80 text-slate-700" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false"><i data-lucide="menu" class="w-5 h-5"></i></button>
       </div>
     </div>
 
@@ -349,7 +351,7 @@
         <a href="#umkm" class="m-link py-2.5 border-b border-slate-100"><span data-en="MSME training">Pelatihan UMKM</span></a>
         <a href="#youtube" class="m-link py-2.5 border-b border-slate-100"><span data-en="Learn">Belajar</span></a>
         <a href="/about/" class="py-2.5 border-b border-slate-100"><span data-en="About">Tentang</span></a>
-        <a data-wa class="m-link mt-3 py-3 rounded-xl bg-zura-navy text-white text-center font-bold"><span data-en="Discuss your project">Diskusikan proyek</span></a>
+        <a data-wa data-track="nav_cta" class="zl-wa m-link mt-3 py-3 rounded-xl bg-zura-navy text-white text-center font-bold"><span data-en="WhatsApp">WhatsApp</span></a>
       </div>
     </div>
   </header>
@@ -930,22 +932,22 @@
   <!-- =====================================================================
        FOOTER
        ===================================================================== -->
-  <footer class="bg-white/80 border-t border-slate-200/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-5">
-      <div class="flex items-center gap-3">
-        <img src="/contents/imgheader.png" alt="Zuralogic" class="h-4 w-auto" />
-        <span class="text-xs text-slate-400">• Your Scale-Up Partner</span>
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm font-semibold text-slate-600">
-        <a href="/terms.html" class="hover:text-blue-600 transition">Terms of Service</a>
-        <a href="/privacy.html" class="hover:text-blue-600 transition">Privacy Policy</a>
-        <a href="/gethelp/" class="hover:text-blue-600 transition">Help Center</a>
-        <a href="/about/" class="hover:text-blue-600 transition"><span data-en="About">Tentang</span></a>
-        <a href="#contact" class="hover:text-blue-600 transition"><span data-en="Contact">Kontak</span></a>
-      </div>
-      <p class="text-sm font-medium text-slate-500">© Zuralogic <span id="yr"></span></p>
+  <footer class="zl-site-footer">
+  <div class="zl-footer-inner mx-auto">
+    <div><a class="zl-brand" href="/" aria-label="Zuralogic"><img src="/contents/imgheader.png" alt="Zuralogic" /></a>
+      <p class="text-sm text-slate-600 mt-3" data-en="Digital products and technology studio.">Produk digital dan studio teknologi.</p>
     </div>
-  </footer>
+    <div><h2 data-en="Explore">Jelajahi</h2>
+      <a href="#solutions" data-en="Solutions">Solusi</a><a href="/products/" data-en="Products">Produk</a>
+      <a href="#start" data-en="Find your path">Pilih jalur</a><a href="#youtube" data-en="Learn">Belajar</a><a href="#umkm" data-en="MSME training">Pelatihan UMKM</a>
+    </div>
+    <div><h2 data-en="Company & support">Perusahaan &amp; bantuan</h2>
+      <a href="/about/" data-en="About">Tentang</a><a href="/gethelp/" data-en="Help Center">Pusat bantuan</a>
+      <a href="#contact" data-en="Contact">Kontak</a><a href="/terms.html" data-en="Terms of Service">Ketentuan layanan</a><a href="/privacy.html" data-en="Privacy Policy">Kebijakan privasi</a>
+    </div>
+  </div>
+  <p class="zl-footer-bottom">© Zuralogic <span id="yr"></span></p>
+</footer>
 
   <!-- Floating CTA -->
   <a id="fab" data-wa data-track="fab_cta" style="display:none" class="fixed bottom-5 right-4 sm:right-6 z-40 px-5 py-3 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-2xl shadow-blue-900/30 items-center gap-2 transition">
@@ -1546,8 +1548,15 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 
 /* ======================= Mobile menu ======================= */
-$('#menuBtn').addEventListener('click', () => { const m = $('#mobileMenu'); m.style.display = m.style.display === 'none' ? 'block' : 'none'; });
-$$('.m-link').forEach(a => a.addEventListener('click', () => { $('#mobileMenu').style.display = 'none'; }));
+function setMobileMenu(open, restoreFocus = false) {
+  $('#mobileMenu').style.display = open ? 'block' : 'none';
+  $('#menuBtn').setAttribute('aria-expanded', String(open));
+  if (restoreFocus) $('#menuBtn').focus();
+}
+$('#menuBtn').addEventListener('click', () => setMobileMenu($('#menuBtn').getAttribute('aria-expanded') !== 'true'));
+$('#mobileMenu a').forEach(a => a.addEventListener('click', () => setMobileMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuBtn').getAttribute('aria-expanded') === 'true') setMobileMenu(false, true); });
+window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setMobileMenu(false); });
 
 /* ======================= Zuralogic hero demo V3 =======================
    Curated illustrative numbers; never presented as real client performance.
