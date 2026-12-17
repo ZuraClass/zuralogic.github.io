@@ -404,7 +404,7 @@
     <div class="glass rounded-2xl px-5 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
       <div class="flex items-center gap-2.5 shrink-0">
         <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500" data-en="Tech I work with">Teknologi yang saya pakai</span>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500" data-en="Our technology toolkit">Teknologi yang kami gunakan</span>
       </div>
       <div class="marquee overflow-hidden flex-1" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
         <div class="marquee-track flex gap-3" id="marqueeTrack"></div>
@@ -479,7 +479,7 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
       <div class="max-w-2xl">
         <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600">Product</div>
-        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-zura-navy tracking-tight" data-en="Explore business-ready templates">Jelajahi template aplikasi untuk bisnis</h2>
+        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-zura-navy tracking-tight" data-en="Ready-to-use digital products">Produk digital siap pakai</h2>
       </div>
       <a href="/products/" data-track="products_all" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:underline"><span data-en="See all products">Lihat semua produk</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
     </div>
@@ -491,7 +491,7 @@
        ===================================================================== -->
   <section id="showcase" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
     <div class="max-w-2xl reveal">
-      <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600" data-en="What I can build">Yang bisa saya bangun</div>
+      <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600" data-en="Technology & capabilities">Teknologi &amp; kapabilitas</div>
       <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-zura-navy tracking-tight" data-en="Flexible tools, grounded in actual workflows.">Teknologi fleksibel, sesuai alur kerja nyata.</h2>
       <p class="mt-3 text-slate-600" data-en="Hover and explore. These are illustrations of how each skill works, not client screenshots.">Coba hover dan jelajahi. Ini ilustrasi cara kerja tiap keahlian, bukan screenshot proyek klien.</p>
     </div>
@@ -1072,6 +1072,7 @@ function applyLang() {
     el.placeholder = LANG === 'en' ? el.dataset.enPh : el.dataset.phId;
   });
   renderDynamic();
+  if (homeProductCache) loadHomeProducts();
   if (typeof renderHeroDemo === 'function') renderHeroDemo(false);
 }
 $('#langBtn').addEventListener('click', () => {
@@ -1472,11 +1473,15 @@ $('#chGrid').addEventListener('click', e => {
 });
 
 /* ======================= Produk (dari data/products.json) ======================= */
+let homeProductCache = null;
 async function loadHomeProducts() {
   try {
+    if (!homeProductCache) {
     const r = await fetch('data/products.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' });
     if (!r.ok) return;
-    const j = await r.json();
+    homeProductCache = await r.json();
+    }
+    const j = homeProductCache;
     const list = (j.products || []).filter(p => p && p.id && p.title && p.published !== false)
       .sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0)).slice(0, 6);
     if (!list.length) return;
