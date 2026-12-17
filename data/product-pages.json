@@ -3,14 +3,30 @@
     {
       "id": "pmw9b1or1zyo",
       "slug": "zura-pos-lite-aplikasi-kasir-siap-pakai-untuk-usaha-kecil",
+      "lang": "id",
       "path": "products/zura-pos-lite-aplikasi-kasir-siap-pakai-untuk-usaha-kecil/index.html",
       "url": "https://zuralogic.com/products/zura-pos-lite-aplikasi-kasir-siap-pakai-untuk-usaha-kecil/"
     },
     {
+      "id": "pmw9b1or1zyo",
+      "slug": "zura-pos-lite-aplikasi-kasir-siap-pakai-untuk-usaha-kecil",
+      "lang": "en",
+      "path": "en/products/zura-pos-lite-aplikasi-kasir-siap-pakai-untuk-usaha-kecil/index.html",
+      "url": "https://zuralogic.com/en/products/zura-pos-lite-aplikasi-kasir-siap-pakai-untuk-usaha-kecil/"
+    },
+    {
       "id": "pmwatjv35rtz",
       "slug": "zura-sm-aplikasi-manajemen-toko-berbasis-web",
+      "lang": "id",
       "path": "products/zura-sm-aplikasi-manajemen-toko-berbasis-web/index.html",
       "url": "https://zuralogic.com/products/zura-sm-aplikasi-manajemen-toko-berbasis-web/"
+    },
+    {
+      "id": "pmwatjv35rtz",
+      "slug": "zura-sm-aplikasi-manajemen-toko-berbasis-web",
+      "lang": "en",
+      "path": "en/products/zura-sm-aplikasi-manajemen-toko-berbasis-web/index.html",
+      "url": "https://zuralogic.com/en/products/zura-sm-aplikasi-manajemen-toko-berbasis-web/"
     }
   ]
 }
