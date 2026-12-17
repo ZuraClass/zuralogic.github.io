@@ -280,11 +280,11 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/zl-tokens.css" />
-  <link rel="stylesheet" href="/assets/css/zl-home.css" />
+  <link rel="stylesheet" href="/assets/css/zl-home.css?v=layout-2" />
 </head>
 
 <body class="text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
-  <a href="#start" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-3 focus:rounded-xl">Skip to content</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-3 focus:rounded-xl">Skip to content</a>
 
   <!-- Google Tag Manager (noscript) -->
 <noscript>
@@ -306,8 +306,8 @@
   <div id="devNotice" style="display:none" class="fixed bottom-24 left-4 z-[80] max-w-xs rounded-xl bg-rose-600 text-white text-xs p-3 shadow-xl"></div>
 
   <!-- Background layers -->
-  <div class="absolute inset-x-0 top-0 h-[980px] bg-grid pointer-events-none -z-10"></div>
-  <div class="absolute inset-x-0 top-0 h-[1200px] overflow-hidden pointer-events-none -z-10">
+  <div class="hidden absolute inset-x-0 top-0 h-[980px] bg-grid pointer-events-none -z-10"></div>
+  <div class="hidden absolute inset-x-0 top-0 h-[1200px] overflow-hidden pointer-events-none -z-10">
     <div data-speed="-0.06" class="absolute -right-24 -top-10 w-[520px] h-[520px] rounded-full bg-blue-400/25 blur-3xl blob"></div>
     <div data-speed="-0.12" class="absolute -left-32 top-64 w-[420px] h-[420px] rounded-full bg-sky-300/30 blur-3xl blob" style="animation-delay:-5s"></div>
     <div data-speed="-0.04" class="absolute right-1/4 top-[640px] w-[380px] h-[380px] rounded-full bg-zura-navy/15 blur-3xl blob" style="animation-delay:-9s"></div>
@@ -324,10 +324,8 @@
       </a>
 
       <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700">
-        <a href="/products/" data-track="nav_product" class="zl-nav-link"><span data-en="Products">Produk</span></a>
-        <a href="#start" class="zl-nav-link"><span data-en="Find your path">Pilih jalur</span></a>
         <a href="#services" class="zl-nav-link"><span data-en="Solutions">Solusi</span></a>
-        <a href="#umkm" class="zl-nav-link"><span data-en="MSME training">Pelatihan UMKM</span></a>
+        <a href="/products/" data-track="nav_product" class="zl-nav-link"><span data-en="Products">Produk</span></a>
         <a href="#youtube" class="zl-nav-link"><span data-en="Learn">Belajar</span></a>
         <a href="/about/" class="zl-nav-link"><span data-en="About">Tentang</span></a>
       </nav>
@@ -376,7 +374,7 @@
             <i data-lucide="arrow-up-right" class="zl-action-arrow w-4 h-4"></i>
           </a>
           <a href="#contact" data-wa data-track="hero_whatsapp" class="zl-action zl-action-secondary zl-hero-wa group">
-            <span class="zl-action-icon"><i data-lucide="workflow" class="w-5 h-5"></i></span>
+            <span class="zl-action-icon"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
             <span class="zl-action-text"><span class="zl-action-title" data-en="Talk on WhatsApp">Chat WhatsApp</span><span class="zl-action-description" data-en="Discuss your business needs">Diskusikan kebutuhan bisnis</span></span>
             <i data-lucide="arrow-up-right" class="zl-action-arrow w-4 h-4"></i>
           </a>
@@ -389,16 +387,46 @@
         </div>
       </div>
 
-      <div class="zl-ecosystem" aria-hidden="true">
-        <div class="zl-eco-browser"><div class="zl-eco-toolbar"><span></span><span></span><span></span><b>zuralogic.com</b></div><div class="zl-eco-body"><div class="zl-eco-copy"><small>WEBSITE</small><strong>Digital presence.</strong><div></div><div></div><i></i></div><div class="zl-eco-art"><i data-lucide="globe"></i></div></div><div class="zl-eco-tiles"><span></span><span></span><span></span></div></div>
-        <div class="zl-eco-board"><small>BUSINESS SYSTEM</small><strong>Operations overview</strong><div class="zl-eco-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="zl-eco-phone"><small>APP</small><i data-lucide="smartphone"></i><span></span><span></span><span></span></div>
+      <div class="zl-studio-preview" aria-hidden="true">
+        <div class="zl-preview-card zl-preview-primary">
+          <div class="zl-preview-toolbar"><i></i><i></i><i></i><span>zuralogic.com</span></div>
+          <div class="zl-preview-website">
+            <div><small>Website</small><h3 data-en="Your digital presence">Kehadiran digital Anda</h3><span class="zl-preview-line"></span><span class="zl-preview-line short"></span></div>
+            <div class="zl-preview-art"><i data-lucide="globe"></i></div>
+          </div>
+        </div>
+        <div class="zl-preview-bottom">
+          <div class="zl-preview-card"><small data-en="Business system">Sistem bisnis</small><h3 data-en="Operations">Operasional</h3><div class="zl-preview-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="zl-preview-card"><small data-en="Digital product">Produk digital</small><h3 data-en="Ready-to-use apps">Aplikasi siap pakai</h3><div class="zl-preview-app"><span></span><span></span><span></span></div></div>
+        </div>
       </div>
     </div>
   </section>
 
 
 <section id="services" class="zl-services max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24"><div class="zl-section-kicker" data-en="What we do">Layanan kami</div><h2 class="zl-section-title" data-en="The right solution for your next step.">Solusi tepat untuk langkah berikutnya.</h2><div class="zl-service-grid"><article class="zl-service-card"><span class="zl-service-icon"><i data-lucide="globe"></i></span><h3 data-en="Website Development">Pembuatan Website</h3><p data-en="Company profiles, landing pages and professional business websites.">Company profile, landing page, dan website bisnis profesional.</p><a href="#contact" data-service-inquiry="website" data-track="service_website"><span data-en="Discuss your project">Diskusikan proyek</span><i data-lucide="arrow-right"></i></a></article><article class="zl-service-card"><span class="zl-service-icon"><i data-lucide="layout-template"></i></span><h3 data-en="Website Redesign">Redesign Website</h3><p data-en="Modernize your design, content structure and user experience.">Modernisasi tampilan, struktur konten, dan pengalaman pengguna.</p><a href="#contact" data-service-inquiry="redesign" data-track="service_redesign"><span data-en="Discuss your project">Diskusikan proyek</span><i data-lucide="arrow-right"></i></a></article><article class="zl-service-card"><span class="zl-service-icon"><i data-lucide="workflow"></i></span><h3 data-en="Custom Business Systems">Sistem Bisnis Custom</h3><p data-en="Operational applications, data integration and workflow automation.">Aplikasi operasional, integrasi data, dan otomasi alur kerja.</p><a href="#contact" data-service-inquiry="webapp" data-track="service_webapp"><span data-en="Discuss your project">Diskusikan proyek</span><i data-lucide="arrow-right"></i></a></article><article class="zl-service-card"><span class="zl-service-icon"><i data-lucide="boxes"></i></span><h3 data-en="Ready-to-use Apps">Aplikasi Siap Pakai</h3><p data-en="Digital products with optional setup and customization.">Produk digital siap pakai dengan opsi setup dan penyesuaian.</p><a href="/products/"  data-track="service_products"><span data-en="Explore products">Jelajahi produk</span><i data-lucide="arrow-right"></i></a></article></div></section>
+  <section id="products" style="display:none" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+      <div class="max-w-2xl">
+        <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600">Product</div>
+        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-zura-navy tracking-tight" data-en="Ready-to-use digital products">Produk digital siap pakai</h2>
+      </div>
+      <a href="/products/" data-track="products_all" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:underline"><span data-en="See all products">Lihat semua produk</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+    <div id="prodStrip" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <section id="solutions" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+      <div class="max-w-2xl">
+        <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600" data-en="Common use cases">Kasus yang sering dikerjakan</div>
+        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-zura-navy tracking-tight" data-en="Which problem sounds like yours?">Masalah mana yang mirip dengan bisnismu?</h2>
+      </div>
+      <p class="text-sm text-slate-600 md:max-w-xs" data-en="Click a card to start a conversation about that case.">Klik kartu untuk memulai obrolan tentang kasus tersebut.</p>
+    </div>
+    <div id="solGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
   <!-- Tech marquee -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
     <div class="glass rounded-2xl px-5 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
@@ -475,16 +503,7 @@
   <!-- =====================================================================
        PRODUK (otomatis dari data/products.json, diatur lewat /catalog)
        ===================================================================== -->
-  <section id="products" style="display:none" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
-      <div class="max-w-2xl">
-        <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600">Product</div>
-        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-zura-navy tracking-tight" data-en="Ready-to-use digital products">Produk digital siap pakai</h2>
-      </div>
-      <a href="/products/" data-track="products_all" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:underline"><span data-en="See all products">Lihat semua produk</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
-    </div>
-    <div id="prodStrip" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-  </section>
+
 
   <!-- =====================================================================
        SHOWCASE: KEAHLIAN
@@ -710,16 +729,7 @@
   <!-- =====================================================================
        SOLUTIONS
        ===================================================================== -->
-  <section id="solutions" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-20">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
-      <div class="max-w-2xl">
-        <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600" data-en="Common use cases">Kasus yang sering dikerjakan</div>
-        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-zura-navy tracking-tight" data-en="Which problem sounds like yours?">Masalah mana yang mirip dengan bisnismu?</h2>
-      </div>
-      <p class="text-sm text-slate-600 md:max-w-xs" data-en="Click a card to start a conversation about that case.">Klik kartu untuk memulai obrolan tentang kasus tersebut.</p>
-    </div>
-    <div id="solGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-  </section>
+
 
   <!-- Portfolio (otomatis tampil kalau CONFIG.projects diisi) -->
   <section id="projects" style="display:none" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-20">
@@ -946,7 +956,7 @@
       <p class="text-sm text-slate-600 mt-3" data-en="Digital products and technology studio.">Produk digital dan studio teknologi.</p>
     </div>
     <div><h2 data-en="Explore">Jelajahi</h2>
-      <a href="#solutions" data-en="Solutions">Solusi</a><a href="/products/" data-en="Products">Produk</a>
+      <a href="#services" data-en="Solutions">Solusi</a><a href="/products/" data-en="Products">Produk</a>
       <a href="#start" data-en="Find your path">Pilih jalur</a><a href="#youtube" data-en="Learn">Belajar</a><a href="#umkm" data-en="MSME training">Pelatihan UMKM</a>
     </div>
     <div><h2 data-en="Company & support">Perusahaan &amp; bantuan</h2>
@@ -958,7 +968,7 @@
 </footer>
 
   <!-- Floating CTA -->
-  <a id="fab" data-wa data-track="fab_cta" style="display:none" class="fixed bottom-5 right-4 sm:right-6 z-40 px-5 py-3 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-2xl shadow-blue-900/30 items-center gap-2 transition">
+  <a id="fab" aria-label="WhatsApp" data-wa data-track="fab_cta" style="display:none" class="fixed bottom-5 right-4 sm:right-6 z-40 px-5 py-3 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-2xl shadow-blue-900/30 items-center gap-2 transition">
     <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Discuss your project">Diskusikan proyek</span>
   </a>
 
