@@ -6,7 +6,10 @@
     if (!lab) return;
     const tabs = Array.from(lab.querySelectorAll('[data-studio-mode]'));
     const panels = Array.from(lab.querySelectorAll('[data-studio-panel]'));
-    let current = 0, manual = false, visible = true;
+    let current = 0, paused = false, visible = true;
+    const auto = lab.querySelector("[data-studio-auto]");
+    function setPaused(value) { paused = value; if (auto) auto.setAttribute("aria-pressed", String(!paused)); }
+    if (auto) auto.addEventListener("click", () => setPaused(!paused));
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     function select(index, focus) {
       current = (index + tabs.length) % tabs.length;
@@ -16,18 +19,17 @@
       if (focus) tabs[current].focus();
     }
     tabs.forEach((tab,i) => {
-      tab.addEventListener('click', () => { manual = true; select(i,false); });
+      tab.addEventListener('click', () => { setPaused(true); select(i,false); });
       tab.addEventListener('keydown', e => {
         const next = {ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[e.key];
         if (next === undefined) return;
-        e.preventDefault(); manual = true; select(next,true);
+        e.preventDefault(); setPaused(true); select(next,true);
       });
     });
     // Stop automatic cycling once the user interacts with the preview.
-    lab.addEventListener('focusin', () => { manual = true; });
     if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, {threshold:.15}).observe(lab);
     select(0,false);
-    window.setInterval(() => { if (!manual && visible && !document.hidden && !reduced.matches && !lab.matches(':hover')) select(current+1,false); }, 7200);
+    window.setInterval(() => { if (!paused && visible && !document.hidden && !reduced.matches && !lab.matches(':hover') && !lab.contains(document.activeElement)) select(current+1,false); }, 7200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
