@@ -81,6 +81,9 @@
   </script>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
   <script defer src="/assets/js/footer.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/css/zl-header.css?v=1">
+  <script defer src="/assets/js/header.js?v=1"></script>
+  <script src="/assets/js/home/icons.js?v=1"></script>
 </head>
 <body class="text-slate-900 antialiased overflow-x-hidden min-h-screen flex flex-col">
 
@@ -102,31 +105,7 @@
   </div>
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-50 frosted-nav border-b border-blue-100/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-3 shrink-0" aria-label="Zuralogic">
-        <img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic" class="h-6 w-auto"  /><span class="text-[11px] font-semibold text-slate-500 mt-1">Your Scale-Up Partner</span></span>
-      </a>
-      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-700">
-        <a href="/" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition" data-i="Beranda|Home"></a>
-        <a href="/products/" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700">Product</a>
-        <a href="/#showcase" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition" data-i="Keahlian|Skills"></a>
-        <a href="/#youtube" class="px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition" data-i="Belajar|Learn"></a>
-      </nav>
-      <div class="flex items-center gap-2">
-        <button id="langBtn" class="px-3 py-2 rounded-xl border border-slate-200 bg-white/80 text-xs font-extrabold text-slate-700 hover:border-blue-400 transition flex items-center gap-1.5" aria-label="Language"><i data-lucide="languages" class="w-4 h-4 text-blue-600"></i><span id="langLabel">ID</span></button>
-        <a id="ctaWa" class="hidden sm:inline-flex px-5 py-2.5 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-md transition items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i><span data-i="Konsultasi Gratis|Free consultation"></span></a>
-        <button id="menuBtn" class="md:hidden p-2.5 rounded-xl border border-slate-200 bg-white/80 text-slate-700" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
-      </div>
-    </div>
-    <div id="mobileMenu" style="display:none" class="md:hidden border-t border-blue-100 bg-white/95 backdrop-blur-xl px-5 py-4 grid gap-1 text-sm font-semibold text-slate-800">
-      <a href="/" class="py-2.5 border-b border-slate-100" data-i="Beranda|Home"></a>
-      <a href="/products/" class="py-2.5 border-b border-slate-100 text-blue-700">Product</a>
-      <a href="/#showcase" class="py-2.5 border-b border-slate-100" data-i="Keahlian|Skills"></a>
-      <a href="/#youtube" class="py-2.5 border-b border-slate-100" data-i="Belajar|Learn"></a>
-      <a id="ctaWaM" class="mt-3 py-3 rounded-xl bg-zura-navy text-white text-center font-bold" data-i="Konsultasi Gratis|Free consultation"></a>
-    </div>
-  </header>
+  <header id="nav" class="zl-site-header"><div class="zl-header-inner"><a href="/" class="zl-brand" aria-label="Zuralogic"><img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic"></a><nav class="zl-desktop-nav" aria-label="Main navigation"><details class="zl-nav-group"><summary><span data-i="Solusi|Solutions">Solusi</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="zl-dropdown"><a href="/services/"><span data-i="Semua layanan|All services">Semua layanan</span></a><a href="/services/website-development/"><span data-i="Pembuatan website|Website development">Pembuatan website</span></a><a href="/services/website-redesign/"><span data-i="Redesign website|Website redesign">Redesign website</span></a><a href="/services/business-systems/"><span data-i="Sistem bisnis custom|Custom business systems">Sistem bisnis custom</span></a><a href="/services/automation/"><span data-i="Otomasi bisnis|Business automation">Otomasi bisnis</span></a><a href="/#start"><span data-i="Pilih jalur|Find your path">Pilih jalur</span></a></div></details><a href="/products/" class="zl-nav-link" aria-current="page"><span data-i="Produk|Products">Produk</span></a><details class="zl-nav-group"><summary><span data-i="Belajar|Learn">Belajar</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="zl-dropdown"><a href="/#youtube"><span data-i="ZuraClass & tutorial|ZuraClass & tutorials">ZuraClass & tutorial</span></a><a href="/resources/formula-library/"><span data-i="Formula Library|Formula Library">Formula Library</span></a><a href="/resources/svg-iconpack-free/"><span data-i="SVG Icon Library|SVG Icon Library">SVG Icon Library</span></a><a href="/#umkm"><span data-i="Pelatihan UMKM|MSME training">Pelatihan UMKM</span></a></div></details><a href="/about/" class="zl-nav-link"><span data-i="Tentang|About">Tentang</span></a></nav><div class="zl-header-actions"><button type="button" id="langBtn" class="zl-lang" aria-label="Ganti bahasa / Switch language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6m-7 0 6-6m-8-3h12M8 2v3m4 0c-1 5-4 9-9 12m12 4 4-10 4 10m-7-3h6"/></svg><span id="langLabel">ID</span></button><a class="zl-wa" id="ctaWa" href="https://wa.me/6282177755114" data-wa target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/></svg><span>WhatsApp</span></a><button type="button" id="menuBtn" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div><div id="mobileMenu" style="display:none"><div class="zl-mobile-nav"><details class="zl-nav-group"><summary><span data-i="Solusi|Solutions">Solusi</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="zl-dropdown"><a href="/services/"><span data-i="Semua layanan|All services">Semua layanan</span></a><a href="/services/website-development/"><span data-i="Pembuatan website|Website development">Pembuatan website</span></a><a href="/services/website-redesign/"><span data-i="Redesign website|Website redesign">Redesign website</span></a><a href="/services/business-systems/"><span data-i="Sistem bisnis custom|Custom business systems">Sistem bisnis custom</span></a><a href="/services/automation/"><span data-i="Otomasi bisnis|Business automation">Otomasi bisnis</span></a><a href="/#start"><span data-i="Pilih jalur|Find your path">Pilih jalur</span></a></div></details><a href="/products/" class="zl-nav-link"><span data-i="Produk|Products">Produk</span></a><details class="zl-nav-group"><summary><span data-i="Belajar|Learn">Belajar</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="zl-dropdown"><a href="/#youtube"><span data-i="ZuraClass & tutorial|ZuraClass & tutorials">ZuraClass & tutorial</span></a><a href="/resources/formula-library/"><span data-i="Formula Library|Formula Library">Formula Library</span></a><a href="/resources/svg-iconpack-free/"><span data-i="SVG Icon Library|SVG Icon Library">SVG Icon Library</span></a><a href="/#umkm"><span data-i="Pelatihan UMKM|MSME training">Pelatihan UMKM</span></a></div></details><a href="/about/" class="zl-nav-link"><span data-i="Tentang|About">Tentang</span></a><a class="zl-wa" id="ctaWaM" href="https://wa.me/6282177755114" data-wa target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/></svg><span>WhatsApp</span></a></div></div></header>
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16">
     <div class="max-w-2xl fade-up">
@@ -145,7 +124,9 @@
     </div>
     <div id="activeTag" class="mt-3"></div>
 
-    <div id="list" class="mt-8"></div>
+    <details id="productCompare" class="mt-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5" hidden><summary class="font-bold text-zura-navy cursor-pointer" data-i="Bandingkan produk sebelum membeli|Compare products before buying">Bandingkan produk sebelum membeli</summary><div id="compareBody" class="mt-4 grid sm:grid-cols-2 gap-3"></div></details>
+    <div id="list" class="mt-6"></div>
+    <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h2 class="font-display text-xl font-bold text-zura-navy" data-i="Butuh sistem yang lebih sesuai kebutuhan?|Need a system tailored to your needs?">Butuh sistem yang lebih sesuai kebutuhan?</h2><p class="mt-2 text-sm text-slate-600" data-i="Jika aplikasi standar belum cocok, diskusikan setup, customization, atau pengembangan sistem bisnis.|If a standard app does not fit, discuss setup, customization, or custom business systems.">Jika aplikasi standar belum cocok, diskusikan setup, customization, atau pengembangan sistem bisnis.</p><div class="mt-4 flex flex-wrap gap-4"><a href="/?service=business-systems#contact" class="text-sm font-bold text-blue-700 underline" data-i="Diskusikan kebutuhan|Discuss your needs">Diskusikan kebutuhan</a><a href="/services/business-systems/" class="text-sm font-bold text-blue-700 underline" data-i="Lihat layanan sistem bisnis|Explore business systems">Lihat layanan sistem bisnis</a></div></div>
   </main>
 
   <!-- DETAIL -->
@@ -229,7 +210,7 @@ function applyStatic() {
   $$('[data-ph]').forEach(el => { const [a, b] = el.dataset.ph.split('|'); el.placeholder = LANG === 'id' ? a : b; });
 }
 $('#langBtn').addEventListener('click', () => { try { localStorage.setItem('zl_lang', LANG === 'id' ? 'en' : 'id'); } catch (e) {} location.reload(); });
-$('#menuBtn').addEventListener('click', () => { const m = $('#mobileMenu'); m.style.display = m.style.display === 'none' ? 'grid' : 'none'; });
+// Shared navigation controller handles menu behavior.
 $('#yr').textContent = new Date().getFullYear();
 
 /* WhatsApp */
@@ -242,7 +223,8 @@ function matches(p) {
   if (F.q) { const q = F.q.toLowerCase(); if (!(p.title + ' ' + p.category + ' ' + p.tags.join(' ') + ' ' + p.description).toLowerCase().includes(q)) return false; }
   return true;
 }
-const href = p => location.pathname + '?p=' + encodeURIComponent(p.slug);
+const href = p => '/products/?p=' + encodeURIComponent(p.slug);
+const detailHref = p => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug) && p.slug!=='share' ? '/products/'+p.slug+'/' : href(p);
 
 function renderChips() {
   const counts = new Map(); ALL.forEach(p => counts.set(p.category || '', (counts.get(p.category || '') || 0) + 1));
@@ -267,7 +249,7 @@ function renderList() {
     box.innerHTML = `<div class="glass rounded-3xl p-10 text-center max-w-xl mx-auto"><p class="font-bold text-zura-navy">${t('Tidak ada produk yang cocok.', 'No matching products.')}</p><button data-reset class="mt-4 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold">${t('Reset filter', 'Reset filters')}</button></div>`; return;
   }
   const grouped = F.cat === 'all' && !F.q && !F.tag;
-  let d = 0; const cardOf = p => card(p, { href: href(p), delay: Math.min(d++ * 50, 400) });
+  let d = 0; const cardOf = p => card(p, { href: detailHref(p), delay: Math.min(d++ * 50, 400) });
   if (grouped) {
     box.innerHTML = groupByCategory(list).map(([cat, items]) => `
       <section class="mb-10">
@@ -278,7 +260,13 @@ function renderList() {
     box.innerHTML = `<p class="text-sm font-semibold text-slate-500 mb-4">${list.length} ${t('produk ditemukan', 'products found')}</p><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">${list.map(cardOf).join('')}</div>`;
   }
 }
-function render() { renderChips(); renderList(); lucide.createIcons(); }
+function refreshProductIcons(){try{if(window.lucide&&typeof window.lucide.createIcons==='function')window.lucide.createIcons();}catch(e){}if(window.zlFallbackIcons)window.zlFallbackIcons();}
+function renderComparison(){
+  const list=ALL.filter(matches),box=$('#productCompare');
+  box.hidden=!loaded||list.length<2;
+  $('#compareBody').innerHTML=box.hidden?'':list.slice(0,6).map(p=>`<article class="border border-slate-200 rounded-xl p-4 min-w-0"><p class="text-xs font-bold text-blue-700">${esc(catLabel(p.category))}</p><h3 class="font-display font-bold mt-2 text-zura-navy">${esc(p.title)}</h3><p class="text-xs mt-2 text-slate-600">${esc(p.tags.join(' · '))}</p><div class="mt-3">${priceMarkup(p)}</div><a class="inline-flex mt-3 text-sm font-bold text-blue-700 underline" href="${esc(detailHref(p))}">${t('Lihat detail','View details')} ↗</a></article>`).join('');
+}
+function render() { renderChips(); renderList(); renderComparison(); refreshProductIcons(); }
 
   
 /* ===== REGION CHECKOUT · modal reusable + analytics sesuai provider ===== */
@@ -298,7 +286,7 @@ function openCheckoutModal(p, trigger) {
   $('#checkoutNotice').classList.add('hidden'); $('#checkoutNotice').textContent = '';
   $('#checkoutSupport').classList.add('hidden');
   $('#checkoutModal').style.display = 'block';
-  lucide.createIcons();
+  refreshProductIcons();
   $('#checkoutModal [data-region="indonesia"]').focus();
 }
 function closeCheckoutModal() {
@@ -355,7 +343,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-cleartag]')) { F.tag = ''; render(); return; }
   if (e.target.closest('[data-reset]')) { F.cat = 'all'; F.tag = ''; F.q = ''; $('#q').value = ''; render(); return; }
   const o = e.target.closest('a[data-open]');
-  if (o && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); openDetail(o.dataset.open, true); }
+  if (o && o.getAttribute('href').startsWith('/products/?p=') && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); openDetail(o.dataset.open, true); }
 });
 let qT; $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { F.q = e.target.value.trim(); render(); }, 150); });
   
@@ -567,7 +555,7 @@ function openDetail(id, push) {
     </div>
 
     ${detailCols}
-    ${rel.length ? `<div class="mt-8 pt-6 border-t border-slate-100"><h3 class="font-display font-extrabold text-zura-navy mb-4">${t('Produk lain di kategori ini', 'More in this category')}</h3><div class="grid sm:grid-cols-3 gap-4">${rel.map(r => card(r, { href: href(r) })).join('')}</div></div>` : ''}
+    ${rel.length ? `<div class="mt-8 pt-6 border-t border-slate-100"><h3 class="font-display font-extrabold text-zura-navy mb-4">${t('Produk lain di kategori ini', 'More in this category')}</h3><div class="grid sm:grid-cols-3 gap-4">${rel.map(r => card(r, { href: detailHref(r) })).join('')}</div></div>` : ''}
     ${supportBox}`;
   mountGallery($('#dGal'), urls);
   const dv = $('#detail'); dv.style.display = 'block'; $('#detailScroll').scrollTop = 0; document.body.style.overflow = 'hidden';
@@ -578,7 +566,7 @@ function openDetail(id, push) {
   // Kirim event analytics saat detail produk dibuka
   trackProductView(p);
 
-  lucide.createIcons();
+  refreshProductIcons();
   // Tombol "Lihat detail deskripsi" hanya muncul kalau teks memang terpotong
   const fit = () => { const d = $('#dDesc'), bt = $('#dDescBtn'); if (d && bt && d.classList.contains('line-clamp-4')) bt.classList.toggle('hidden', d.scrollHeight <= d.clientHeight + 1); };
   requestAnimationFrame(fit); setTimeout(fit, 300); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
@@ -604,7 +592,7 @@ $('#detail').addEventListener('click', e => {
   if (e.target.closest('[data-share]')) { $('#shareMenu').classList.toggle('hidden'); return; }
   const sa = e.target.closest('[data-share-act]');
   if (sa && SHARE) { shareTo(sa.dataset.shareAct); $('#shareMenu').classList.add('hidden'); return; }
-  const o = e.target.closest('a[data-open]'); if (o && !e.metaKey && !e.ctrlKey && e.button === 0) { e.preventDefault(); openDetail(o.dataset.open, true); }
+  const o = e.target.closest('a[data-open]'); if (o && o.getAttribute('href').startsWith('/products/?p=') && !e.metaKey && !e.ctrlKey && e.button === 0) { e.preventDefault(); openDetail(o.dataset.open, true); }
 });
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#checkoutModal').style.display !== 'block' && $('#detail').style.display === 'block') closeDetail(true); });
 window.addEventListener('popstate', () => {
@@ -647,7 +635,8 @@ async function shareTo(kind) {
   const d = await loadProducts(CONFIG.dataUrl);
   ALL = d.products.filter(p => p.published).sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
   loaded = true; render();
-  const p = new URLSearchParams(location.search).get('p'); if (p) openDetail(p, false);
+  const params=new URLSearchParams(location.search), p=params.get('p');
+  if(p){openDetail(p,false);if(params.get('checkout')==='1'){const product=ALL.find(x=>x.id===p||x.slug===p);if(product){history.replaceState(null,'',href(product));openCheckoutModal(product,document.querySelector('#detailBody [data-checkout-product]'));}}}
 })();
 </script>
 </body>

@@ -1595,7 +1595,7 @@ async function loadHomeProducts() {
     };
     const imgSrc = cover => { if (!cover) return ''; const u=String(cover).trim(); return /^https:\/\//i.test(u) ? u : (/^http:\/\//i.test(u) ? '' : '/'+u.replace(/^\/+/,'')); };
     $('#prodStrip').innerHTML = list.map((p, i) => `
-      <a href="/products/?p=${encodeURIComponent(p.slug || p.id)}" data-track="home_product_click" class="spot lift glass rounded-3xl overflow-hidden group flex flex-col reveal" style="--d:${i * 60}ms">
+      <a href="${/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug || '') && p.slug !== 'share' ? '/products/'+p.slug+'/' : '/products/?p='+encodeURIComponent(p.slug || p.id)}" data-track="home_product_click" class="spot lift glass rounded-3xl overflow-hidden group flex flex-col reveal" style="--d:${i * 60}ms">
         <div class="relative aspect-square overflow-hidden bg-gradient-to-br from-blue-100 to-sky-50">
           ${imgSrc(p.cover) ? `<img src="${esc(imgSrc(p.cover))}" alt="${esc(p.title)}" loading="lazy" decoding="async" class="w-full h-full object-contain group-hover:scale-105 transition duration-500" onerror="this.style.visibility='hidden'" />` : ''}
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-zura-navy/85 text-white text-[11px] font-semibold backdrop-blur">${esc(p.category || t('Lainnya', 'Other'))}</span>
