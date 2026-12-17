@@ -738,7 +738,7 @@ async function saveEditor() {
     const fresh = await loadRemote(), now = new Date().toISOString();
     const idx = fresh.products.findIndex(p => p.id === e.id);
     let slug = e.slug;
-    if (!slug) { const base = slugify(e.title); slug = base; let n = 2; while (fresh.products.some(p => p.slug === slug && p.id !== e.id)) slug = base + '-' + n++; }
+    if (!slug) { const rawBase = slugify(e.title); const base = rawBase === 'share' ? 'share-product' : rawBase; slug = base; let n = 2; while (fresh.products.some(p => p.slug === slug && p.id !== e.id)) slug = base + '-' + n++; }
     const prod = { id: e.id, slug, title: e.title.trim(), category: e.category.trim(), tags: e.tags, description: e.description, features: e.features.trim(), includes: e.includes.trim(), terms: e.terms.trim(),
       normalPrice: parsePrice(e.normalPrice), promoPrice: parsePrice(e.promoPrice),
       usdNormalPrice: parseUSDPrice(e.usdNormalPrice), usdPromoPrice: parseUSDPrice(e.usdPromoPrice),
