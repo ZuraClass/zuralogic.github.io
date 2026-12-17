@@ -100,7 +100,7 @@ $('connectForm').addEventListener('submit',async e=>{
 });
 $('disconnect').addEventListener('click',()=>{if(busy||!keep())return;token='';snapshot=null;draft=null;upload=null;dirty=false;$('workspace').hidden=true;$('previewPanel').hidden=true;$('preview').srcdoc='';$('disconnect').hidden=true;$('branch').disabled=false;$('token').disabled=false;$('connect').disabled=false;status('status','Koneksi ditutup.');});
 $('newArticle').addEventListener('click',()=>{if(!busy&&keep())select(null);});
-$('slug').addEventListener('input',mark);
+$('slug').addEventListener('input',()=>{draft.slug=$('slug').value;mark();});
 $('cover').addEventListener('change',()=>{draft.visual.cover=$('cover').value;renderCover();mark();});
 $('imageFile').addEventListener('change',async()=>{if(busy)return;const file=$('imageFile').files[0];if(!file)return;setBusy(true);try{await prepareImage(file);status('editorStatus','Cover disiapkan. File baru akan masuk commit saat publikasi.');}catch(e){status('editorStatus',e.message,true);}finally{$('imageFile').value='';setBusy(false);$('connect').disabled=!!token;}});
 $('addSection').addEventListener('click',()=>{if(draft.sections.length<24){draft.sections.push(['','','','']);renderSections();mark();}});
