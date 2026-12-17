@@ -1650,18 +1650,7 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 
 /* ======================= Mobile menu ======================= */
-function setMobileMenu(open, restoreFocus = false) {
-  $('#mobileMenu').style.display = open ? 'block' : 'none';
-  $('#menuBtn').setAttribute('aria-expanded', String(open));
-  if (restoreFocus) $('#menuBtn').focus();
-}
-$('#menuBtn').addEventListener('click', () => setMobileMenu($('#menuBtn').getAttribute('aria-expanded') !== 'true'));
-$$('#mobileMenu a').forEach(a => a.addEventListener('click', () => setMobileMenu(false)));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuBtn').getAttribute('aria-expanded') === 'true') setMobileMenu(false, true); });
-const desktopMedia = window.matchMedia('(min-width: 1024px)');
-const closeOnDesktop = e => { if (e.matches) setMobileMenu(false); };
-if (desktopMedia.addEventListener) desktopMedia.addEventListener('change', closeOnDesktop);
-else if (desktopMedia.addListener) desktopMedia.addListener(closeOnDesktop);
+// Shared header navigation is initialized by /assets/js/header.js.
 
 /* ======================= Zuralogic hero demo V3 =======================
    Curated illustrative numbers; never presented as real client performance.
