@@ -11,6 +11,7 @@
       if(el.textContent!==value)el.textContent=value;
     });
     footer.querySelectorAll('[data-footer-localized-href]').forEach(a=>{a.href=id?'/insights/':'/en/insights/';});
+    document.querySelectorAll('[data-insights-nav]').forEach(a=>{a.href=id?'/insights/':'/en/insights/';});
     const yr=footer.querySelector('#yr');
     if(yr)yr.textContent=String(new Date().getFullYear());
   }
