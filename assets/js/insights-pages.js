@@ -25,5 +25,34 @@ function build(data,shell,lang,a=null,productRoutes=[]){
  const html='<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="'+origin+base+'"><link rel="icon" href="/contents/favicon.png"><meta property="og:type" content="'+(a?'article':'website')+'"><meta property="og:site_name" content="Zuralogic"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+origin+'/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(desc)+'"><meta name="twitter:image" content="'+origin+'/assets/og-image.png"><link rel="stylesheet" href="/assets/css/zl-services.css?v=2"><link rel="stylesheet" href="/assets/css/zl-header.css?v=1"><link rel="stylesheet" href="/assets/css/zl-footer.css?v=1"><link rel="stylesheet" href="/assets/css/zl-insights.css?v=2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"><script defer src="/assets/js/header.js?v=1"></script><script defer src="/assets/js/services.js?v=3"></script><script defer src="/assets/js/footer.js?v=1"></script><script type="application/ld+json">'+JSON.stringify(graph).replace(/</g,'\\u003c')+'</script></head><body><a class="skip" href="#main">'+bi('Langsung ke konten','Skip to content')+'</a>'+shell.header+'<main id="main">'+body+'</main>'+shell.footer+'</body></html>';
  return root.ZLLocale.variant(html,base,lang,{title,description:desc,breadcrumb:a?a.title[i]:i?'Insights':'Panduan'},paths);
 }
-root.ZLInsights={build,shellFrom,route};
+function validate(data,allowedPaths){
+ const pair=(a,max)=>Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==='string'&&x.trim()&&x.length<=max);
+ const slugOK=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x)&&x.length<=100;
+ const list=data?.articles;if(!Array.isArray(list)||!list.length||list.length>100)throw Error('Expected 1–100 articles.');
+ if(list.some(a=>!slugOK(a.slug))||new Set(list.map(a=>a.slug)).size!==list.length)throw Error('Invalid or duplicate article slug.');
+ const valid=new Set([...allowedPaths,'/insights/',...list.map(route)]);
+ const localLink=h=>typeof h==='string'&&h.startsWith('/')&&!h.startsWith('//')&&!/[\\\s<>"]/g.test(h)&&valid.has(h.split(/[?#]/)[0]);
+ for(const a of list){
+  if(!pair(a.title,200)||!pair(a.category,100)||!pair(a.summary,500)||!Array.isArray(a.sections)||a.sections.length<1||a.sections.length>24||a.sections.some(x=>!Array.isArray(x)||x.length!==4||!pair(x.slice(0,2),200)||!pair(x.slice(2),10000)))throw Error('Incomplete or oversized bilingual content: '+a.slug);
+  if(!Array.isArray(a.links)||a.links.length>20||a.links.some(x=>!Array.isArray(x)||x.length!==3||!localLink(x[0])||!pair(x.slice(1),180)))throw Error('Invalid internal link: '+a.slug);
+  if(!Array.isArray(a.sources)||a.sources.length>20||a.sources.some(x=>!Array.isArray(x)||x.length!==2||typeof x[0]!=='string'||!/^https:\/\/[a-z0-9.-]+(?::443)?(?:[/?#][^\s<>"\\]*)?$/i.test(x[0])||typeof x[1]!=='string'||!x[1].trim()||x[1].length>200))throw Error('Invalid HTTPS source: '+a.slug);
+  const v=a.visual;if(!v||!safeImage(v.cover)||!pair(v.alt,250)||!pair(v.caption,300)||!Array.isArray(v.steps)||v.steps.length!==3||v.steps.some(x=>!pair(x,120)))throw Error('Incomplete visual metadata: '+a.slug);
+ }
+ return data;
+}
+function publication(data,home,xml,productRoutes=[]){
+ const origin='https://zuralogic.com',current=[...xml.matchAll(/<loc>(https:\/\/zuralogic\.com[^<]*)<\/loc>/g)].map(m=>m[1]),paths=current.map(u=>u.slice(origin.length));
+ if(!xml.includes('</urlset>')||!current.length||new Set(current).size!==current.length)throw Error('Invalid sitemap.');
+ validate(data,paths);
+ const routes=['/insights/',...data.articles.map(route)],urls=routes.flatMap(p=>[origin+p,origin+'/en'+p]);
+ if(current.some(u=>/^https:\/\/zuralogic\.com\/(?:en\/)?insights\//.test(u)&&!urls.includes(u)))throw Error('Existing article URLs must be retained. Retirement requires a redirect plan.');
+ const shell=shellFrom(home),files=[];
+ for(const a of [null,...data.articles])for(const lang of ['id','en']){
+  const p=a?route(a):'/insights/';
+  files.push({path:(lang==='en'?'en/':'')+p.slice(1)+'index.html',text:build(data,shell,lang,a,productRoutes)});
+ }
+ const sitemap=xml.replace('</urlset>',urls.filter(u=>!current.includes(u)).map(u=>'  <url><loc>'+u+'</loc></url>\n').join('')+'</urlset>');
+ return [...files,{path:'data/insights.json',text:JSON.stringify(data,null,2)+'\n'},{path:'sitemap.xml',text:sitemap}];
+}
+root.ZLInsights={build,shellFrom,route,validate,publication};
 })(typeof window!=='undefined'?window:this);
