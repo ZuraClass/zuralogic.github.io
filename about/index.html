@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html class="scroll-smooth" lang="id" data-locale="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -178,28 +178,13 @@
     :focus-visible { outline:3px solid #38bdf8;outline-offset:3px; }
 </style>
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "AboutPage",
-      "@id": "https://zuralogic.com/about/#webpage",
-      "url": "https://zuralogic.com/about/",
-      "name": "Tentang Zuralogic | Studio Teknologi & Produk Digital",
-      "description": "Kenali Zuralogic, studio teknologi Indonesia yang menawarkan produk digital, sistem bisnis custom, otomasi dan edukasi praktis untuk bisnis.",
-      "isPartOf": {
-        "@id": "https://zuralogic.com/#website"
-      },
-      "about": {
-        "@id": "https://zuralogic.com/#organization"
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://zuralogic.com/about/#webpage","url":"https://zuralogic.com/about/","name":"Tentang Zuralogic | Studio Teknologi & Produk Digital","description":"Kenali Zuralogic, studio teknologi Indonesia yang menawarkan produk digital, sistem bisnis custom, otomasi dan edukasi praktis untuk bisnis.","isPartOf":{"@id":"https://zuralogic.com/#website"},"about":{"@id":"https://zuralogic.com/#organization"}}]}</script>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
   <script defer src="/assets/js/footer.js?v=1"></script>
+<link rel="alternate" hreflang="id" href="https://zuralogic.com/about/">
+<link rel="alternate" hreflang="en" href="https://zuralogic.com/en/about/">
+<link rel="alternate" hreflang="x-default" href="https://zuralogic.com/about/">
+<script src="/assets/js/locale.js?v=1"></script>
 </head>
 <body class="text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden min-h-screen">
   <a class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-3 focus:rounded-xl" href="#main">Skip to content</a>
@@ -219,7 +204,7 @@
         <a href="/about/" aria-current="page" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700"><span data-en="About">Tentang</span></a>
       </nav>
       <div class="flex items-center gap-2">
-        <button id="langBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 bg-white/80 text-xs font-extrabold text-slate-700 hover:border-blue-400 transition flex items-center gap-1.5" aria-label="Ganti bahasa / Switch language"><i data-lucide="languages" class="w-4 h-4 text-blue-600"></i><span id="langLabel">ID</span></button>
+        <a id="langBtn" class="px-3 py-2 rounded-xl border border-slate-200 bg-white/80 text-xs font-extrabold text-slate-700 hover:border-blue-400 transition flex items-center gap-1.5" aria-label="Ganti bahasa / Switch language" href="/en/about/" data-language-link><i data-lucide="languages" class="w-4 h-4 text-blue-600"></i><span id="langLabel">ID</span></a>
         <a href="/#contact" data-track="about_nav_contact" class="hidden sm:inline-flex px-5 py-2.5 rounded-full bg-zura-navy hover:bg-blue-700 text-white text-sm font-bold shadow-md transition items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Discuss your project">Diskusikan proyek</span></a>
         <button id="menuBtn" type="button" class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white/80 text-slate-700" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu" class="w-5 h-5"></i></button>
       </div>
@@ -313,6 +298,7 @@
 /* Shared language preference with homepage and /products/ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 let LANG='id'; try { LANG=localStorage.getItem('zl_lang') || ((navigator.language||'id').toLowerCase().startsWith('id')?'id':'en'); } catch(e){}
+if(document.documentElement.dataset.locale) LANG=document.documentElement.dataset.locale;
 const t=(id,en)=>LANG==='id'?id:en;
 const CASES={
   sales:{icon:'shopping-bag',id:{title:'Transaksi & kasir',body:'Jika toko memerlukan pencatatan transaksi dan laporan shift kasir, periksa produk POS yang sudah tersedia sebelum memilih pengembangan custom.',cta:'Lihat produk POS',url:'/products/'},en:{title:'Sales & cashier',body:'If a shop needs transaction and shift reporting, review existing POS templates before choosing custom development.',cta:'Explore POS templates',url:'/products/'}},
@@ -320,10 +306,10 @@ const CASES={
   automation:{icon:'workflow',id:{title:'Administrasi & laporan berulang',body:'Jika pekerjaan masih bergantung pada salin-tempel data, identifikasi sumber data, aturan bisnis dan output laporan. Otomasi bisa dipertimbangkan setelah prosesnya jelas.',cta:'Diskusikan otomasi',url:'/#contact'},en:{title:'Administration & recurring reports',body:'If recurring tasks still rely on copying data by hand, identify the source, business rules and reporting output before choosing automation.',cta:'Discuss automation',url:'/#contact'}},
   training:{icon:'graduation-cap',id:{title:'Pelatihan aplikasi untuk UMKM',body:'Untuk komunitas UMKM atau institusi, kita bisa membahas webinar, workshop atau pilot dengan tujuan belajar yang terukur dan kebutuhan peserta yang nyata.',cta:'Diskusikan pelatihan',url:'/#umkm'},en:{title:'Practical digital training',body:'For MSME groups and institutions, explore webinars, workshops or scoped pilots with concrete learning outcomes and participant needs.',cta:'Discuss training',url:'/#umkm'}}
 };
-function renderUse(key){ const c=CASES[key]||CASES.sales, v=c[LANG]; $$('[data-use]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.use===key))); $('#useCasePanel').innerHTML=`<div class="flex items-start gap-4"><span class="w-11 h-11 shrink-0 rounded-xl bg-white text-blue-600 grid place-items-center"><i data-lucide="${c.icon}" class="w-6 h-6"></i></span><div><h3 class="font-display text-lg font-extrabold text-zura-navy">${v.title}</h3><p class="mt-2 text-sm text-slate-600 leading-relaxed">${v.body}</p><a href="${v.url}" data-track="about_usecase_${key}" class="inline-flex mt-4 items-center gap-1.5 text-blue-700 font-bold text-sm">${v.cta}<i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div>`; if(window.lucide)lucide.createIcons(); }
+function renderUse(key){ const c=CASES[key]||CASES.sales, v=c[LANG]; $$('[data-use]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.use===key))); $('#useCasePanel').innerHTML=`<div class="flex items-start gap-4"><span class="w-11 h-11 shrink-0 rounded-xl bg-white text-blue-600 grid place-items-center"><i data-lucide="${c.icon}" class="w-6 h-6"></i></span><div><h3 class="font-display text-lg font-extrabold text-zura-navy">${v.title}</h3><p class="mt-2 text-sm text-slate-600 leading-relaxed">${v.body}</p><a href="${LANG==='en'?ZLLocale.urlFor(v.url,ZLLocale.core):v.url}" data-track="about_usecase_${key}" class="inline-flex mt-4 items-center gap-1.5 text-blue-700 font-bold text-sm">${v.cta}<i data-lucide="arrow-right" class="w-4 h-4"></i></a></div></div>`; if(window.lucide)lucide.createIcons(); }
 let activeUse='sales';
 function applyLang(){document.documentElement.lang=LANG;$('#langLabel').textContent=LANG.toUpperCase();$$('[data-en]').forEach(el=>{if(el.dataset.id===undefined) el.dataset.id=el.textContent;el.textContent=LANG==='en'?el.dataset.en:el.dataset.id;});renderUse(activeUse);}
-$('#langBtn').addEventListener('click',()=>{LANG=LANG==='id'?'en':'id';try{localStorage.setItem('zl_lang',LANG)}catch(e){}applyLang();track('lang_switch',{lang:LANG});});
+$('#langBtn').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;track('lang_switch',{lang:LANG==='id'?'en':'id'});ZLLocale.switchPage(e);});
 $$('[data-use]').forEach(b=>b.addEventListener('click',()=>{activeUse=b.dataset.use;renderUse(activeUse);track('about_usecase_pick',{use_case:activeUse});}));
 const menu=$('#menuBtn'),mobile=$('#mobileMenu');menu.addEventListener('click',()=>{mobile.hidden=!mobile.hidden;menu.setAttribute('aria-expanded',String(!mobile.hidden));});$$('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>{mobile.hidden=true;menu.setAttribute('aria-expanded','false');}));
 window.dataLayer=window.dataLayer||[];function track(name,params={}){try{window.dataLayer.push({event:name,...params});}catch(e){}}
