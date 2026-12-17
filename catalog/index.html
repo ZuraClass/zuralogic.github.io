@@ -19,8 +19,8 @@
   </script>
   <link rel="stylesheet" href="/assets/zl.css" />
   <script src="/assets/zl-products.js?v=20261217-i18n"></script>
-  <script src="/assets/js/locale.js?v=2"></script>
-  <script src="/assets/js/product-pages.js?v=3"></script>
+  <script src="/assets/js/locale.js?v=3"></script>
+  <script src="/assets/js/product-pages.js?v=4"></script>
 </head>
 <body class="text-slate-900 antialiased overflow-x-hidden min-h-screen">
 
@@ -151,31 +151,38 @@ function errMsg(e) {
   if (e.status === 401) return 'Token tidak valid atau sudah kedaluwarsa. Hubungkan ulang dengan token baru.';
   if (e.status === 403) return 'Akses ditolak (' + e.message + '). Pastikan token punya izin Contents: Read and write.';
   if (e.status === 404) return 'Repo/branch tidak ditemukan, atau token tidak punya akses ke repo ini.';
+  if (e.status === 409) return 'Branch berubah. Segarkan data dari GitHub, periksa perubahan terbaru, lalu ulangi penyimpanan.';
   if (e.status === 422) return 'GitHub menolak perubahan (' + e.message + '). Coba segarkan lalu ulangi.';
   if (e instanceof TypeError) return 'Gagal terhubung ke GitHub. Periksa koneksi internetmu.';
   return e.message || 'Terjadi kesalahan.';
 }
+const catalogSnapshots=new WeakMap();
+async function catalogHead(){return (await gh(`/repos/${R()}/git/ref/heads/${encodeURIComponent(S.branch)}`)).object.sha;}
+function conflict(){return Object.assign(new Error('Branch berubah sejak data dibaca. Segarkan data sebelum menyimpan kembali.'),{status:409});}
 async function loadRemote() {
-  const r = await fetch(`https://api.github.com/repos/${R()}/contents/data/products.json?ref=${encodeURIComponent(S.branch)}&t=${Date.now()}`, { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json', Authorization: 'Bearer ' + S.token, 'X-GitHub-Api-Version': '2022-11-28' } });
-  if (r.status === 404) return { products: [], updatedAt: null };
+  const head=await catalogHead();
+  const r = await fetch(`https://api.github.com/repos/${R()}/contents/data/products.json?ref=${encodeURIComponent(head)}&t=${Date.now()}`, { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json', Authorization: 'Bearer ' + S.token, 'X-GitHub-Api-Version': '2022-11-28' } });
+  if (r.status === 404) {const data={products:[],updatedAt:null};catalogSnapshots.set(data,head);return data;}
   if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
-  return normalize(JSON.parse(await r.text()));
+  const data=normalize(JSON.parse(await r.text()));catalogSnapshots.set(data,head);return data;
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* Satu commit atomik: files = [{path, text | base64}], deletePaths, deletePrefixes */
-async function readSiteText(path) {
-  const r=await fetch(`https://api.github.com/repos/${R()}/contents/${path}?ref=${encodeURIComponent(S.branch)}&t=${Date.now()}`,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+S.token,'X-GitHub-Api-Version':'2022-11-28'}});
+async function readSiteText(path,head) {
+  const r=await fetch(`https://api.github.com/repos/${R()}/contents/${path}?ref=${encodeURIComponent(head)}&t=${Date.now()}`,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+S.token,'X-GitHub-Api-Version':'2022-11-28'}});
   if(!r.ok)throw new Error('Cannot read '+path+' (HTTP '+r.status+')');
   return r.text();
 }
-async function commit({ message, files = [], deletePaths = [], deletePrefixes = [] }) {
+async function commit({ message, files = [], deletePaths = [], deletePrefixes = [], expectedHead }) {
+  const head=expectedHead;
+  if(!head||await catalogHead()!==head)throw conflict();
   // Generate pages from the exact same data written by the admin operation.
   const productData=files.find(f=>f.path==='data/products.json');
   if(productData){
     const generator=window.ZLProductPages;
     if(!generator)throw new Error('Product page generator is unavailable. Reload the catalog.');
     const data=JSON.parse(productData.text),list=data.products||[];
-    const [home,xml,oldManifest]=await Promise.all([readSiteText('index.html'),readSiteText('sitemap.xml'),readSiteText('data/product-pages.json')]);
+    const [home,xml,oldManifest]=await Promise.all([readSiteText('index.html',head),readSiteText('sitemap.xml',head),readSiteText('data/product-pages.json',head)]);
     const previous=JSON.parse(oldManifest),next=generator.manifest(list),shell=generator.shellFrom(home);
     const active=new Set(next.pages.map(p=>p.path));
     const stale=(previous.pages||[]).filter(p=>!active.has(p.path)&&/^(?:en\/)?products\/[a-z0-9-]+\/index\.html$/.test(p.path)&&p.path!=='products/share/index.html').map(p=>p.path);
@@ -189,26 +196,22 @@ async function commit({ message, files = [], deletePaths = [], deletePrefixes = 
   }
   let dels = [];
   if (deletePaths.length || deletePrefixes.length) {
-    const tr = await gh(`/repos/${R()}/git/trees/${encodeURIComponent(S.branch)}?recursive=1`);
+    const tr = await gh(`/repos/${R()}/git/trees/${encodeURIComponent(head)}?recursive=1`);
     const existing = tr.tree.filter(x => x.type === 'blob').map(x => x.path);
     dels = existing.filter(p => deletePaths.includes(p) || deletePrefixes.some(pre => p.startsWith(pre)));
   }
   dels.forEach(p => entries.push({ path: p, mode: '100644', type: 'blob', sha: null }));
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const ref = await gh(`/repos/${R()}/git/ref/heads/${S.branch}`); const head = ref.object.sha;
-      const c = await gh(`/repos/${R()}/git/commits/${head}`);
-      const tree = await gh(`/repos/${R()}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: c.tree.sha, tree: entries }) });
-      const nc = await gh(`/repos/${R()}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: tree.sha, parents: [head] }) });
-      await gh(`/repos/${R()}/git/refs/heads/${S.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
-      return;
-    } catch (e) { if ((e.status === 422 || e.status === 409) && attempt < 2) { await sleep(700); continue; } throw e; }
-  }
+  if(await catalogHead()!==head)throw conflict();
+  const c=await gh(`/repos/${R()}/git/commits/${head}`);
+  const tree=await gh(`/repos/${R()}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:c.tree.sha,tree:entries})});
+  const nc=await gh(`/repos/${R()}/git/commits`,{method:'POST',body:JSON.stringify({message,tree:tree.sha,parents:[head]})});
+  if(await catalogHead()!==head)throw conflict();
+  await gh(`/repos/${R()}/git/refs/heads/${encodeURIComponent(S.branch)}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha,force:false})});
 }
 /* Ubah data terbaru dari GitHub lalu commit (aman dari tabrakan) */
 async function mutate(message, fn) {
   const fresh = await loadRemote(); fn(fresh); fresh.updatedAt = new Date().toISOString();
-  await commit({ message, files: [{ path: 'data/products.json', text: JSON.stringify(fresh, null, 2) }] });
+  await commit({expectedHead:catalogSnapshots.get(fresh), message, files: [{ path: 'data/products.json', text: JSON.stringify(fresh, null, 2) }] });
   S.data = fresh; return fresh;
 }
 
@@ -296,7 +299,7 @@ async function syncSharePreviews() {
       files.push({path:sharePagePath(p),text:makeSharePage(p)});
     }
     files.unshift({path:'data/products.json',text:JSON.stringify(fresh,null,2)});
-    await commit({message:'Sync static product sharing previews',files,deletePaths});
+    await commit({expectedHead:catalogSnapshots.get(fresh),message:'Sync static product sharing previews',files,deletePaths});
     S.data = fresh; render();
     toast(`Sync selesai: ${fresh.products.filter(p=>p.published).length} produk. ${warnings ? warnings+' thumbnail JPEG gagal; OG memakai cover asli.' : 'Thumbnail JPEG berhasil.'}`);
   } catch(err) { toast(errMsg(err)); } finally { setBusy(false); }
@@ -414,7 +417,7 @@ async function togglePublish(id) {
       files.push({path:sharePagePath(p),text:makeSharePage(p)});
     }
     files.unshift({path:'data/products.json',text:JSON.stringify(fresh,null,2)});
-    await commit({message:`${to ? 'Tampilkan' : 'Sembunyikan'} produk: ${p.title}`,files,
+    await commit({expectedHead:catalogSnapshots.get(fresh),message:`${to ? 'Tampilkan' : 'Sembunyikan'} produk: ${p.title}`,files,
       deletePaths:to?[]:[sharePagePath(p)]});
     S.data=fresh; render(); toast(to?'Produk tampil di website.':'Produk disembunyikan (draft).');
   } catch(e) {toast(errMsg(e));} finally {setBusy(false);}
@@ -425,7 +428,7 @@ async function askDelete(id) {
   setBusy('Menghapus produk dan gambar…');
   try {
     const fresh = await loadRemote(); fresh.products = fresh.products.filter(x => x.id !== id); fresh.updatedAt = new Date().toISOString();
-    await commit({ message: `Hapus produk: ${p.title}`, files: [{ path: 'data/products.json', text: JSON.stringify(fresh, null, 2) }], deletePrefixes: [`assets/products/${id}/`], deletePaths: [sharePagePath(p), ...(p.shareImage ? [p.shareImage] : [])] });
+    await commit({expectedHead:catalogSnapshots.get(fresh), message: `Hapus produk: ${p.title}`, files: [{ path: 'data/products.json', text: JSON.stringify(fresh, null, 2) }], deletePrefixes: [`assets/products/${id}/`], deletePaths: [sharePagePath(p), ...(p.shareImage ? [p.shareImage] : [])] });
     S.data = fresh; closeDrawer(true); render(); toast('Produk dihapus.');
   } catch (e) { toast(errMsg(e)); } finally { setBusy(false); }
 }
@@ -742,6 +745,7 @@ async function saveEditor() {
     setBusy(files.length ? `Mengunggah ${files.length} gambar & menyimpan…` : 'Menyimpan…');
     const fresh = await loadRemote(), now = new Date().toISOString();
     const idx = fresh.products.findIndex(p => p.id === e.id);
+    if(!e.isNew && (idx<0 || !S.data.products.some(p=>p.id===e.id&&p.updatedAt===fresh.products[idx].updatedAt)))throw conflict();
     let slug = e.slug;
     if (!slug) { const rawBase = slugify(e.title); const base = rawBase === 'share' ? 'share-product' : rawBase; slug = base; let n = 2; while (fresh.products.some(p => p.slug === slug && p.id !== e.id)) slug = base + '-' + n++; }
     const prod = { id: e.id, slug, title: e.title.trim(), category: e.category.trim(), tags: e.tags, description: e.description, features: e.features.trim(), includes: e.includes.trim(), terms: e.terms.trim(),
@@ -766,7 +770,7 @@ async function saveEditor() {
     if (previousProd && previousProd.slug !== slug) deletePaths.push(sharePagePath(previousProd));
     fresh.products[idx >= 0 ? idx : fresh.products.length-1] = prod;
     files.unshift({ path: 'data/products.json', text: JSON.stringify(fresh, null, 2) });
-    await commit({ message: `${e.isNew ? 'Tambah' : 'Ubah'} produk: ${prod.title}`, files, deletePaths });
+    await commit({expectedHead:catalogSnapshots.get(fresh), message: `${e.isNew ? 'Tambah' : 'Ubah'} produk: ${prod.title}`, files, deletePaths });
     S.data = fresh; e.dirty = false; closeDrawer(true); render();
     toast('Tersimpan. Halaman Product diperbarui dalam ±1–2 menit (menunggu GitHub Pages).');
   } catch (x) { err.textContent = errMsg(x); err.classList.remove('hidden'); }
