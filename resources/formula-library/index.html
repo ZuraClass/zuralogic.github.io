@@ -58,6 +58,8 @@
         .dark-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
         .dark-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
     </style>
+  <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
+  <script defer src="/assets/js/footer.js?v=1"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
@@ -239,14 +241,22 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200/90 py-8 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 text-center flex flex-col items-center gap-3">
-            <div class="flex items-center gap-2 grayscale opacity-50">
-                <img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic" class="h-4 w-auto"  />
-            </div>
-            <p id="uiFooterText" class="text-xs font-medium text-slate-500">ZuraClass Ecosystem &copy; 2026. Empowering No-Code & Automation Builders Worldwide.</p>
-        </div>
-    </footer>
+    <footer class="zl-site-footer">
+  <div class="zl-footer-inner">
+    <div><a class="zl-brand" href="/" aria-label="Zuralogic"><img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic"  /></a>
+      <p class="zl-footer-copy"><strong data-footer-id="Teknologi yang bekerja untuk bisnis Anda." data-footer-en="Technology that works for your business.">Technology that works for your business.</strong><span data-footer-id="Tampil lebih profesional, sederhanakan operasional, dan buka peluang pertumbuhan dengan website, aplikasi, serta otomasi yang sesuai kebutuhan bisnis Anda." data-footer-en="Build a stronger digital presence, simplify your operations, and create room to grow with websites, apps, and automation built around your needs.">Build a stronger digital presence, simplify your operations, and create room to grow with websites, apps, and automation built around your needs.</span></p>
+    </div>
+    <div><h2 data-footer-id="Jelajahi" data-footer-en="Explore">Explore</h2>
+      <a href="/services/" data-footer-id="Solusi" data-footer-en="Solutions">Solutions</a><a href="/services/website-development/" data-footer-id="Pembuatan website" data-footer-en="Website development">Website development</a><a href="/services/website-redesign/" data-footer-id="Redesign website" data-footer-en="Website redesign">Website redesign</a><a href="/services/business-systems/" data-footer-id="Sistem bisnis" data-footer-en="Business systems">Business systems</a><a href="/services/automation/" data-footer-id="Otomasi bisnis" data-footer-en="Business automation">Business automation</a><a href="/products/" data-footer-id="Produk" data-footer-en="Products">Products</a>
+      <a href="/#start" data-footer-id="Pilih jalur" data-footer-en="Find your path">Find your path</a><a href="/#youtube" data-footer-id="Belajar" data-footer-en="Learn">Learn</a><a href="/#umkm" data-footer-id="Pelatihan UMKM" data-footer-en="MSME training">MSME training</a>
+    </div>
+    <div><h2 data-footer-id="Perusahaan &amp; bantuan" data-footer-en="Company &amp; support">Company &amp; support</h2>
+      <a href="/about/" data-footer-id="Tentang" data-footer-en="About">About</a><a href="/gethelp/" data-footer-id="Pusat bantuan" data-footer-en="Help Center">Help Center</a>
+      <a href="/#contact" data-footer-id="Kontak" data-footer-en="Contact">Contact</a><a href="/terms.html" data-footer-id="Ketentuan layanan" data-footer-en="Terms of Service">Terms of Service</a><a href="/privacy.html" data-footer-id="Kebijakan privasi" data-footer-en="Privacy Policy">Privacy Policy</a>
+    </div>
+  </div>
+  <p class="zl-footer-bottom">© Zuralogic <span id="yr">2026</span></p>
+</footer>
 
     <!-- JavaScript Data Engine & Interactive Logic -->
     <script>
@@ -444,7 +454,7 @@
             document.getElementById('uiModalExampleLabel').innerText = t.exampleLabel;
             document.getElementById('uiModalTipLabel').innerText = t.tipLabel;
             document.getElementById('modalCopyBtnText').innerText = t.copyBtn;
-            document.getElementById('uiFooterText').innerText = t.footerText;
+            document.documentElement.lang = currentLang;
         }
 
         // Platform Tab Filter

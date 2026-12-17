@@ -1,0 +1,15 @@
+/* Global footer — canonical Homepage Design V1. */
+.zl-site-footer{box-sizing:border-box;background:#fff;border-top:1px solid #dce3ee;color:#101e36;font:400 14px/1.65 Inter,system-ui,sans-serif;text-align:start;margin-top:auto}
+.zl-site-footer *{box-sizing:border-box}
+.zl-site-footer .zl-footer-inner{width:100%;max-width:1240px;margin:0 auto;padding:42px clamp(20px,4vw,48px);display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;align-items:start}
+.zl-site-footer .zl-footer-inner>div{min-width:0}
+.zl-site-footer .zl-footer-inner a{display:block;color:#506079;font:400 14px/1.65 Inter,system-ui,sans-serif;text-decoration:none;padding:5px 0;overflow-wrap:anywhere}
+.zl-site-footer .zl-footer-inner a:hover{color:#2a46cc;text-decoration:underline}
+.zl-site-footer .zl-footer-inner h2{margin:0 0 8px;color:#101e36;font:700 14px/1.5 Inter,system-ui,sans-serif;letter-spacing:normal}
+.zl-site-footer .zl-footer-inner .zl-brand{padding:5px 0}
+.zl-site-footer .zl-footer-inner .zl-brand img{display:block;width:150px;max-width:100%;height:auto}
+.zl-site-footer .zl-footer-copy{margin:12px 0 0;color:#475569;font-size:14px;line-height:1.65}
+.zl-site-footer .zl-footer-copy strong{display:block;color:#101e36;font-size:16px;line-height:1.4;margin-bottom:8px;font-weight:700}
+.zl-site-footer .zl-footer-bottom{margin:0;border-top:1px solid #dce3ee;text-align:center;font:400 13px/1.6 Inter,system-ui,sans-serif;color:#506079;padding:18px}
+.zl-site-footer a:focus-visible{outline:3px solid #6499ff;outline-offset:3px;border-radius:3px}
+@media(max-width:639px){.zl-site-footer .zl-footer-inner{padding:32px 18px;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.zl-site-footer .zl-footer-inner>div:first-child{grid-column:1/-1}}

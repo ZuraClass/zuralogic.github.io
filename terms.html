@@ -60,6 +60,8 @@
       -webkit-backdrop-filter: blur(20px);
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
+  <script defer src="/assets/js/footer.js?v=1"></script>
 </head>
 
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
@@ -223,29 +225,22 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-white border-t border-slate-200/90 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <a href="/" class="relative w-8 h-8 rounded-lg overflow-hidden bg-zura-navy flex items-center justify-center">
-          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=80&q=80" alt="Zuralogic Logo" class="w-full h-full object-cover opacity-80" />
-          <span class="absolute font-black text-white text-xs">ZL</span>
-        </a>
-        <span class="font-bold text-sm text-zura-navy">Zuralogic.com</span>
-        <span class="text-xs text-slate-400">• <span>Your Scale-Up Partner</span></span>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-semibold text-slate-600">
-        <a href="/" class="hover:text-blue-600 transition">Home</a>
-        <a href="/terms.html" class="text-blue-600 font-bold">Terms of Service</a>
-        <a href="/privacy.html" class="hover:text-blue-600 transition">Privacy Policy</a>
-        <a href="/gethelp/" class="hover:text-blue-600 transition">Help Center</a>
-      </div>
-
-      <p class="text-sm font-medium text-slate-500">
-        copyright zuralogic.com @ 2021
-      </p>
+  <footer class="zl-site-footer">
+  <div class="zl-footer-inner">
+    <div><a class="zl-brand" href="/" aria-label="Zuralogic"><img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic"  /></a>
+      <p class="zl-footer-copy"><strong data-footer-id="Teknologi yang bekerja untuk bisnis Anda." data-footer-en="Technology that works for your business.">Technology that works for your business.</strong><span data-footer-id="Tampil lebih profesional, sederhanakan operasional, dan buka peluang pertumbuhan dengan website, aplikasi, serta otomasi yang sesuai kebutuhan bisnis Anda." data-footer-en="Build a stronger digital presence, simplify your operations, and create room to grow with websites, apps, and automation built around your needs.">Build a stronger digital presence, simplify your operations, and create room to grow with websites, apps, and automation built around your needs.</span></p>
     </div>
-  </footer>
+    <div><h2 data-footer-id="Jelajahi" data-footer-en="Explore">Explore</h2>
+      <a href="/services/" data-footer-id="Solusi" data-footer-en="Solutions">Solutions</a><a href="/services/website-development/" data-footer-id="Pembuatan website" data-footer-en="Website development">Website development</a><a href="/services/website-redesign/" data-footer-id="Redesign website" data-footer-en="Website redesign">Website redesign</a><a href="/services/business-systems/" data-footer-id="Sistem bisnis" data-footer-en="Business systems">Business systems</a><a href="/services/automation/" data-footer-id="Otomasi bisnis" data-footer-en="Business automation">Business automation</a><a href="/products/" data-footer-id="Produk" data-footer-en="Products">Products</a>
+      <a href="/#start" data-footer-id="Pilih jalur" data-footer-en="Find your path">Find your path</a><a href="/#youtube" data-footer-id="Belajar" data-footer-en="Learn">Learn</a><a href="/#umkm" data-footer-id="Pelatihan UMKM" data-footer-en="MSME training">MSME training</a>
+    </div>
+    <div><h2 data-footer-id="Perusahaan &amp; bantuan" data-footer-en="Company &amp; support">Company &amp; support</h2>
+      <a href="/about/" data-footer-id="Tentang" data-footer-en="About">About</a><a href="/gethelp/" data-footer-id="Pusat bantuan" data-footer-en="Help Center">Help Center</a>
+      <a href="/#contact" data-footer-id="Kontak" data-footer-en="Contact">Contact</a><a href="/terms.html" data-footer-id="Ketentuan layanan" data-footer-en="Terms of Service">Terms of Service</a><a href="/privacy.html" data-footer-id="Kebijakan privasi" data-footer-en="Privacy Policy">Privacy Policy</a>
+    </div>
+  </div>
+  <p class="zl-footer-bottom">© Zuralogic <span id="yr">2026</span></p>
+</footer>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
