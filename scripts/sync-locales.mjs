@@ -1,0 +1,39 @@
+// Run from repository root: node scripts/sync-locales.mjs
+// Canonical ID HTML remains the source; EN metadata is maintained in this map.
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+const read=p=>fs.readFileSync(p,'utf8');
+const write=(p,s)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s);};
+const context=vm.createContext({window:{}});
+for(const file of ['assets/js/locale.js','assets/js/product-pages.js'])vm.runInContext(read(file),context,{filename:file});
+const L=context.window.ZLLocale,G=context.window.ZLProductPages;
+const meta={
+ '/':{title:'Website Development, Business Apps & Automation | Zuralogic',description:'Zuralogic is an Indonesia-based technology studio offering professional websites, website redesign, ready-to-use apps, custom business systems and automation.'},
+ '/services/':{title:'Website, Business Systems & Automation Services | Zuralogic',description:'Explore professional website development, website redesign, custom business systems and automation services from Zuralogic.',breadcrumb:'Services'},
+ '/services/website-development/':{title:'Professional Website Development Services | Zuralogic',description:'Build a responsive business website, company profile or landing page with a practical SEO foundation and contact integrations.',breadcrumb:'Website development'},
+ '/services/website-redesign/':{title:'Website Redesign & UI/UX Modernization | Zuralogic',description:'Refresh your business website with clearer navigation, responsive design and a plan to preserve important URLs and existing functionality.',breadcrumb:'Website redesign'},
+ '/services/business-systems/':{title:'Custom Business Apps & Operational Systems | Zuralogic',description:'Develop practical business applications for inventory, inspections, attendance, sales and dashboards around your workflows and data.',breadcrumb:'Custom business systems'},
+ '/services/automation/':{title:'Business Process Automation & Reporting | Zuralogic',description:'Simplify recurring tasks, data integration and reporting with Google Apps Script or other solutions suited to your business.',breadcrumb:'Business automation'},
+ '/products/':{title:'Ready-to-Use Business Apps & Templates | Zuralogic',description:'Explore POS apps, store management and digital business templates. Review features, pricing, package contents and payment options.'},
+ '/about/':{title:'About Zuralogic | Technology Studio & Digital Products',description:'Meet Zuralogic, an Indonesia-based technology studio offering practical digital products, custom business systems, automation and education.'}
+};
+const data=JSON.parse(read('data/products.json')),old=JSON.parse(read('data/product-pages.json')),next=G.manifest(data.products),routes=[...L.core,...data.products.filter(p=>G.published(p)&&L.complete(p)).map(G.href)];
+const outputs=new Map();
+for(const route of L.core){
+ const file=route==='/'?'index.html':route.slice(1)+'index.html';
+ const source=read(file);
+ outputs.set(file,L.variant(source,route,'id',{},routes));
+ outputs.set('en/'+file,L.variant(source,route,'en',meta[route],routes));
+}
+const shell=G.shellFrom(outputs.get('index.html'));
+for(const page of next.pages)outputs.set(page.path,G.build(data.products.find(p=>String(p.id)===page.id),data.products,shell,page.lang));
+let xml=G.sitemap(read('sitemap.xml'),old,next);
+const coreUrls=L.core.map(p=>'https://zuralogic.com/en'+p);
+xml=xml.replace('</urlset>',coreUrls.filter(u=>!xml.includes('<loc>'+u+'</loc>')).map(u=>'  <url><loc>'+u+'</loc></url>\n').join('')+'</urlset>');
+outputs.set('sitemap.xml',xml);outputs.set('data/product-pages.json',JSON.stringify(next,null,2)+'\n');
+const active=new Set(next.pages.map(p=>p.path));
+const stale=old.pages.filter(p=>!active.has(p.path)&&/^(?:en\/)?products\/[a-z0-9-]+\/index\.html$/.test(p.path)&&!p.path.endsWith('/share/index.html'));
+for(const [file,body] of outputs)write(file,body);
+for(const page of stale)fs.rmSync(page.path,{force:true});
+console.log('Synchronized '+L.core.length+' core language pairs and '+next.pages.length+' product pages.');

@@ -18,8 +18,9 @@
     } } }
   </script>
   <link rel="stylesheet" href="/assets/zl.css" />
-  <script src="/assets/zl-products.js"></script>
-  <script src="/assets/js/product-pages.js?v=1"></script>
+  <script src="/assets/zl-products.js?v=20261217-i18n"></script>
+  <script src="/assets/js/locale.js?v=1"></script>
+  <script src="/assets/js/product-pages.js?v=2"></script>
 </head>
 <body class="text-slate-900 antialiased overflow-x-hidden min-h-screen">
 
@@ -176,8 +177,8 @@ async function commit({ message, files = [], deletePaths = [], deletePrefixes = 
     const [home,xml,oldManifest]=await Promise.all([readSiteText('index.html'),readSiteText('sitemap.xml'),readSiteText('data/product-pages.json')]);
     const previous=JSON.parse(oldManifest),next=generator.manifest(list),shell=generator.shellFrom(home);
     const active=new Set(next.pages.map(p=>p.path));
-    const stale=(previous.pages||[]).filter(p=>!active.has(p.path)&&/^products\/[a-z0-9-]+\/index\.html$/.test(p.path)&&p.path!=='products/share/index.html').map(p=>p.path);
-    files=[...files,...list.filter(generator.published).map(p=>({path:generator.path(p),text:generator.build(p,list,shell)})),{path:'data/product-pages.json',text:JSON.stringify(next,null,2)+'\n'},{path:'sitemap.xml',text:generator.sitemap(xml,previous,next)}];
+    const stale=(previous.pages||[]).filter(p=>!active.has(p.path)&&/^(?:en\/)?products\/[a-z0-9-]+\/index\.html$/.test(p.path)&&p.path!=='products/share/index.html').map(p=>p.path);
+    files=[...files,...next.pages.map(page=>({path:page.path,text:generator.build(list.find(p=>String(p.id)===page.id),list,shell,page.lang)})),{path:'data/product-pages.json',text:JSON.stringify(next,null,2)+'\n'},{path:'sitemap.xml',text:generator.sitemap(xml,previous,next)}];
     deletePaths=[...new Set([...deletePaths,...stale])];
   }
   const entries = [];
@@ -489,6 +490,7 @@ function openEditor(id) {
   E = {
     isNew: !p, id: p ? p.id : 'p' + Date.now().toString(36) + rid().slice(0, 3), slug: p ? p.slug : '',
     title: p ? p.title : '', category: p ? p.category : '', tags: p ? [...p.tags] : [], description: p ? p.description : '',
+    en: {...(p&&p.en||{})},
     published: p ? p.published : true, createdAt: p ? p.createdAt : null, checkoutUrl: p ? (p.checkoutUrl || '') : '',
     lemonCheckoutUrl: p ? (p.lemonCheckoutUrl || '') : '', shareImage: p ? (p.shareImage || null) : null,
     features: p ? (p.features || '') : '', includes: p ? (p.includes || '') : '', terms: p ? (p.terms || '') : '',
@@ -520,6 +522,7 @@ function openEditor(id) {
         <div><label class="lbl" for="eTerms">3. Persyaratan dan Ketentuan</label>
           <textarea id="eTerms" class="field" rows="5" maxlength="${MAX_BLOCK}" placeholder="Platform | Google AppSheet dan Google Sheets&#10;Pengembalian dana | Produk digital, mengikuti ketentuan yang berlaku.">${esc(E.terms)}</textarea></div>
       </div>
+      <details class="rounded-2xl border border-blue-100 bg-blue-50/40 p-4"><summary class="font-bold cursor-pointer">English content / International SEO</summary><p class="mt-2 text-xs text-slate-600">Isi terjemahan yang sesuai dengan konten Indonesia. URL Inggris hanya dibuat jika semua bagian yang diperlukan lengkap. Saat mengubah produk, periksa terjemahan agar informasi tetap konsisten.</p><div class="mt-4 space-y-3">${['title','category','description','features','includes','terms'].map(k=>`<div><label class="lbl" for="eEn-${k}">${k}</label><textarea id="eEn-${k}" data-en-field="${k}" class="field" rows="${k==='title'||k==='category'?2:5}" maxlength="${k==='title'?MAX_TITLE:k==='category'?MAX_CAT:k==='description'?MAX_DESC:MAX_BLOCK}">${esc(E.en[k]||'')}</textarea></div>`).join('')}</div></details>
       <div class="grid sm:grid-cols-2 gap-3">
         <div><label class="lbl" for="eNormalPrice">Harga Normal (Rp)</label>
           <input id="eNormalPrice" type="text" inputmode="numeric" maxlength="20" class="field" value="${esc(formatInputPrice(E.normalPrice))}" placeholder="contoh: 149.900" autocomplete="off" />
@@ -570,7 +573,8 @@ function openEditor(id) {
 const dirty = () => { if (E) E.dirty = true; };
 $('#drawerBody').addEventListener('input', e => {
   if (!E) return;
-  if (e.target.id === 'eTitle') { E.title = e.target.value; dirty(); }
+  if (e.target.dataset.enField && window.ZLLocale.fields.includes(e.target.dataset.enField)) { E.en[e.target.dataset.enField]=e.target.value; dirty(); }
+  else if (e.target.id === 'eTitle') { E.title = e.target.value; dirty(); }
   else if (e.target.id === 'eCat') { E.category = e.target.value; dirty(); }
   else if (e.target.id === 'eCheckout') { E.checkoutUrl = e.target.value; dirty(); }
   else if (e.target.id === 'eLemonCheckout') { E.lemonCheckoutUrl = e.target.value; dirty(); }
@@ -745,6 +749,7 @@ async function saveEditor() {
       checkoutUrl: e.checkoutUrl.trim(), lemonCheckoutUrl: e.lemonCheckoutUrl.trim(),
       cover: e.cover.path, images: e.gallery.map(i => i.path), shareImage: e.shareImage,
       published: e.published, createdAt: e.createdAt || now, updatedAt: now };
+    prod.en=Object.fromEntries(window.ZLLocale.fields.map(k=>[k,String(e.en[k]||'').trim()]));
     const previousProd = idx >= 0 ? fresh.products[idx] : null;
     if (idx >= 0) fresh.products[idx] = prod; else fresh.products.push(prod);
     fresh.updatedAt = now;
