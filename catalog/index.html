@@ -19,6 +19,7 @@
   </script>
   <link rel="stylesheet" href="/assets/zl.css" />
   <script src="/assets/zl-products.js"></script>
+  <script src="/assets/js/product-pages.js?v=1"></script>
 </head>
 <body class="text-slate-900 antialiased overflow-x-hidden min-h-screen">
 
@@ -160,7 +161,25 @@ async function loadRemote() {
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* Satu commit atomik: files = [{path, text | base64}], deletePaths, deletePrefixes */
+async function readSiteText(path) {
+  const r=await fetch(`https://api.github.com/repos/${R()}/contents/${path}?ref=${encodeURIComponent(S.branch)}&t=${Date.now()}`,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+S.token,'X-GitHub-Api-Version':'2022-11-28'}});
+  if(!r.ok)throw new Error('Cannot read '+path+' (HTTP '+r.status+')');
+  return r.text();
+}
 async function commit({ message, files = [], deletePaths = [], deletePrefixes = [] }) {
+  // Generate pages from the exact same data written by the admin operation.
+  const productData=files.find(f=>f.path==='data/products.json');
+  if(productData){
+    const generator=window.ZLProductPages;
+    if(!generator)throw new Error('Product page generator is unavailable. Reload the catalog.');
+    const data=JSON.parse(productData.text),list=data.products||[];
+    const [home,xml,oldManifest]=await Promise.all([readSiteText('index.html'),readSiteText('sitemap.xml'),readSiteText('data/product-pages.json')]);
+    const previous=JSON.parse(oldManifest),next=generator.manifest(list),shell=generator.shellFrom(home);
+    const active=new Set(next.pages.map(p=>p.path));
+    const stale=(previous.pages||[]).filter(p=>!active.has(p.path)&&/^products\/[a-z0-9-]+\/index\.html$/.test(p.path)&&p.path!=='products/share/index.html').map(p=>p.path);
+    files=[...files,...list.filter(generator.published).map(p=>({path:generator.path(p),text:generator.build(p,list,shell)})),{path:'data/product-pages.json',text:JSON.stringify(next,null,2)+'\n'},{path:'sitemap.xml',text:generator.sitemap(xml,previous,next)}];
+    deletePaths=[...new Set([...deletePaths,...stale])];
+  }
   const entries = [];
   for (const f of files) {
     if (f.base64) { const b = await gh(`/repos/${R()}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: f.base64, encoding: 'base64' }) }); entries.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha }); }
@@ -199,7 +218,7 @@ const fullUrl = url => !url ? '' : /^https?:\/\//i.test(url) ? url : SITE_ROOT +
 function makeSharePage(p) {
   // Halaman statis: bot melihat OG tags, manusia langsung ke detail produk.
   const url = SITE_ROOT + shareHref(p), image = fullUrl(p.shareImage || p.cover || '/assets/og-image.png');
-  const target = SITE_ROOT + '/products/?p=' + encodeURIComponent(p.slug);
+  const target = SITE_ROOT + window.ZLProductPages.href(p);
   const description = String(p.description || 'Explore this digital product by Zuralogic.').replace(/\s+/g, ' ').trim().slice(0, 155);
   const jsonTarget = JSON.stringify(target).replace(/</g, '\\u003c');
   return `<!doctype html>
