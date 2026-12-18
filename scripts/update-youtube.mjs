@@ -10,9 +10,9 @@ if (!KEY) { console.error('YOUTUBE_API_KEY belum diisi di GitHub Secrets.'); pro
 
 async function api(path, params) {
   const u = new URL('https://www.googleapis.com/youtube/v3/' + path);
-  for (const [k, v] of Object.entries({ ...params, key: KEY })) u.searchParams.set(k, v);
-  const r = await fetch(u);
-  if (!r.ok) throw new Error(`${path} -> ${r.status} ${await r.text()}`);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  const r = await fetch(u, { headers: { "X-Goog-Api-Key": KEY }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(`${path} -> ${r.status}`);
   return r.json();
 }
 

@@ -63,3 +63,18 @@ function auditSite(read,exists,selected){
 const report=auditSite(read,exists);
 if(report.errors.length){console.error(report.errors.join('\n'));console.error('Failed: '+report.errors.length+' issues.');process.exitCode=1;}
 else console.log('PASS: '+report.checked+' sitemap pages, canonical, hreflang, static internal links/anchors, inline JS and JSON-LD; admin noindex.');
+
+// These regressions can also be introduced by a CMS regeneration.
+const snapshot = JSON.parse(read('data/youtube.json'));
+if (!snapshot.channel?.url || !Array.isArray(snapshot.latest) || !Array.isArray(snapshot.popular)) {
+  throw Error('Invalid YouTube channel snapshot');
+}
+for (const url of allURLs(read('sitemap.xml'))) {
+  const html = read(fileFor(url.slice(origin.length)));
+  if (/cdn\.tailwindcss\.com|fonts\.(?:googleapis|gstatic)\.com|\/assets\/js\/aurora\.js/.test(html)) {
+    throw Error('Runtime dependency or removed motion script in ' + url);
+  }
+  if (!html.includes('/assets/css/fonts.css') || !html.includes('data-zl-aurora=')) {
+    throw Error('Missing local fonts or theme in ' + url);
+  }
+}

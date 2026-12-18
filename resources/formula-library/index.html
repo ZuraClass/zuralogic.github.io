@@ -22,31 +22,10 @@
   <meta name="twitter:description" content="Explore the AppSheet and Google Sheets formula cheat sheet from ZuraClass, with syntax, explanations and practical examples." />
   <meta name="twitter:image" content="https://zuralogic.com/assets/og-image.png" />
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/dist/utilities.css?v=111">
     <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Zuralogic Theme Config -->
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: { 
-              sans: ['Inter', 'sans-serif'],
-              mono: ['JetBrains Mono', 'monospace']
-            },
-            colors: {
-              zura: { navy: '#0A1931', deep: '#152A4A', blue: '#2563EB', light: '#EFF6FF', ice: '#DBEAFE' }
-            }
-          }
-        }
-      }
-    </script>
+    <link rel="stylesheet" href="/assets/dist/resource-icons.css?v=111">
+    <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
 
     <style>
         .frosted-nav { background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
@@ -54,21 +33,20 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        
+
         .dark-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
         .dark-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
     </style>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
   <script defer src="/assets/js/footer.js?v=1"></script>
-<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=11">
-<script defer src="/assets/js/aurora.js?v=11"></script>
+<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=111">
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white" data-zl-theme="resource">
 
     <!-- Top Navigation Header (Zuralogic Style) -->
     <header class="sticky top-0 z-40 frosted-nav border-b border-blue-100/80 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap justify-between items-center gap-4">
-            
+
             <!-- Brand Logo Header -->
             <a href="https://zuralogic.com" class="flex items-center gap-3 group">
                     <img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic" class="h-6 w-auto"  /><br>
@@ -78,8 +56,8 @@
             </a>
 
             <!-- Header Controls: Links, Lang & Stats -->
-            <div class="flex items-center space-x-3">
-                
+            <div class="flex flex-wrap items-center gap-2">
+
                 <!-- Count Badge -->
                 <div class="hidden sm:flex items-center bg-slate-100 border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600">
                     <i class="fa-solid fa-code text-blue-600 mr-2"></i>
@@ -90,7 +68,7 @@
                 <!-- Language Selector -->
                 <div class="flex items-center bg-white border border-slate-200 shadow-sm rounded-lg px-2.5 py-1.5 text-xs font-semibold">
                     <i class="fa-solid fa-globe text-blue-600 mr-2"></i>
-                    <select id="langSelector" onchange="switchLanguage(this.value)" class="bg-transparent text-slate-700 font-bold focus:outline-none cursor-pointer">
+                    <select aria-label="Language" id="langSelector" onchange="switchLanguage(this.value)" class="bg-transparent text-slate-700 font-bold focus:outline-none cursor-pointer">
                         <option value="en" class="bg-white text-slate-900">🇺🇸 English</option>
                         <option value="id" class="bg-white text-slate-900">🇮🇩 Bahasa Indonesia</option>
                         <option value="th" class="bg-white text-slate-900">🇹🇭 ไทย (Thai)</option>
@@ -118,14 +96,13 @@
                     <span>Back to Homepage</span>
                 </a>
 
-
             </div>
         </div>
     </header>
 
     <!-- Main Content Body -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 flex flex-col">
-        
+
         <!-- Hero Banner -->
         <div class="mb-10 text-center max-w-3xl mx-auto" data-zl-aurora="resource">
             <h1 id="uiHeroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-black text-zura-navy tracking-tight mb-4">
@@ -138,10 +115,10 @@
 
         <!-- Filter & Search Control Panel -->
         <div class="bg-white border border-slate-200/90 shadow-sm rounded-2xl p-4 sm:p-6 mb-8">
-            
+
             <!-- Platform Toggle Tabs -->
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-100">
-                <div class="flex items-center space-x-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200/80">
+                <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200/80">
                     <button onclick="setPlatformFilter('all')" id="tab-all" class="platform-tab px-4 py-2 rounded-lg text-xs font-bold transition-all bg-zura-navy text-white shadow-sm">
                         <i class="fa-solid fa-layer-group mr-1.5"></i> <span id="uiTabAll">All Formulas</span>
                     </button>
@@ -186,7 +163,7 @@
     <!-- Modal Detail View -->
     <div id="detailModal" class="fixed inset-0 z-50 bg-zura-navy/60 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
         <div class="bg-white border border-blue-100 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative">
-            
+
             <!-- Modal Header -->
             <div class="p-6 border-b border-slate-100 flex justify-between items-start bg-slate-50">
                 <div>
@@ -367,7 +344,7 @@
             {id:"a51", name:"LINKTOFORM()", platform:"appsheet", category:"Navigation", desc:"Opens a form and pre-fills values.", syntax:"LINKTOFORM(\"Form\", \"Col1\", Val1)", example:"LINKTOFORM(\"Order_Form\", \"Client\", [Client ID])", tip:"Best way to pass context from a parent to a new child record."},
             {id:"a52", name:"[_THISROW]", platform:"appsheet", category:"Context", desc:"Refers to the current row context.", syntax:"[_THISROW].[Col]", example:"SELECT(Tasks[ID], [Project]=[_THISROW].[Project])", tip:"Prevents ambiguity in SELECT statements."},
             {id:"a53", name:"CONTEXT()", platform:"appsheet", category:"Context", desc:"Returns app state info.", syntax:"CONTEXT(\"Type\")", example:"CONTEXT(\"ViewType\") = \"Form\"", tip:"Hide columns dynamically if the user is in a form view."},
-            
+
             {id:"s1", name:"QUERY()", platform:"sheets", category:"Data Extraction", desc:"SQL-like data querying and aggregation.", syntax:"=QUERY(range, sql_string, [headers])", example:"=QUERY(A:E, \"SELECT A, SUM(C) GROUP BY A\", 1)", tip:"The ultimate Swiss Army knife formula in Sheets."},
             {id:"s2", name:"FILTER()", platform:"sheets", category:"Data Extraction", desc:"Filters a range based on conditions.", syntax:"=FILTER(range, cond1, ...)", example:"=FILTER(A2:D, B2:B = \"Active\")", tip:"Dynamic arrays automatically spill to adjacent cells."},
             {id:"s3", name:"XLOOKUP()", platform:"sheets", category:"Data Lookup", desc:"Modern, flexible replacement for VLOOKUP.", syntax:"=XLOOKUP(search, lookup_rng, result_rng, [missing])", example:"=XLOOKUP(F2, A:A, C:C, \"Not Found\")", tip:"Works right-to-left and won't break if you insert columns."},
@@ -443,7 +420,7 @@
 
         function updateLanguageUI() {
             const t = uiTranslations[currentLang] || uiTranslations.en;
-            
+
             document.getElementById('uiHeaderSub').innerText = t.headerSub;
             document.getElementById('uiJoinDiscord').innerText = t.joinDiscord;
             document.getElementById('uiHeroTitle').innerHTML = t.heroTitle;
@@ -463,7 +440,7 @@
         // Platform Tab Filter
         function setPlatformFilter(platform) {
             currentPlatform = platform;
-            
+
             // Highlight Tab Buttons
             document.querySelectorAll('.platform-tab').forEach(tab => {
                 tab.classList.remove('bg-zura-navy', 'text-white', 'shadow-sm');
@@ -583,10 +560,10 @@
         // Modal Handlers
         function openModal(item) {
             activeModalFormula = item;
-            
+
             const isAppSheet = item.platform === 'appsheet';
             const badgeBg = isAppSheet ? 'bg-blue-50 text-blue-600 border-blue-200' : 'bg-emerald-50 text-emerald-600 border-emerald-200';
-            
+
             const pBadge = document.getElementById('modalPlatform');
             pBadge.className = `px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wide uppercase border ${badgeBg}`;
             pBadge.innerText = isAppSheet ? 'AppSheet Expression' : 'Spreadsheet Formula';
@@ -612,9 +589,9 @@
         // Copy Code Functionality
         function copyModalCode() {
             if (!activeModalFormula) return;
-            
+
             const codeToCopy = activeModalFormula.example;
-            
+
             // Fallback execCommand for iframe compatibility
             const tempInput = document.createElement('textarea');
             tempInput.value = codeToCopy;
@@ -630,7 +607,7 @@
             const toast = document.getElementById('toast');
             document.getElementById('toastMsg').innerText = message;
             toast.classList.remove('translate-y-10', 'opacity-0');
-            
+
             setTimeout(() => {
                 toast.classList.add('translate-y-10', 'opacity-0');
             }, 2500);

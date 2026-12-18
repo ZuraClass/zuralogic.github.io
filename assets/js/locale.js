@@ -23,8 +23,8 @@ function themeHTML(html,path){
  const type=p==='/'?'home':p==='/about/'?'about':p==='/products/'?'catalog':p.startsWith('/products/')?'product':p.startsWith('/services/')?'service':p.startsWith('/insights/')?'insights':p==='/gethelp/'?'help':p.startsWith('/resources/')?'resource':/\/(?:privacy|terms)\.html$/.test(p)?'legal':'';
  if(!type)return html;
  if(!html.includes('data-zl-theme='))html=html.replace(/<body\b([^>]*)>/i,(_,a)=>'<body'+a+' data-zl-theme="'+type+'">');
- if(!html.includes('/assets/css/zl-aurora.css'))html=html.replace('</head>','<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=11">\n<script defer src="/assets/js/aurora.js?v=11"></script>\n</head>');
- html=html.replaceAll('/assets/js/locale.js?v=4','/assets/js/locale.js?v=4');
+ if(!html.includes('/assets/css/zl-aurora.css')&&!html.includes('/assets/dist/home.css'))html=html.replace('</head>','<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=111">\n</head>');
+
  if(!html.includes('data-zl-aurora=')){
   const patterns={home:/<section\b[^>]*id="hero"[^>]*>/,service:/<section class="hero(?: [^"]*)?">/,insights:/<section class="insights-hero">/,product:/<div class="pd-top">/,about:/<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-14 sm:pb-20">/,catalog:/<div class="max-w-2xl fade-up">/,resource:/<div class="mb-10 text-center max-w-3xl mx-auto">/,help:/<main\b[^>]*>/,legal:/<div class="relative rounded-3xl overflow-hidden border border-blue-200\/90 bg-gradient-to-r from-zura-navy via-zura-deep to-blue-800 text-white p-8 sm:p-12 shadow-xl">/};
   html=html.replace(patterns[type],tag=>tag.slice(0,-1)+' data-zl-aurora="'+type+'">');
@@ -60,10 +60,18 @@ function variant(html,path,lang,meta={},paths=core,paired=true){
  if(html.includes('class="zl-site-header"')&&!html.includes('#nav #mobileMenu{display:block!important;max-height:none}'))html=html.replace('</head>','<noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>\n</head>');
  html=html.replace(/<main\b[^>]*\bid="main"[^>]*>/i,tag=>tag.includes('tabindex=')?tag:tag.replace('<main ','<main tabindex="-1" '));
 
- if(!html.includes('/assets/js/locale.js'))html=html.replace('</head>','<script src="/assets/js/locale.js?v=4"></script>\n</head>');
+ if(!html.includes('/assets/js/locale.js')&&!html.includes('/assets/dist/home.js'))html=html.replace('</head>','<script src="/assets/js/locale.js?v=5"></script>\n</head>');
  return themeHTML(html,path);
 }
 function switchPage(e){if(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;if(e)e.preventDefault();const a=document.getElementById('langBtn');if(!a)return;const target=a.getAttribute('href');if(!target)return;const next=document.documentElement.dataset.locale==='en'?'id':'en';try{localStorage.setItem('zl_lang',next);}catch(_){}location.assign(target+location.search+location.hash);}
-root.ZLLocale={core,editorial,fields,complete,localProduct,productRoute,urlFor,variant,switchPage,themeHTML};
+// Only use committed derivatives. New CMS uploads keep the original URL.
+const previews = new Set(["/assets/products/pmw9b1or1zyo/4in6t0x0.webp", "/assets/products/pmw9b1or1zyo/5r2q1kcn.webp", "/assets/products/pmw9b1or1zyo/lum9p8j1.webp", "/assets/products/pmw9b1or1zyo/luwd0i23.webp", "/assets/products/pmw9b1or1zyo/ot90s8vk.webp", "/assets/products/pmw9b1or1zyo/vawp9pv7.webp", "/assets/products/pmw9b1or1zyo/xx2faus2.webp", "/assets/products/pmw9b1or1zyo/zkclqay7.webp", "/assets/products/pmwatjv35rtz/n2u4pof5.webp", "/assets/products/pmwatjv35rtz/ys1vsbw3.webp"]);
+const cards = new Set(["/assets/products/pmw9b1or1zyo/luwd0i23.webp", "/assets/products/pmwatjv35rtz/n2u4pof5.webp"]);
+function previewImage(url, card=false) {
+  if (!(card ? cards : previews).has(url)) return url;
+  const name = url.slice(url.lastIndexOf('/')+1);
+  return '/assets/thumbs/' + (card ? name.replace('.webp','-card.webp') : name);
+}
+root.ZLLocale={previewImage,core,editorial,fields,complete,localProduct,productRoute,urlFor,variant,switchPage,themeHTML};
  if(typeof document!=='undefined'&&document.documentElement.dataset.locale){try{localStorage.setItem('zl_lang',document.documentElement.dataset.locale);}catch(_){}}
 })(typeof window!=='undefined'?window:this);

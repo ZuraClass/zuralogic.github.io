@@ -25,9 +25,6 @@ body { background: #F4F8FF; font-family: 'Inter', sans-serif; }
 .text-grad { background: linear-gradient(90deg, #0A1931, #2563EB 60%, #38BDF8); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .spot { position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
-.spot::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 1;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(37,99,235,.14), transparent 45%); }
-.spot:hover::before { opacity: 1; }
 .lift:hover { transform: translateY(-5px); box-shadow: 0 28px 50px -20px rgba(10,25,49,.38); }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }

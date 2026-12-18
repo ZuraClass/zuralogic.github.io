@@ -1,0 +1,54 @@
+// GitHub Pages serves committed files. No Node runtime or build step on the host.
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {transformSync} from 'esbuild';
+import {icons} from 'lucide';
+import config from '../tailwind.config.cjs';
+
+const read = file => fs.readFileSync(file, 'utf8');
+const write = (name, data) => fs.writeFileSync('assets/dist/' + name, data);
+fs.mkdirSync('assets/dist', {recursive: true});
+execFileSync(process.execPath, ['node_modules/tailwindcss/lib/cli.js', '--minify',
+  '-o', 'assets/dist/utilities.css'], {stdio:'inherit'});
+
+for (const font of ['inter', 'sora', 'jetbrains-mono']) {
+  const pkg = 'node_modules/@fontsource-variable/' + font;
+  write(font + '.woff2', fs.readFileSync(pkg + '/files/' + font + '-latin-wght-normal.woff2'));
+  write(font + '-LICENSE.txt', read(pkg + '/LICENSE'));
+}
+
+// Match static names as well as strings in data-driven components.
+const names = new Set();
+for (const file of fs.globSync(config.content)) {
+  for (const [, name] of read(file).matchAll(/["'`]([a-z][a-z0-9-]*)["'`]/g)) names.add(name);
+}
+const subset = {};
+for (const name of [...names].sort()) {
+  const key = name.split('-').map(s => s[0]?.toUpperCase() + s.slice(1)).join('');
+  if (Object.hasOwn(icons, key)) subset[name] = icons[key];
+}
+write('lucide-LICENSE.txt', read('node_modules/lucide/LICENSE'));
+const minify = (file, loader, input) => write(file, transformSync(input, {
+  loader, target:'es2020', minify:true, charset:'utf8', legalComments:'inline'
+}).code);
+minify('icons.js', 'js', read('scripts/icons.js').replace('/* ICONS */{}', JSON.stringify(subset)));
+minify('home.js', 'js', ['home/studio','previews','header','footer','leads','locale','home/main']
+  .map(name => read('assets/js/' + name + '.js')).join('\n;\n'));
+minify('home.css', 'css', ['base','tokens','studio','header','footer','leads','aurora','preview']
+  .map(name => read('assets/css/zl-' + name + '.css')).join('\n'));
+
+// The resource libraries use 18 distinct Font Awesome glyphs. Embed only those
+// paths as masks so the icon color follows the surrounding text without a font.
+const fa = 'node_modules/@fortawesome/fontawesome-free/';
+const masks = new Map();
+for (const file of fs.globSync('resources/*/index.html')) {
+  for (const [, family, icon] of read(file).matchAll(/fa-(brands|regular|solid) fa-([\w-]+)/g)) {
+    const name = icon === 'check-circle' ? 'circle-check' : icon;
+    const svg = read(fa + 'svgs/' + family + '/' + name + '.svg');
+    masks.set(icon, '.fa-' + icon + '{--icon:url("data:image/svg+xml,' + encodeURIComponent(svg) + '")}');
+  }
+}
+write('resource-icons.css', '/*! Font Awesome Free 6.4.0 by Fonticons, Inc. CC BY 4.0. See fontawesome-LICENSE.txt */\n' +
+  '.fa-solid,.fa-regular,.fa-brands{display:inline-block;width:1.1em;height:1em;vertical-align:-.12em;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}\n' +
+  [...masks.values()].sort().join('\n') + '\n');
+write('fontawesome-LICENSE.txt', read(fa + 'LICENSE.txt'));

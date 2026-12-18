@@ -4,7 +4,7 @@
   function init() {
     // Pause only decorative continuous animations; never hide content or stop an active interaction.
     if('IntersectionObserver' in window){
-      const motion=document.querySelectorAll('.blob,.bob,.scanline,.flow,.pagescroll,.spin-slow,.ping2,.marquee-track,.studio-orbit>span');
+      const motion=document.querySelectorAll('.bob,.scanline,.pagescroll,.spin-slow,.ping2,.marquee-track');
       const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('zl-motion-paused',!entry.isIntersecting)),{rootMargin:'120px'});
       motion.forEach(el=>observer.observe(el));
     }
@@ -35,6 +35,7 @@
         e.preventDefault(); setPaused(true); select(next,true);
       });
     });
+    lab.querySelector('.studio-stage').addEventListener('click', () => setPaused(true));
     // Stop automatic cycling once the user interacts with the preview.
     if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, {threshold:.15}).observe(lab);
     select(0,false);

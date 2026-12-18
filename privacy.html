@@ -22,36 +22,12 @@
   <meta name="twitter:description" content="Read the Zuralogic privacy policy to understand how information is handled when using our website and services." />
   <meta name="twitter:image" content="https://zuralogic.com/assets/og-image.png" />
 
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/assets/dist/utilities.css?v=111">
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            zura: {
-              navy: '#0A1931',
-              deep: '#152A4A',
-              blue: '#2563EB',
-              light: '#EFF6FF',
-              ice: '#DBEAFE'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
+
+  <!-- Lucide Icons -->
+  <script src="/assets/dist/icons.js?v=111"></script>
 
   <style>
     .frosted-nav {
@@ -62,8 +38,7 @@
   </style>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
   <script defer src="/assets/js/footer.js?v=1"></script>
-<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=11">
-<script defer src="/assets/js/aurora.js?v=11"></script>
+<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=111">
 </head>
 
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen" data-zl-theme="legal">
@@ -71,18 +46,10 @@
   <!-- HEADER / NAVBAR -->
   <header class="sticky top-0 z-50 frosted-nav border-b border-blue-100/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
-      
+
       <!-- Logo Zuralogic.com -->
       <a href="/" class="flex items-center gap-3 group shrink-0">
-        <div class="relative w-11 h-11 rounded-xl overflow-hidden shadow-md border border-blue-200 group-hover:scale-105 transition bg-zura-navy flex items-center justify-center">
-          <img 
-            src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=160&q=80" 
-            onerror="this.src='https://placehold.co/96x96/0A1931/FFFFFF?text=ZL'"
-            alt="Zuralogic Logo" 
-            class="w-full h-full object-cover opacity-90"
-          />
-          <span class="absolute inset-0 flex items-center justify-center font-black text-white text-base tracking-tighter bg-zura-navy/50 backdrop-blur-[1px]">ZL</span>
-        </div>
+        <img src="/contents/icon.png" alt="" width="44" height="44" class="rounded-xl bg-white">
         <div class="flex flex-col">
           <span class="text-xl font-black tracking-tight text-zura-navy group-hover:text-blue-600 transition leading-none">
             Zuralogic<span class="text-blue-600">.com</span>
@@ -141,7 +108,7 @@
   <!-- MAIN CONTENT WITH STICKY TABLE OF CONTENTS -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      
+
       <!-- Left Sidebar: Quick Navigation -->
       <aside class="lg:col-span-4 lg:sticky lg:top-28 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
         <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600 mb-3">On This Page</div>
@@ -165,7 +132,7 @@
 
       <!-- Right Article Content -->
       <article class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm space-y-8 text-slate-600 leading-relaxed text-sm sm:text-base">
-        
+
         <section id="priv-1" class="space-y-3 scroll-mt-28">
           <h2 class="text-xl sm:text-2xl font-black text-zura-navy">1. Information We Collect</h2>
           <p>When you interact with the Zuralogic Ecosystem, we collect only the information necessary to provide our services:</p>

@@ -1,24 +1,31 @@
 name: Update YouTube data
 on:
   schedule:
-    - cron: "0 */6 * * *"   # tiap 6 jam
-  workflow_dispatch:         # bisa dijalankan manual dari tab Actions
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
 permissions:
   contents: write
+concurrency: youtube-data
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Fetch YouTube data
-        run: node scripts/update-youtube.mjs
+          node-version: 24
+      - name: Refresh public channel snapshot
         env:
-          YOUTUBE_API_KEY: ${{ AIzaSyB-0D8kxwp4OUtDVxCOZdrzk1VZpHebh_g }}
-      - name: Commit if changed
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
+          if [ -z "$YOUTUBE_API_KEY" ]; then
+            echo "::warning::Missing YOUTUBE_API_KEY. Keeping last channel snapshot."
+            exit 0
+          fi
+          node scripts/update-youtube.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/youtube.json

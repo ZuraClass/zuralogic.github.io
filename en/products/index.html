@@ -22,10 +22,10 @@
   <meta name="twitter:description" content="Explore POS apps, store management and digital business templates. Review features, pricing, package contents and payment options." />
   <meta name="twitter:image" content="https://zuralogic.com/assets/og-image.png" />
 
-  
-  
-  
-  
+
+
+
+
   <link rel="icon" type="image/png" href="/contents/favicon.png" />
 <link rel="apple-touch-icon" href="/contents/favicon.png" />
 
@@ -43,35 +43,27 @@
 })(window,document,'script','dataLayer','GTM-567FLHZT');
 </script>
 <!-- End Google Tag Manager -->
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
-  <script>
-    if(window.tailwind) tailwind.config = { theme: { extend: {
-      fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'] },
-      colors: { zura: { navy: '#0A1931', deep: '#152A4A', blue: '#2563EB', light: '#EFF6FF', ice: '#DBEAFE' } }
-    } } }
-  </script>
+
+  <link rel="stylesheet" href="/assets/dist/utilities.css?v=111">
+  <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/dist/sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
+  <script src="/assets/dist/icons.js?v=111"></script>
+
   <link rel="stylesheet" href="/assets/zl.css" />
   <!-- Katalog publik dan detail memakai price renderer 3-row dari shared library. -->
-  <script src="/assets/zl-products.js?v=20261217-i18n"></script>
+  <script src="/assets/zl-products.js?v=111"></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://zuralogic.com/en/products/#webpage","url":"https://zuralogic.com/en/products/","name":"Ready-to-Use Business Apps & Templates | Zuralogic","description":"Explore POS apps, store management and digital business templates. Review features, pricing, package contents and payment options.","isPartOf":{"@id":"https://zuralogic.com/#website"},"about":{"@id":"https://zuralogic.com/#organization"},"inLanguage":"en"}]}</script>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
   <script defer src="/assets/js/footer.js?v=2"></script>
   <link rel="stylesheet" href="/assets/css/zl-header.css?v=2">
-  <script defer src="/assets/js/header.js?v=2"></script>
+  <script defer src="/assets/js/header.js?v=5"></script>
   <script src="/assets/js/home/icons.js?v=2"></script>
-<script src="/assets/js/locale.js?v=3"></script>
+<script src="/assets/js/locale.js?v=5"></script>
 <noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>
+<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=111">
 <link rel="alternate" hreflang="id" href="https://zuralogic.com/products/">
 <link rel="alternate" hreflang="en" href="https://zuralogic.com/en/products/">
 <link rel="alternate" hreflang="x-default" href="https://zuralogic.com/products/">
-<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=11">
-<script defer src="/assets/js/aurora.js?v=11"></script>
 </head>
 <body class="text-slate-900 antialiased overflow-x-hidden min-h-screen flex flex-col" data-zl-theme="catalog">
 <a class="zl-skip-link" href="#main" data-en="Skip to content">Skip to content</a>
@@ -86,7 +78,7 @@
   </iframe>
 </noscript>
 <!-- End Google Tag Manager (noscript) -->
-  
+
   <div class="absolute inset-x-0 top-0 h-[700px] bg-grid pointer-events-none -z-10"></div>
   <div class="absolute inset-x-0 top-0 h-[800px] overflow-hidden pointer-events-none -z-10">
     <div class="absolute -right-24 -top-10 w-[460px] h-[460px] rounded-full bg-blue-400/25 blur-3xl blob"></div>
@@ -261,7 +253,7 @@ function renderComparison(){
 }
 function render() { renderChips(); renderList(); renderComparison(); refreshProductIcons(); }
 
-  
+
 /* ===== REGION CHECKOUT · modal reusable + analytics sesuai provider ===== */
 let checkoutProduct = null, checkoutReturnFocus = null;
 function priceSelected(p, region) {
@@ -340,7 +332,7 @@ document.addEventListener('click', e => {
   if (o && /^\/(?:en\/)?products\/\?p=/.test(o.getAttribute('href')) && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); openDetail(o.dataset.open, true); }
 });
 let qT; $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { F.q = e.target.value.trim(); render(); }, 150); });
-  
+
 /* ===== PRODUCT ANALYTICS ===== */
 function trackProductView(p) {
   const normal = ZLP.parsePrice(p.normalPrice);
@@ -372,7 +364,7 @@ function trackProductView(p) {
   });
 }
 
-  
+
 /* ===== BEGIN CHECKOUT ANALYTICS ===== */
 function trackBeginCheckout(p, region) {
   const price = priceSelected(p, region);
