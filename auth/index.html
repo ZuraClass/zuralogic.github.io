@@ -6,27 +6,14 @@
   <title>Log in or Sign up — Zuralogic.com</title>
   <meta name="robots" content="noindex" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/assets/dist/utilities.css?v=111">
+  <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
+  <script src="/assets/dist/icons.js?v=111"></script>
 
   <!-- SUPABASE SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            zura: { navy: '#0A1931', deep: '#152A4A', blue: '#2563EB', light: '#EFF6FF', ice: '#DBEAFE' }
-          }
-        }
-      }
-    }
-  </script>
+
 
   <style>
     .field-input { width: 100%; padding: 0.7rem 1rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; background: #fff; font-size: 0.875rem; transition: all .2s; }
@@ -414,7 +401,7 @@
       supabaseClient.auth.onAuthStateChange(async (event, session) => {
         if (event === 'SIGNED_IN') {
           const isVerifiedRedirect = new URLSearchParams(location.search).get('verified') === 'true' || location.hash.includes('type=signup');
-          
+
           if (isVerifiedRedirect) {
             // Mencegah auto-login setelah klik verifikasi
             await supabaseClient.auth.signOut();
@@ -444,13 +431,13 @@
       const password = $('regPassword').value;
       const confirm = $('regConfirm').value;
       let ok = true;
-      
+
       if (name.length < 2) { setFieldError('regName', 'Full name is required.'); ok = false; }
       if (!emailRe.test(email)) { setFieldError('regEmail', 'Invalid email address.'); ok = false; }
       if (password.length < 6) { setFieldError('regPassword', 'Min 6 characters.'); ok = false; }
       if (confirm !== password) { setFieldError('regConfirm', 'Passwords do not match.'); ok = false; }
       if (!$('regTerms').checked) { setFieldError('regTerms', 'Please accept Terms & Privacy Policy.'); ok = false; }
-      
+
       if (!ok) return;
 
       setLoading(e.target, true, 'Creating account...');
@@ -476,7 +463,7 @@
     $('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       hideAlert(); clearErrors('loginForm');
-      
+
       const email = $('loginEmail').value.trim();
       const password = $('loginPassword').value;
       let ok = true;
@@ -488,7 +475,7 @@
       setLoading(e.target, true, 'Logging in...');
       const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
       setLoading(e.target, false);
-      
+
       if (error) {
         if (error.message.includes('Email not confirmed')) {
           showAlert('error', 'Please verify your email address first. Check your inbox.');
@@ -502,10 +489,10 @@
     $('forgotForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       hideAlert(); clearErrors('forgotForm');
-      
+
       const email = $('forgotEmail').value.trim();
       if (!emailRe.test(email)) { setFieldError('forgotEmail', 'Invalid email address.'); return; }
-      
+
       setLoading(e.target, true, 'Sending...');
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
         redirectTo: window.location.origin + '/auth/?mode=reset'

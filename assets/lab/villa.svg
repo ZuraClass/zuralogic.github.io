@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#85b0bd"/><stop offset=".59" stop-color="#fcd8a1"/><stop offset="1" stop-color="#ed996a"/></linearGradient>
+    <linearGradient id="water" x2=".1" y2="1"><stop stop-color="#559698"/><stop offset="1" stop-color="#184555"/></linearGradient>
+    <linearGradient id="pane" x2=".85" y2=".45"><stop stop-color="#99542c"/><stop offset=".65" stop-color="#ffd797"/><stop offset="1" stop-color="#ffc67c"/></linearGradient>
+    <pattern id="wood" width="7" height="10" patternUnits="userSpaceOnUse"><path fill="#9f6841" d="M0 0h5v10H0z"/></pattern>
+    <pattern id="glass" width="48" height="130" patternUnits="userSpaceOnUse"><path fill="#392e23" d="M0 0h4v130H0z"/><path fill="#fff" opacity=".19" d="M6 0h14v130H6z"/></pattern>
+    <g id="pine" fill="currentColor"><path d="M0 0l-14 48 6-1-14 37 9-3-16 29 22-6-19 22 23-3v25h6v-26l21 3-17-22 23 6-18-29 9 4L8 45l6 3Z"/></g>
+    <g id="grove"><use href="#pine" transform="translate(0 64) scale(.62)"/><use href="#pine" x="26"/><use href="#pine" transform="translate(50 32) scale(.79)"/><use href="#pine" x="82" y="14"/><use href="#pine" transform="translate(108 52) scale(.7)"/></g>
+    <g id="lodge">
+      <path fill="#49382a" d="M358 215h327v96H358z"/><path fill="url(#wood)" d="M366 222h300v89H366z"/>
+      <path fill="url(#pane)" d="M420 226h194v82H420z"/><path fill="#814d32" d="M516 238h68v70h-68z"/><path fill="#492d23" d="M532 286h39v22h-39z"/>
+      <path fill="#ffbf6a" d="M537 306l7-13 5 6 8-5 7 12z"/>
+      <path fill="#513927" d="M429 282h65v15h-65zM438 296h3v12h-3zM484 296h3v12h-3z"/>
+      <path fill="#ffe4a3" d="M451 226h2v26h-2zm-13 33 10-10h9l10 10z"/>
+      <path fill="url(#glass)" d="M420 226h194v82H420z"/>
+      <path fill="#302a22" d="M330 204h378l-29 22H362z"/><path fill="#f4d4a2" d="M330 199h378v9H330z"/>
+      <path fill="#533324" d="M474 204v-81h152v81z"/><path fill="url(#wood)" d="M474 204v-81h152v81z"/>
+      <path fill="#345053" d="M484 142h97v56h-97z"/><path fill="#66807a" d="M484 142h97v8l-97 38z"/>
+      <path stroke="#1e2624" stroke-width="4" d="M516 142v56m32-56v56"/>
+      <path fill="#352922" d="M442 115l222-37-28 47-167 24z"/><path fill="#f4d8ac" d="M442 109l222-37v11l-222 36z"/>
+      <path fill="#272922" d="M349 211h6v101h-6zm340 0h6v101h-6zm-200 0h6v101h-6z"/>
+      <path fill="#dbb782" d="M312 308h412v7H312z"/><path fill="#362b25" d="M296 315h437v7H296z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h760v430H0z"/>
+  <circle cx="397" cy="130" r="49" fill="#ffecba" opacity=".92"/>
+  <path fill="#899998" d="M0 205L136 83l72 31 28-10 94 59 60 12 26 19 135-39 147-63 62 16v220H0Z"/>
+  <path fill="#557879" d="M0 215L180 128l67 38 47 5 105 67 59 10 245-124 57-9v217H0Z"/>
+  <path fill="#335659" d="M0 170l250 44 119 61 250-75 141-31v168H0z"/>
+  <g color="#294b4c"><use href="#grove" x="151" y="161"/><use href="#grove" x="245" y="178"/><use href="#grove" x="631" y="126"/></g>
+  <path fill="url(#water)" d="M0 321h760v109H0z"/>
+  <use href="#lodge"/><use href="#lodge" opacity=".31" transform="translate(0 553) scale(1 -.72)"/>
+  <path stroke="#f8e8cc" stroke-width="2" opacity=".45" d="M244 332h188m-80 13h182m27 5h70m-139 10h76m-48 24h94m-79 12h20m-230-21h128m-206 32h129"/>
+  <g color="#102e33"><use href="#grove" transform="translate(624 36) scale(1.8 2)"/><use href="#pine" transform="translate(700 -38) scale(2.6)"/><use href="#grove" transform="translate(55 -20) scale(2.8)"/></g>
+  <path fill="#0d282c" d="M0 276l215 29 47 27 63 15-100 21-55 62H0zm760-12-58 30-60 37-44 5 69 18 39 33-42 43h96z"/>
+  <path fill="none" stroke="#35464a" stroke-width="3" d="M259 60q9 0 14 7 4-10 12-11m10 22q7 0 11 6 3-7 8-8"/>
+</svg>

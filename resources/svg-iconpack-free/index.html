@@ -23,25 +23,10 @@
   <meta name="twitter:image" content="https://zuralogic.com/assets/og-image.png" />
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/dist/utilities.css?v=111">
     <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
-    <!-- Zuralogic Theme Config -->
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-            colors: {
-              zura: { navy: '#0A1931', deep: '#152A4A', blue: '#2563EB', light: '#EFF6FF', ice: '#DBEAFE' }
-            }
-          }
-        }
-      }
-    </script>
+    <link rel="stylesheet" href="/assets/dist/resource-icons.css?v=111">
+    <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
 
     <style>
         body { font-family: 'Inter', sans-serif; }
@@ -55,15 +40,14 @@
     </style>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
   <script defer src="/assets/js/footer.js?v=1"></script>
-<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=11">
-<script defer src="/assets/js/aurora.js?v=11"></script>
+<link rel="stylesheet" href="/assets/css/zl-aurora.css?v=111">
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-600 selection:text-white" data-zl-theme="resource">
 
     <!-- Top Navigation Header (Zuralogic Enterprise Style) -->
     <header class="sticky top-0 z-40 frosted-nav border-b border-blue-100/80 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap justify-between items-center gap-4">
-            
+
             <!-- Brand Logo Header -->
             <a href="https://zuralogic.com" class="flex items-center gap-3 group shrink-0">
                     <img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic" class="h-6 w-auto"  />
@@ -75,7 +59,7 @@
                 <!-- Language Selector -->
                 <div class="flex items-center bg-white border border-slate-200 shadow-sm rounded-lg px-2.5 py-1.5 text-xs font-semibold">
                     <i class="fa-solid fa-globe text-blue-600 mr-2"></i>
-                    <select id="langSelector" onchange="switchLanguage(this.value)" class="bg-transparent text-slate-700 font-bold focus:outline-none cursor-pointer">
+                    <select aria-label="Language" id="langSelector" onchange="switchLanguage(this.value)" class="bg-transparent text-slate-700 font-bold focus:outline-none cursor-pointer">
                         <option value="id" class="bg-white text-slate-900" selected>🇮🇩 Bahasa Indonesia</option>
                         <option value="en" class="bg-white text-slate-900">🇺🇸 English</option>
                         <option value="th" class="bg-white text-slate-900">🇹🇭 ไทย (Thai)</option>
@@ -116,7 +100,7 @@
 
     <!-- Main Content -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        
+
         <!-- Hero Banner -->
         <div class="mb-10 text-center max-w-3xl mx-auto" data-zl-aurora="resource">
             <h1 id="uiTitle" class="text-3xl sm:text-4xl lg:text-5xl font-black text-zura-navy tracking-tight mb-4">
@@ -809,11 +793,11 @@
         function renderTable() {
             const tbody = document.getElementById('icon-table-body');
             const svgPrefix = "data:image/svg+xml;utf8,";
-            
+
             // Raw SVG Wrapper
             const rawOpen = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">`;
             const rawClose = `</svg>`;
-            
+
             let htmlContent = "";
 
             businessCategories.forEach((cat) => {
@@ -822,10 +806,10 @@
 
                 cat.items.forEach((item) => {
                     const pathData = uiPaths[item.id];
-                    
+
                     // Generate Raw SVG string
                     const rawSvg = `${rawOpen}${pathData.replace(/'/g, '"')}${rawClose}`;
-                    
+
                     // Generate Data URI string (AppSheet needs %23 for hex colors)
                     const appSheetOpen = `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>`;
                     const appSheetSvg = `${appSheetOpen}${pathData}</svg>`;
@@ -850,7 +834,7 @@
                             </td>
                             <td class="py-4 px-6 align-top">
                                 <div class="flex flex-col gap-4">
-                                    
+
                                     <!-- AppSheet Data URI Box -->
                                     <div class="flex flex-col gap-1.5">
                                         <div class="flex justify-between items-center">
@@ -899,7 +883,7 @@
         function updateLanguageUI() {
             document.documentElement.lang = currentLang;
             const t = uiTranslations[currentLang] || uiTranslations.id;
-            
+
             document.getElementById('uiTutorialBtn').innerText = t.tutorialBtn;
             document.getElementById('uiJoinBtn').innerText = t.joinBtn;
             document.getElementById('uiTitle').innerHTML = t.title;
@@ -927,7 +911,7 @@
             textarea.style.opacity = "0";
             document.body.appendChild(textarea);
             textarea.select();
-            
+
             try {
                 document.execCommand("copy");
                 // Visual feedback - Enterprise Light Theme success state

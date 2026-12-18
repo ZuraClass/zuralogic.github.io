@@ -1,0 +1,94 @@
+/* Local, interactive concept sites. No external embeds or client data. */
+.sample,.comparison,.hub-preview{container-type:inline-size;min-width:0}
+.sample,.hub-preview{position:relative;overflow:hidden;border-radius:10px;background:#f5f8ff;color:#102445;font:500 13px/1.45 Inter,sans-serif}
+.sample{display:flex;flex-direction:column;min-height:218px}
+.sample [hidden],.comparison [hidden],.demo-panel[hidden]{display:none!important}
+.sample button,.compare-controls button{font:700 12px/1.35 Inter,sans-serif;color:white;cursor:pointer;background:#244aae;min-height:38px;border:0;border-radius:8px;padding:8px 14px}
+.sample button:hover{background:#15368c}
+.sample button:focus-visible,.comparison button:focus-visible{outline:3px solid #ffb336;outline-offset:2px;box-shadow:0 0 0 5px #09234a}
+.sample small{font:700 10px/1.4 Inter,sans-serif;letter-spacing:.09em}
+.retreat{isolation:isolate;justify-content:space-between;background:#102e33;color:#fffaf0;padding:16px;min-height:242px}
+.retreat-scene,.hub-villa{position:absolute;inset:0;background:url(/assets/lab/villa.svg) center/cover}
+.retreat-scene{z-index:-1}
+.retreat-scene::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071e21eb,rgba(4,28,29,.74) 33%,#11242200 76%),linear-gradient(#061b2075,transparent 45%)}
+.retreat-nav,.furniture-nav,.sample-head,.order-row,.workspace li,.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.retreat-nav,.furniture-nav{font-size:10px;letter-spacing:.06em}
+.retreat-nav{padding-bottom:10px;border-bottom:1px solid #ffffff63}
+.retreat-nav b{font-size:13px}
+.retreat-copy{padding-top:18px}
+.retreat-copy strong,.furniture-content strong{display:block;font:normal clamp(25px,7cqi,37px)/1.02 Georgia,serif;letter-spacing:-.035em;margin:6px 0 15px;max-width:9ch}
+.retreat button{background:#f6edcf;color:#122b28;border-radius:30px}
+.retreat button:hover{background:white}
+.retreat-detail{margin-top:10px;display:grid;gap:6px;justify-items:start;align-self:start;padding:14px;border-radius:9px;background:#102e33ed}
+.retreat-detail b{font:24px Georgia,serif}
+.retreat-detail button{margin-top:5px}
+.phone{width:min(100%,212px);margin:auto;border:5px solid #8293ae;border-radius:23px}
+.phone .retreat-nav{font-size:9px}
+.compare-controls{justify-content:center;margin-bottom:9px}
+.compare-controls button{flex:1;background:#20375a;color:#dbebff}
+.compare-controls button[aria-pressed=true]{background:#d6e3ff;color:#0e2048}
+.furniture{background:#faeee0;color:#402619;justify-content:space-between;padding:14px}
+.comparison .furniture{min-height:195px}
+.furniture-nav b{font:800 18px Sora,sans-serif;letter-spacing:-.06em}
+.furniture-content{display:grid;align-items:center;grid-template-columns:1fr 48%;flex:1;gap:6px}
+.furniture-content strong{max-width:none;margin:5px 0 8px}
+.furniture-content b{display:block;margin-top:10px}
+.seat{width:100%;height:144px}
+.previous{background:white;color:#263e70}
+.previous .furniture-nav{background:#e3e9f2;padding:6px;border-bottom:2px solid #4d6687}
+.previous .furniture-nav b,.previous strong{font:700 15px Arial,sans-serif;letter-spacing:0;text-transform:uppercase}
+.previous .furniture-content{direction:rtl;grid-template-columns:1fr 30%;text-align:left;border:1px solid #cad4ea;margin-top:8px;padding:10px}
+.previous .furniture-content>*{direction:ltr}
+.previous strong{text-decoration:underline}
+.previous .seat{height:96px}
+.sample-head{padding:13px 16px;background:#e4ecff;color:#153886}
+.sample-head b{font-size:14px}
+.register .sample-head{background:#c6f5e6;color:#0d4b43}
+.receipt-body{padding:4px 16px}
+.order-row{padding:8px 0}
+.total{border-top:1px dashed #91a8b9;color:#0a6559;font-size:17px}
+.stepper{padding:4px 15px 12px;justify-content:flex-end;margin-top:auto}
+.stepper span{margin-right:auto;font-weight:700}
+.stepper button{width:40px;height:40px;font-size:19px;line-height:1;background:#105f56}
+.stepper button:disabled{opacity:.55;cursor:default}
+.workspace ol{display:grid;flex:1;margin:0;padding:5px 16px 10px;list-style:none}
+.workspace li{padding:9px 0}
+.workspace li::before{content:"✓";background:#d1f4eb;color:#10594b;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;flex:none}
+.workspace li+li{border-top:1px solid #dae2ee}
+.workspace li b{margin-left:auto;color:#153886;text-align:right}
+.workspace button{margin:0 14px 14px}
+.stats strong{font:700 28px Sora,sans-serif;padding:12px 16px}
+.stats small{color:#05664d}
+.stats svg{width:100%;height:92px;margin-top:auto;transform-origin:bottom}
+.hub-preview{height:72px;background:#0f2144;display:grid;place-items:center}
+.hub-preview .seat{background:#faeee0;height:72px}
+.hub-bars,.hub-flow{display:flex;gap:4%;width:86%;height:48px;align-items:end}
+.hub-bars i{flex:1;background:linear-gradient(#9ed4ff,#637bef);border-radius:3px;transform-origin:bottom}
+.hub-flow{color:#c0daff;align-items:center;justify-content:center;gap:4px;font-size:11px}
+.hub-flow b{padding:5px;background:#284272;border-radius:6px}
+.hub-flow b:last-child{background:#b7eee4;color:#05423d}
+@container(max-width:310px){
+  .sample small,.furniture-nav,.retreat-nav{font-size:9px}
+  .sample-head,.workspace li,.order-row,.furniture-content{font-size:11px}
+  .sample-head b,.retreat-nav b{font-size:12px}
+  .sample-head{padding:11px}
+  .seat{height:106px}
+  .total{font-size:15px}
+  .retreat-scene{background-position:62% center}
+  .retreat-scene::before{background:linear-gradient(90deg,#071e21df,#08232199 56%,transparent)}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes lab-arrive{from{opacity:.2;transform:translateY(6px)}}
+  @keyframes lab-rise{from{transform:scaleY(.05)}}
+  @keyframes lab-zoom{from{transform:scale(1.065)}}
+  .retreat-scene{animation:lab-zoom 3s ease-out}
+  .retreat-copy,.retreat-detail,.furniture-content,.receipt-body,.workspace li,.hub-flow b{animation:lab-arrive .36s ease-out backwards}
+  .workspace li:nth-child(2),.hub-flow b:nth-child(2){animation-delay:.18s}
+  .workspace li:nth-child(3),.hub-flow b:nth-child(3){animation-delay:.36s}
+  .stats svg,.hub-bars i{animation:lab-rise .64s ease-out}
+  .hub-preview>*{transition:transform .35s}
+  .hub-card:is(:hover,:focus-visible) .hub-preview>*{transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  .workspace [data-lab-action]{display:none}
+}

@@ -64,7 +64,7 @@
       .zl-price-old {font-size:clamp(.75rem,2.8cqw,.9rem);font-weight:650;color:#94a3b8;
         white-space:nowrap;line-height:1.3;}
       .zl-price-badge {font-size:.6rem;font-weight:850;white-space:nowrap;line-height:1.3;
-        border-radius:.4rem;padding:.18rem .42rem;background:#fff1f2;color:#e11d48;letter-spacing:.025em;}
+        border-radius:.4rem;padding:.18rem .42rem;background:#fff1f2;color:#b1123b;letter-spacing:.025em;}
       .zl-price-value {display:block;min-width:0;color:#0A1931;font-family:Sora,Inter,sans-serif;font-weight:850;
         font-size:clamp(1.35rem,5.2cqw,2.1rem);line-height:1.2;letter-spacing:-.055em;
         font-variant-numeric:tabular-nums;white-space:nowrap;}
@@ -186,7 +186,7 @@
   }
   async function loadProducts(url) {
     try {
-      const r = await fetch((url || '/data/products.json') + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' });
+      const r = await fetch(url || '/data/products.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error(r.status);
       const data=normalize(await r.json());
       if(LANG==='en'&&window.ZLLocale&&document.documentElement.dataset.locale) data.products=data.products.map(p=>window.ZLLocale.localProduct(p,'en'));
@@ -216,7 +216,7 @@
     <article class="spot lift glass rounded-2xl overflow-hidden group flex flex-col fade-up" style="--d:${o.delay || 0}ms">
       ${open} class="block text-left w-full flex-1 flex flex-col" aria-label="${esc(p.title)}">
         <div class="relative aspect-square bg-white overflow-hidden">
-          ${cover ? `<img src="${esc(cover)}" loading="lazy" alt="${esc(p.title)}" class="w-full h-full object-contain group-hover:scale-105 transition duration-500" />`
+          ${cover ? `<img src="${esc(window.ZLLocale?.previewImage?.(cover,true) || cover)}" decoding="async" loading="lazy" alt="${esc(p.title)}" class="w-full h-full object-contain group-hover:scale-105 transition duration-500" />`
             : `<span class="absolute inset-0 grid place-items-center text-blue-300"><i data-lucide="image" class="w-10 h-10"></i></span>`}
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-zura-navy/85 text-white text-[11px] font-semibold backdrop-blur">${esc(catLabel(p.category))}</span>
           ${n ? `<span class="absolute bottom-3 right-3 px-2 py-1 rounded-md bg-black/45 text-white text-[11px] font-bold backdrop-blur flex items-center gap-1"><i data-lucide="images" class="w-3 h-3"></i>${n}</span>` : ''}

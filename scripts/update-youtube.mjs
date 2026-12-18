@@ -12,7 +12,7 @@ async function api(path, params) {
   const u = new URL('https://www.googleapis.com/youtube/v3/' + path);
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
   const r = await fetch(u, { headers: { "X-Goog-Api-Key": KEY }, signal: AbortSignal.timeout(20000) });
-  if (!r.ok) throw new Error(`${path} -> ${r.status} ${await r.text()}`);
+  if (!r.ok) throw new Error(`${path} -> ${r.status}`);
   return r.json();
 }
 

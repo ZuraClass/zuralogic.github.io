@@ -1,0 +1,21 @@
+# Zuralogic
+
+> Studio teknologi Indonesia untuk website, sistem bisnis, dan otomasi. English pages are available under /en/.
+
+## Layanan dan produk / Services and products
+
+- [Layanan](https://zuralogic.com/services/)
+- [Services](https://zuralogic.com/en/services/)
+- [Katalog aplikasi](https://zuralogic.com/products/)
+- [Business applications](https://zuralogic.com/en/products/)
+
+## Panduan / Guides
+
+- [Insights Indonesia](https://zuralogic.com/insights/)
+- [English guides](https://zuralogic.com/en/insights/)
+- [Sitemap](https://zuralogic.com/sitemap.xml)
+
+## Kontak / Contact
+
+- [Konsultasi](https://zuralogic.com/#contact)
+- [Project inquiry](https://zuralogic.com/en/#contact)
