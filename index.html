@@ -49,9 +49,9 @@
   <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/dist/sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
 
   <script defer src="/assets/dist/icons.js?v=1112"></script>
-  <script defer src="/assets/dist/home.js?v=1112"></script>
+  <script defer src="/assets/dist/home.js?v=112"></script>
 
-  <link rel="stylesheet" href="/assets/dist/home.css?v=111">
+  <link rel="stylesheet" href="/assets/dist/home.css?v=112">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zuralogic.com/#organization","name":"Zuralogic","url":"https://zuralogic.com/","logo":{"@type":"ImageObject","url":"https://zuralogic.com/contents/imgheader.png","width":1330,"height":264},"description":"Studio teknologi dan produk digital berbasis di Indonesia yang menawarkan pembuatan website, redesign website, sistem bisnis custom, aplikasi siap pakai, dan edukasi.","sameAs":["https://www.youtube.com/@zuraclass","https://www.instagram.com/zuralogic/","https://www.tiktok.com/@zuralogic","https://www.threads.com/@zuralogic","https://www.facebook.com/zuraclass"]},{"@type":"WebSite","@id":"https://zuralogic.com/#website","url":"https://zuralogic.com/","name":"Zuralogic","publisher":{"@id":"https://zuralogic.com/#organization"},"inLanguage":["id","en"]},{"@type":"WebPage","@id":"https://zuralogic.com/#webpage","url":"https://zuralogic.com/","name":"Jasa Website, Aplikasi & Sistem Bisnis | Zuralogic","description":"Zuralogic adalah studio teknologi Indonesia untuk pembuatan dan redesign website, aplikasi siap pakai, sistem bisnis custom, serta otomasi.","isPartOf":{"@id":"https://zuralogic.com/#website"},"about":{"@id":"https://zuralogic.com/#organization"}},{"@type":"Service","@id":"https://zuralogic.com/services/website-development/#service","name":"Pembuatan website","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/website-development/"},{"@type":"Service","@id":"https://zuralogic.com/services/website-redesign/#service","name":"Redesign website","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/website-redesign/"},{"@type":"Service","@id":"https://zuralogic.com/services/business-systems/#service","name":"Sistem bisnis custom","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/business-systems/"},{"@type":"Service","@id":"https://zuralogic.com/services/automation/#service","name":"Otomasi bisnis","provider":{"@id":"https://zuralogic.com/#organization"},"url":"https://zuralogic.com/services/automation/"}]}</script>
 
@@ -104,35 +104,232 @@
         </div>
         <a href="#youtube" data-track="hero_learn" class="studio-hero-learn"><span data-en="Learn for free with ZuraClass">Belajar gratis bersama ZuraClass</span><i data-lucide="arrow-right"></i></a>
       </div>
-      <div class="studio-lab" aria-label="Interactive digital solutions preview">
-        <div class="studio-lab-head"><div><span class="studio-lab-label">ZURALOGIC / STUDIO LAB</span><h2 data-en="Explore our digital ecosystem">Jelajahi ekosistem digital kami</h2></div><span class="studio-live"><i></i><span data-en="DEMO">DEMO</span></span></div>
-        <div class="studio-mode-tabs" role="tablist" aria-label="Solution previews"><button type="button" id="studio-tab-website" role="tab" aria-selected="true" aria-controls="studio-panel-website" tabindex="0" data-studio-mode="website"><i data-lucide="globe"></i><span data-en="Website">Website</span></button><button type="button" id="studio-tab-redesign" role="tab" aria-selected="false" aria-controls="studio-panel-redesign" tabindex="-1" data-studio-mode="redesign"><i data-lucide="layout-template"></i><span data-en="Redesign">Redesign</span></button><button type="button" id="studio-tab-systems" role="tab" aria-selected="false" aria-controls="studio-panel-systems" tabindex="-1" data-studio-mode="systems"><i data-lucide="workflow"></i><span data-en="Business systems">Sistem bisnis</span></button><button type="button" id="studio-tab-apps" role="tab" aria-selected="false" aria-controls="studio-panel-apps" tabindex="-1" data-studio-mode="apps"><i data-lucide="smartphone"></i><span data-en="Apps">Aplikasi</span></button></div>
+      <div class="studio-lab" role="region" aria-labelledby="lab-title">
+        <div class="studio-lab-head">
+          <h2 id="lab-title" class="studio-lab-label">ZURALOGIC / STUDIO LAB</h2>
+          <span class="studio-live"><i></i>DEMO</span>
+        </div>
+        <div class="studio-mode-tabs" role="tablist" aria-label="Pratinjau solusi" data-en-aria="Solution previews">
+          <button type="button" id="studio-tab-website" role="tab" aria-selected="true" aria-controls="studio-panel-website" tabindex="0" data-studio-mode="website"><i data-lucide="globe"></i><span data-en="Website">Website</span></button>
+          <button type="button" id="studio-tab-redesign" role="tab" aria-selected="false" aria-controls="studio-panel-redesign" tabindex="-1" data-studio-mode="redesign"><i data-lucide="layout-template"></i><span data-en="Redesign">Redesign</span></button>
+          <button type="button" id="studio-tab-systems" role="tab" aria-selected="false" aria-controls="studio-panel-systems" tabindex="-1" data-studio-mode="systems"><i data-lucide="workflow"></i><span data-en="Business systems">Sistem bisnis</span></button>
+          <button type="button" id="studio-tab-apps" role="tab" aria-selected="false" aria-controls="studio-panel-apps" tabindex="-1" data-studio-mode="apps"><i data-lucide="smartphone"></i><span data-en="Apps">Aplikasi</span></button>
+        </div>
         <div class="studio-stage">
-          <div id="studio-panel-website" class="studio-mode-panel" role="tabpanel" aria-labelledby="studio-tab-website" data-studio-panel="website">
-            <div class="sample retreat"><div class="retreat-scene"></div><div class="retreat-nav"><b>△ &nbsp; N A L A</b><span>UBUD, BALI &nbsp; ✳</span></div>
- <div class="retreat-copy"><small>01 / NALA RETREAT</small>
- <strong><span data-en="Room to breathe.">Ruang untuk jeda.</span></strong><button type="button" data-lab-action><span data-en="Explore villas">Lihat vila</span> <span aria-hidden="true">↗</span></button></div>
- <div class="retreat-detail" hidden><b><span data-en="Forest villa">Vila Rimba</span></b><span><span data-en="2 guests · Private pool">2 tamu · Kolam pribadi</span></span><span><span data-en="Breakfast & rice field tour">Sarapan & tur sawah</span></span><button type="button" data-lab-action><span data-en="Go back">Kembali</span> <span aria-hidden="true">↗</span></button></div></div>
-            <div class="studio-stage-note"><i data-lucide="check-circle-2"></i><span data-en="Responsive websites · Brand identity · Lead generation">Website responsif · Identitas brand · Lead generation</span></div>
+          <div id="studio-panel-website" class="studio-mode-panel" role="tabpanel" aria-labelledby="studio-tab-website" data-studio-panel="website" aria-hidden="false">
+            <div class="lab-caption">
+              <span lang="en">01 / REACH</span>
+              <h3 data-en="Reach beyond boundaries.">Jangkau pelanggan lebih luas.</h3>
+              <p data-en="Local business. Global opportunities.">Bisnis lokal. Peluang global.</p>
+            </div>
+            <div class="lab-network" role="img" aria-label="Website Tana Coffee tersedia 24/7 untuk pelanggan di Jakarta, Tokyo, Perth, dan Dubai." data-en-aria="Tana Coffee’s website is available 24/7 to customers in Jakarta, Tokyo, Perth and Dubai.">
+              <svg viewBox="0 0 440 256" aria-hidden="true">
+                <defs>
+                  <radialGradient id="lab-ocean" cx=".36" cy=".28" r=".74">
+                    <stop stop-color="#4563b6"/><stop offset=".84" stop-color="#162e66"/><stop offset="1" stop-color="#3b68bd"/>
+                  </radialGradient>
+                  <pattern id="lab-land" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.35" fill="#9acbff"/></pattern>
+                  <g id="lab-customer">
+                    <circle r="21" fill="#78bdff" opacity=".14"/><circle r="15" fill="#132952" stroke="#91cfff"/>
+                    <circle cy="-4" r="4" fill="#c4e9ff"/><path d="M-8 8Q-7 -4 5 2Q8 4 8 8Z" fill="#c4e9ff"/>
+                  </g>
+                </defs>
+                <g class="lab-world" transform="translate(220 128)">
+                  <circle r="125" fill="none" stroke="#80bcff" stroke-opacity=".24"/>
+                  <circle r="117" fill="url(#lab-ocean)" stroke="#a2d3ff"/>
+                  <g fill="none" stroke="#cee3ff" opacity=".26">
+                    <ellipse rx="48" ry="117"/><ellipse rx="89" ry="117"/>
+                    <ellipse rx="117" ry="38"/><ellipse rx="117" ry="83"/>
+                    <path d="M0-117V117M-117 0H117"/>
+                  </g>
+                  <path fill="url(#lab-land)" d="M-110-34l15-28 16-16 14-4 3 14 15-2 7-17 24-14 30 7 6 9 33 2 23 10 16 20-17 1-5 16-18 12 8 12-19 23-7-16-12 12-13-11-6-13-9 15-6 13-14-28-4-4-16-2-12 10-18-16-10 6 12 23-22-1-19-18ZM-112-12l25 3 19 17 15 1 8 13-13 19-4 24-14 16-12-14-3-22-16-8-5-17ZM30 65l16-13 12 3 13-9 11 13 3-11 6 14-14 22-18 12-7-15-26 4ZM-5 22l17 2 12 10-15-2ZM24 18l22-10-7 16-12 4ZM43 31l15 2 19 9-17-2Z"/>
+                </g>
+                <g class="lab-routes">
+                  <g fill="none" stroke="#9ecbff" stroke-width="1.6" stroke-dasharray="4 5">
+                    <path d="M220 126Q140 -6 51 49M220 126Q290 -4 389 49M220 126Q138 246 51 193M220 126Q312 251 389 193"/>
+                  </g>
+                  <g fill="#94ffdb">
+                    <circle class="lab-pulse" cx="117" cy="38" r="4"/><circle class="lab-pulse" cx="319" cy="37" r="4"/>
+                    <circle class="lab-pulse" cx="120" cy="204" r="4"/><circle class="lab-pulse" cx="323" cy="205" r="4"/>
+                  </g>
+                </g>
+                <use href="#lab-customer" x="51" y="49"/><use href="#lab-customer" x="389" y="49"/>
+                <use href="#lab-customer" x="51" y="193"/><use href="#lab-customer" x="389" y="193"/>
+                <g fill="#dceaff" font-size="15" text-anchor="middle" font-weight="600">
+                  <text x="51" y="88">Dubai</text><text x="389" y="88">Tokyo</text>
+                  <text x="51" y="232">Jakarta</text><text x="389" y="232">Perth</text>
+                </g>
+              </svg>
+              <div class="lab-site" aria-hidden="true">
+                <div class="lab-address">tanacoffee.example</div>
+                <div class="lab-roast">
+                  <div><b>TANA COFFEE</b><strong data-en="From Java to your cup.">Dari Jawa ke cangkirmu.</strong></div>
+                  <svg viewBox="0 0 60 78">
+                    <path fill="#ad663a" d="M11 4h40l5 68-6 4H4Z"/><path fill="#da935b" d="M11 4h36l3 72H4Z"/>
+                    <path stroke="#974725" stroke-width="2" d="M12 10h33"/><path fill="#16443a" d="M13 24h29v35H12Z"/>
+                    <path fill="#ffe6b4" d="M14 52l13-17 6 10 3-4 5 11Z"/><circle cx="35" cy="33" r="3" fill="#ffe6b4"/>
+                  </svg>
+                </div>
+                <span data-en="Online 24/7">Online 24/7</span>
+              </div>
+            </div>
+            <a class="lab-link" href="/services/website-development/"><span data-en="Explore website development">Jelajahi pembuatan website</span><i data-lucide="arrow-right"></i></a>
           </div>
-          <div id="studio-panel-redesign" class="studio-mode-panel" role="tabpanel" aria-labelledby="studio-tab-redesign" data-studio-panel="redesign" hidden>
-            <div class="comparison"><div class="compare-controls"><button type="button" data-view="old" aria-pressed="false"><span data-en="Before">Sebelum</span></button><button type="button" data-view="new" aria-pressed="true"><span data-en="After">Sesudah</span></button></div><div data-look="old" hidden><div class="sample furniture previous"><div class="furniture-nav"><b>Ruang.</b><span data-en="Collection　 /　 Studio">Koleksi　 /　 Studio</span></div><div class="furniture-content"><div><small>R. 07　 /　 2026</small><strong><span data-en="Sela chair">Kursi Sela</span></strong><span><span data-en="Teak · Terracotta">Kayu jati · Terakota</span></span><b>Rp 1.250.000</b></div><svg class="seat" viewBox="0 0 200 168" aria-hidden="true"><ellipse cx="105" cy="150" rx="84" ry="9" fill="#60321e" opacity=".16"/><path d="M52 102l-8 40m92-40 12 42m-57-34-6 44m79-45 9 33" stroke="#543422" stroke-width="7"/><path d="M40 96L20 42Q14 20 32 17l73-9q19-1 26 21l17 60z" fill="#a74622"/><path d="M52 90L31 36q-4-14 9-18l63-7q12-2 18 14l22 58z" fill="#da6735"/><path d="M58 85q-9-13 11-14l83-6q17-2 23 10l9 17q6 15-10 18l-79 14q-19 2-29-15z" fill="#a74a28"/><path d="M55 83q-4-10 14-12l79-7q17-1 24 8l9 14q5 7-8 9l-80 11q-17 1-24-7z" fill="#f18b51"/><path fill="none" stroke="#7d4826" stroke-width="8" stroke-linejoin="round" d="M40 105L25 58l55 27 10 40m47-53-8-27 39 18 7 39"/><path d="M27 54l53 26m49-39 39 18" stroke="#bd8052" stroke-width="3"/></svg></div></div></div><div data-look="new"><div class="sample furniture"><div class="furniture-nav"><b>Ruang.</b><span data-en="Collection　 /　 Studio">Koleksi　 /　 Studio</span></div><div class="furniture-content"><div><small>R. 07　 /　 2026</small><strong><span data-en="Sela chair">Kursi Sela</span></strong><span><span data-en="Teak · Terracotta">Kayu jati · Terakota</span></span><b>Rp 1.250.000</b></div><svg class="seat" viewBox="0 0 200 168" aria-hidden="true"><ellipse cx="105" cy="150" rx="84" ry="9" fill="#60321e" opacity=".16"/><path d="M52 102l-8 40m92-40 12 42m-57-34-6 44m79-45 9 33" stroke="#543422" stroke-width="7"/><path d="M40 96L20 42Q14 20 32 17l73-9q19-1 26 21l17 60z" fill="#a74622"/><path d="M52 90L31 36q-4-14 9-18l63-7q12-2 18 14l22 58z" fill="#da6735"/><path d="M58 85q-9-13 11-14l83-6q17-2 23 10l9 17q6 15-10 18l-79 14q-19 2-29-15z" fill="#a74a28"/><path d="M55 83q-4-10 14-12l79-7q17-1 24 8l9 14q5 7-8 9l-80 11q-17 1-24-7z" fill="#f18b51"/><path fill="none" stroke="#7d4826" stroke-width="8" stroke-linejoin="round" d="M40 105L25 58l55 27 10 40m47-53-8-27 39 18 7 39"/><path d="M27 54l53 26m49-39 39 18" stroke="#bd8052" stroke-width="3"/></svg></div></div></div></div>
-            <div class="studio-stage-note"><i data-lucide="check-circle-2"></i><span data-en="Modern design · Clear navigation · Better experience">Desain modern · Navigasi jelas · Pengalaman lebih baik</span></div>
+
+          <div id="studio-panel-redesign" class="studio-mode-panel" role="tabpanel" aria-labelledby="studio-tab-redesign" data-studio-panel="redesign" aria-hidden="true" inert>
+            <div class="lab-caption">
+              <span lang="en">02 / CONVERT</span>
+              <h3 data-en="Turn your website into a business asset.">Bukan sekadar tampil. Berikan dampak.</h3>
+            </div>
+            <div class="lab-compare" data-show="after">
+              <div class="lab-switch" role="group" aria-label="Bandingkan" data-en-aria="Compare">
+                  <button type="button" data-side="before" aria-pressed="false" data-en="Before">Sebelum</button>
+                  <button type="button" data-side="after" aria-pressed="true" data-en="After">Sesudah</button>
+                </div>
+              <div class="lab-example lab-old">
+                <b data-en="Before · Company profile">Sebelum · Profil perusahaan</b>
+                <div class="lab-page">
+                  <div class="lab-address">paketra.example</div>
+                  <strong>▰ Paketra</strong>
+                  <small data-en="Home · History · Vision · Gallery · News">Beranda · Sejarah · Visi · Galeri · Berita</small>
+                  <svg viewBox="0 0 200 58" aria-hidden="true">
+                    <g id="lab-delivery">
+                      <path fill="#c4ddf8" d="M0 53V30h15V17h15v19h10V8h19v21h14v24zm125 0V21h16V3h13v27h10V13h19v22h17v18z"/>
+                      <path stroke="#7295c9" stroke-width="2" d="M0 52H200M13 44H47M28 36H42"/>
+                      <path fill="#3863c6" d="M50 10h71v39H50z"/><path fill="#ec8847" d="M123 20h18l15 15v14h-33z"/>
+                      <path fill="#1b355c" d="M129 24h10l10 11h-20z"/>
+                      <path stroke="#fff" stroke-width="4" d="M71 25h25l-5 10H78"/>
+                      <g fill="#163256" stroke="#f1f6ff" stroke-width="2"><circle cx="68" cy="49" r="8"/><circle cx="139" cy="49" r="8"/></g>
+                    </g>
+                  </svg>
+                  <b data-en="Welcome to Paketra">Selamat datang di Paketra</b>
+                  <p data-en="Founded in Bandung, our company operates in the logistics sector.">Perusahaan kami berdiri di Bandung dan bergerak di bidang logistik.</p>
+                </div>
+              </div>
+              <div class="lab-example lab-new">
+                <b data-en="After · Quote request">Sesudah · Permintaan tarif</b>
+                <div class="lab-page">
+                  <div class="lab-address">paketra.example</div>
+                  <div><strong>▰ Paketra</strong><small data-en="Rates　Track">Tarif　Lacak</small></div>
+                  <b data-en="Ship in bulk across Java.">Kirim barang grosir se-Jawa.</b>
+                  <svg viewBox="0 0 200 58" aria-hidden="true"><use href="#lab-delivery"/></svg>
+                  <small>Bandung → Jakarta　·　50 kg</small>
+                  <span data-en="Request a quote →">Minta penawaran →</span>
+                </div>
+              </div>
+            </div>
+            <a class="lab-link" href="/services/website-redesign/"><span data-en="Explore website redesign">Jelajahi redesign website</span><i data-lucide="arrow-right"></i></a>
           </div>
-          <div id="studio-panel-systems" class="studio-mode-panel" role="tabpanel" aria-labelledby="studio-tab-systems" data-studio-panel="systems" hidden>
-            <div class="studio-system-mock"><div class="studio-system-top"><div><small data-en="OPERATIONS / DEMO">OPERASIONAL / DEMO</small><strong data-en="Workflow overview">Ringkasan alur kerja</strong></div><span>● DEMO</span></div><div class="studio-system-kpis"><div><small data-en="Tasks">Tugas</small><b>128</b></div><div><small data-en="Completed">Selesai</small><b>96%</b></div><div><small data-en="Reports">Laporan</small><b>24</b></div></div><div class="studio-system-chart" aria-hidden="true"><i style="--bar:36%;--delay:0ms"></i><i style="--bar:61%;--delay:60ms"></i><i style="--bar:48%;--delay:120ms"></i><i style="--bar:75%;--delay:180ms"></i><i style="--bar:58%;--delay:240ms"></i><i style="--bar:92%;--delay:300ms"></i><i style="--bar:81%;--delay:360ms"></i><i style="--bar:100%;--delay:420ms"></i></div></div>
-            <div class="studio-stage-note"><i data-lucide="check-circle-2"></i><span data-en="Centralized data · Automation · Dashboards · Sample figures">Data terpusat · Otomasi · Dashboard · Angka contoh</span></div>
+
+          <div id="studio-panel-systems" class="studio-mode-panel" role="tabpanel" aria-labelledby="studio-tab-systems" data-studio-panel="systems" aria-hidden="true" inert>
+            <div class="lab-caption">
+              <span lang="en">03 / OPTIMIZE</span>
+              <h3 data-en="Simplify operations. Amplify productivity.">Operasional kompleks. Solusi sederhana.</h3>
+              <p data-en="Achieve more with the same resources.">Selesaikan lebih banyak pekerjaan dengan sumber daya yang sama.</p>
+            </div>
+            <div class="lab-process">
+              <div class="lab-compare" data-show="after">
+                <div class="lab-switch" role="group" aria-label="Bandingkan" data-en-aria="Compare">
+                  <button type="button" data-side="before" aria-pressed="false" data-en="Before">Sebelum</button>
+                  <button type="button" data-side="after" aria-pressed="true" data-en="After">Sesudah</button>
+                </div>
+                <div class="lab-example lab-old">
+                  <b data-en="Before · Separate files">Sebelum · File terpisah</b>
+                  <div class="lab-manual">
+                    <div class="lab-sheets">
+                      <span data-en="Orders.xls">Pesanan.xls</span>
+                      <span data-en="Stock.xls">Stok.xls</span>
+                    </div>
+                    <p data-en="Re-enter data → Confirm via chat → Compile reports by hand">Input ulang → Konfirmasi via chat → Rekap laporan manual</p>
+                  </div>
+                </div>
+                <div class="lab-example lab-new">
+                  <b data-en="After · One system">Sesudah · Satu sistem</b>
+                  <div class="lab-dash">
+                    <div><strong data-en="Orders">Pesanan</strong><small data-en="Demo data">Data simulasi</small></div>
+                    <div class="lab-chart">
+                      <b>128</b>
+                      <svg viewBox="0 0 100 32" aria-hidden="true"><path fill="#e2eaff" d="M0 24L15 12 32 18 48 9 65 14 81 4 100 7V32H0Z"/><path stroke="#4266bd" stroke-width="3" fill="none" d="M0 24L15 12 32 18 48 9 65 14 81 4 100 7"/></svg>
+                    </div>
+                    <ol>
+                      <li data-en="Enter order once">Sekali input pesanan</li>
+                      <li data-en="Auto-update stock">Stok otomatis diperbarui</li>
+                      <li data-en="Auto-send report">Laporan otomatis terkirim</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+              <p class="lab-benefits"><span data-en="Simplicity">Lebih simpel</span> · <span data-en="Automation">Lebih otomatis</span> · <span data-en="Efficiency">Lebih efisien</span></p>
+            </div>
+            <a class="lab-link" href="/services/business-systems/"><span data-en="Explore business systems">Jelajahi sistem bisnis</span><i data-lucide="arrow-right"></i></a>
           </div>
-          <div id="studio-panel-apps" class="studio-mode-panel" role="tabpanel" aria-labelledby="studio-tab-apps" data-studio-panel="apps" hidden>
-            <div class="sample register"><div class="sample-head"><b>☕　Kopi Pagi</b><small>POS　 /　 #0186</small></div><div class="receipt-body">
- <div class="order-row"><span><b>Flat white</b>　× <span data-qty>2</span></span><b data-line>Rp 48.000</b></div>
- <div class="order-row"><span>Croissant　× 1</span><b>Rp 18.000</b></div>
- <div class="order-row total"><strong>Total</strong><strong aria-live="polite" data-total>Rp 66.000</strong></div></div>
- <div class="order-row stepper"><span>Flat white</span><button type="button" data-count="-1" aria-label="Kurangi Flat white" data-en-aria="Remove a flat white">−</button><button type="button" data-count="1" aria-label="Tambah Flat white" data-en-aria="Add a flat white">+</button></div></div>
-            <div class="studio-stage-note"><i data-lucide="check-circle-2"></i><span data-en="Digital products · Customization options · Sample data">Produk digital · Opsi penyesuaian · Data contoh</span></div>
+
+          <div id="studio-panel-apps" class="studio-mode-panel" role="tabpanel" aria-labelledby="studio-tab-apps" data-studio-panel="apps" aria-hidden="true" inert>
+            <div class="lab-caption">
+              <span lang="en">04 / ACCELERATE</span>
+              <h3 data-en="Ready-to-use solutions. Experience the difference.">Solusi siap pakai. Langsung rasakan manfaatnya.</h3>
+            </div>
+            <div class="lab-pos">
+              <div class="lab-menu" role="group" aria-label="Tambah ke keranjang" data-en-aria="Add to cart">
+                <button type="button" data-price="24000">
+                  <svg viewBox="0 0 56 44" aria-hidden="true">
+                    <ellipse cx="26" cy="36" rx="25" ry="6" fill="#acc0dd"/>
+                    <path d="M43 14q17-2 5 11l-6 2" fill="none" stroke="#4973aa" stroke-width="5"/>
+                    <path d="M5 12h41q0 25-21 25T5 12" fill="#658acb"/>
+                    <ellipse cx="25.5" cy="12" rx="19" ry="8" fill="#b66c37" stroke="#fff1da" stroke-width="3"/>
+                    <path fill="#fff1da" d="M26 16q-14-4-8-7 3-1 8 2 5-3 8-2 6 3-8 7"/>
+                  </svg>
+                  <b>Flat White</b><span data-en="IDR&nbsp;24,000">Rp24.000</span>
+                </button>
+                <button type="button" data-price="18000">
+                  <svg viewBox="0 0 56 44" aria-hidden="true">
+                    <ellipse cx="28" cy="36" rx="24" ry="5" fill="#dacaba"/>
+                    <path d="M16 15Q0 16 4 36l16-10h16l16 10q4-20-12-21" fill="#bc652c"/>
+                    <path d="M21 7L10 14l7 17 11-6 11 6 7-17-11-7" fill="#ed993e" stroke="#ad5822" stroke-width="2"/>
+                    <path d="M17 6q11-5 22 0l-6 21H23Z" fill="#ffc461" stroke="#c86c2c" stroke-width="2"/>
+                    <path d="M22 10q6-3 12 0M23 16q5-3 10 0" stroke="#ffedac" stroke-width="3" fill="none"/>
+                  </svg>
+                  <b>Croissant</b><span data-en="IDR&nbsp;18,000">Rp18.000</span>
+                </button>
+                <button type="button" data-price="28000">
+                  <svg viewBox="0 0 56 44" aria-hidden="true">
+                    <ellipse cx="28" cy="39" rx="18" ry="4" fill="#c2cfe0"/>
+                    <path d="M32 20l4-16 8-2" stroke="#4e78a0" stroke-width="3" fill="none"/>
+                    <path d="M13 9h30l-4 30H17Z" fill="#ffdda6" stroke="#889fba" stroke-width="2"/>
+                    <path d="M15 10h26l-2 12q-5-6-11 0t-11 0Z" fill="#99512c"/>
+                    <path d="M19 11l7-2 2 7-7 2zm12 0 7 2-2 7-7-2Z" fill="#ffe5ca" opacity=".78"/>
+                  </svg>
+                  <b>Iced Latte</b><span data-en="IDR&nbsp;28,000">Rp28.000</span>
+                </button>
+                <button type="button" data-price="32000">
+                  <svg viewBox="0 0 56 44" aria-hidden="true">
+                    <ellipse cx="28" cy="37" rx="27" ry="5" fill="#c2cfe0"/>
+                    <path d="M6 19h44v17H6Z" fill="#703929"/><path d="M6 27h44" stroke="#fec494" stroke-width="4"/>
+                    <path d="M6 19L34 6l16 6v7Z" fill="#ac6442"/>
+                    <path d="M6 19h44v5l-7-2-5 5-5-5H6Z" fill="#492724"/>
+                    <circle cx="32" cy="10" r="6" fill="#da4554"/><path d="M32 6l4-5" stroke="#347560" stroke-width="2"/>
+                  </svg>
+                  <b>Chocolate Cake</b><span data-en="IDR&nbsp;32,000">Rp32.000</span>
+                </button>
+              </div>
+              <div class="lab-cart">
+                <div class="lab-bill"><b data-en="Cart">Keranjang</b><button type="button" data-reset-cart data-en="Reset cart">Kosongkan</button></div>
+                <div class="lab-items">
+                  <p data-empty data-en="Your cart is empty. Pick a product to start.">Keranjang kosong. Pilih produk untuk mulai.</p>
+                </div>
+                <div class="lab-bill" role="status" aria-atomic="true"><span>Total (<span data-quantity>0</span>)</span><strong data-total data-en="IDR&nbsp;0">Rp0</strong></div>
+              </div>
+            </div>
+            <a class="lab-link" href="/products/"><span data-en="Explore digital products">Jelajahi produk digital</span><i data-lucide="arrow-right"></i></a>
           </div>
         </div>
-        <div class="studio-lab-footer"><button type="button" class="studio-auto" data-studio-auto aria-pressed="true"><i aria-hidden="true"></i><span data-en="Auto preview">Demo otomatis</span></button><span data-en="Interactive concept · Not a client project">Konsep interaktif · Bukan proyek klien</span><a href="#showcase"><span data-en="More demos">Lihat demo lainnya</span><i data-lucide="arrow-right"></i></a></div>
+        <div class="studio-lab-footer">
+          <button type="button" class="studio-auto" data-studio-auto><span data-en="Pause rotation">Jeda rotasi</span></button>
+          <div>
+            <span data-en="Fictional demos · No real transactions">Demo fiktif · Tanpa transaksi nyata</span>
+            <a href="#showcase"><span data-en="More demos">Lihat demo lainnya</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
       </div>
     </div>
     <div class="studio-shell studio-hero-foot"><span><span data-en="Based in Indonesia">Berbasis di Indonesia</span></span><span><span data-en="Built for businesses worldwide">Untuk bisnis di mana saja</span></span><span><span data-en="Products · Services · Learning">Produk · Layanan · Edukasi</span></span></div>
