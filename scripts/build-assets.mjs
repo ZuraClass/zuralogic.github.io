@@ -32,9 +32,9 @@ const minify = (file, loader, input) => write(file, transformSync(input, {
   loader, target:'es2020', minify:true, charset:'utf8', legalComments:'inline'
 }).code);
 minify('icons.js', 'js', read('scripts/icons.js').replace('/* ICONS */{}', JSON.stringify(subset)));
-minify('home.js', 'js', ['home/studio','previews','header','footer','leads','locale','home/main']
+minify('home.js', 'js', ['header','footer','leads','locale','home/main','home/studio']
   .map(name => read('assets/js/' + name + '.js')).join('\n;\n'));
-minify('home.css', 'css', ['base','tokens','studio','header','footer','leads','aurora','preview']
+minify('home.css', 'css', ['base','tokens','studio','header','footer','leads','aurora','lab']
   .map(name => read('assets/css/zl-' + name + '.css')).join('\n'));
 
 // The resource libraries use 18 distinct Font Awesome glyphs. Embed only those

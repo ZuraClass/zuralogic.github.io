@@ -49,20 +49,21 @@ try {
       await page.keyboard.press('Escape');
       assert(await el('#mobileMenu').isHidden());
     }
-    await click('.retreat-copy button');
-    assert(await el('.retreat-detail').isVisible());
-    await click('.retreat-detail button');
+    assert(await el('.lab-network').isVisible());
     await el('#studio-tab-website').press('ArrowRight');
-    await click('[data-view=old]');
-    assert(await el('.previous').isVisible());
-    await click('[data-view=new]');
+    if (mobile) {
+      await click('#studio-panel-redesign [data-side=before]');
+      assert(await el('#studio-panel-redesign .lab-old').isVisible());
+      await click('#studio-panel-redesign [data-side=after]');
+    }
+    assert(await el('#studio-panel-redesign .lab-new').isVisible());
     await click('#studio-tab-systems');
-    assert(await el('.studio-system-chart').isVisible());
+    assert(await el('.lab-chart').isVisible());
     await click('#studio-tab-apps');
-    await click('[data-count="1"]');
-    assert.equal(await el('[data-total]').innerText(),'Rp 90.000');
-    await click('[data-count="-1"]');
-    assert.equal(await el('[data-total]').innerText(),'Rp 66.000');
+    await click('[data-price="24000"]');
+    assert.equal(await el('[data-total]').innerText(),'Rp24.000');
+    await click('[data-reset-cart]');
+    assert.equal(await el('[data-total]').innerText(),'Rp0');
     await el('#ch-latest').press('ArrowRight');
     assert.equal(await el('#chGrid').getAttribute('aria-labelledby'),'ch-popular');
     await el('#ch-popular').press('End');
