@@ -21,6 +21,7 @@
 .studio-lab-footer{margin-top:12px;color:var(--ag-muted);font-size:11px;text-align:right}
 .studio-lab-footer>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 12px}
 .studio-lab-footer a{display:inline-flex;align-items:center;gap:4px;min-height:26px;color:white;font-weight:600}
+.studio-lab-footer a svg{width:13px;height:13px}
 .studio-lab-footer a:hover{text-decoration:underline}
 .studio-auto{min-height:34px;flex:none;display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #90abd585;border-radius:8px;color:white;font-weight:600}
 .studio-auto::before{content:"";width:7px;height:10px;border-inline:2px solid}
