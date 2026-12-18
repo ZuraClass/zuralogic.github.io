@@ -78,3 +78,12 @@ for (const url of allURLs(read('sitemap.xml'))) {
     throw Error('Missing local fonts or theme in ' + url);
   }
 }
+const discovery = JSON.parse(read('ai-catalog.json'));
+if (!discovery.entries?.some(entry => entry.url === origin + '/sitemap.xml')) {
+  throw Error('Missing sitemap in the resource catalog');
+}
+for (const file of ['index.html','en/index.html']) {
+  if (!read(file).includes('rel="ai-catalog" href="/ai-catalog.json"')) {
+    throw Error('Missing resource catalog link in ' + file);
+  }
+}

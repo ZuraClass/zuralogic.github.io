@@ -1,0 +1,15 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:zuralogic.com:pages",
+      "displayName": "Zuralogic public page directory",
+      "type": "application/xml",
+      "url": "https://zuralogic.com/sitemap.xml",
+      "representativeQueries": [
+        "Di mana daftar halaman publik Zuralogic?",
+        "Find canonical Indonesian and English Zuralogic pages"
+      ]
+    }
+  ]
+}

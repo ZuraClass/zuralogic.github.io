@@ -8,8 +8,8 @@
     return node;
   }
   window.lucide = {
-    createIcons() {
-      for (const el of document.querySelectorAll('i[data-lucide], svg#globalAlertIcon')) {
+    createIcons(root = document) {
+      for (const el of root.querySelectorAll('i[data-lucide], svg#globalAlertIcon')) {
         const name = el.dataset.lucide;
         if (el.classList.contains('lucide-' + name)) continue;
         if (!Object.hasOwn(icons, name)) continue;
