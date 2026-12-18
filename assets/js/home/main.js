@@ -27,8 +27,8 @@ const CONFIG = {
 /* ======================= Helpers ======================= */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-function refreshIcons() {
-  try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons(); } catch (e) { console.warn('Icon library unavailable', e); }
+function refreshIcons(root = document) {
+  try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons(root); } catch (e) { console.warn('Icon library unavailable', e); }
   if (!window.lucide) window.zlFallbackIcons?.();
 }
 const DEV = /[?&]dev=1/.test(location.search);
@@ -161,9 +161,6 @@ function renderDynamic() {
   // marquee
   const items = TECH().map(x => `<span class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-blue-100 text-xs font-bold text-slate-700">${x}</span>`).join('');
   $('#marqueeTrack').innerHTML = items + items;
-
-  // rotating words
-  // Headline is intentionally stable for clarity and accessibility.
 
   // solutions
   $('#solGrid').innerHTML = SOLUTIONS.map((s, i) => `
@@ -309,7 +306,7 @@ function renderWizard() {
           <span><span class="block font-bold text-zura-navy text-sm">${L(o)[0]}</span><span class="block text-xs text-slate-600 mt-0.5">${L(o)[1]}</span></span>
         </button>`).join('')}</div>`;
     nt.textContent = t('Lanjut', 'Next'); next.disabled = !WZ.type;
-    $$('[data-type]', body).forEach(b => b.addEventListener('click', () => { WZ.type = b.dataset.type; renderWizard(); refreshIcons(); }));
+    $$('[data-type]', body).forEach(b => b.addEventListener('click', () => { WZ.type = b.dataset.type; renderWizard(); refreshIcons($('#wzBody')); }));
   } else if (WZ.step === 1) {
     body.innerHTML = `<h4 class="font-bold text-zura-navy mb-1">2. ${t('Fitur apa yang kamu perlukan?', 'Which features do you need?')}</h4><p class="text-xs text-slate-600 mb-3">${t('Boleh pilih lebih dari satu, atau lewati.', 'Pick several, or skip.')}</p>
       <div class="grid sm:grid-cols-2 gap-3">${W_FEATS.map(o => `
@@ -317,7 +314,7 @@ function renderWizard() {
           <span class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 grid place-items-center shrink-0"><i data-lucide="${o.icon}" class="w-4 h-4"></i></span><span class="font-bold text-sm text-zura-navy">${L(o)}</span>
         </button>`).join('')}</div>`;
     nt.textContent = t('Lanjut', 'Next'); next.disabled = false;
-    $$('[data-feat]', body).forEach(b => b.addEventListener('click', () => { const k = b.dataset.feat; WZ.features.has(k) ? WZ.features.delete(k) : WZ.features.add(k); renderWizard(); refreshIcons(); }));
+    $$('[data-feat]', body).forEach(b => b.addEventListener('click', () => { const k = b.dataset.feat; WZ.features.has(k) ? WZ.features.delete(k) : WZ.features.add(k); renderWizard(); refreshIcons($('#wzBody')); }));
   } else if (WZ.step === 2) {
     body.innerHTML = `<h4 class="font-bold text-zura-navy mb-3">3. ${t('Berapa orang yang akan memakainya?', 'How many people will use it?')}</h4>
       <div class="grid sm:grid-cols-3 gap-3">${W_SCALES.map(o => `
@@ -325,7 +322,7 @@ function renderWizard() {
           <span class="block font-bold text-zura-navy">${L(o)[0]}</span><span class="block text-xs text-slate-600 mt-0.5">${L(o)[1]}</span>
         </button>`).join('')}</div>`;
     nt.textContent = t('Lihat hasil', 'See result'); next.disabled = !WZ.scale;
-    $$('[data-scale]', body).forEach(b => b.addEventListener('click', () => { WZ.scale = b.dataset.scale; renderWizard(); refreshIcons(); }));
+    $$('[data-scale]', body).forEach(b => b.addEventListener('click', () => { WZ.scale = b.dataset.scale; renderWizard(); refreshIcons($('#wzBody')); }));
   } else {
     const r = wizardResult();
     body.innerHTML = `
@@ -348,13 +345,13 @@ function renderWizard() {
       </div>`;
     next.style.visibility = 'hidden';
     $('#wzSend').addEventListener('click', () => { track('wizard_complete', { type: WZ.type, level: r.level }); sendMessage(wizardBrief()); });
-    $('#wzReset').addEventListener('click', () => { WZ.step = 0; WZ.type = null; WZ.features.clear(); WZ.scale = null; renderWizard(); refreshIcons(); });
+    $('#wzReset').addEventListener('click', () => { WZ.step = 0; WZ.type = null; WZ.features.clear(); WZ.scale = null; renderWizard(); refreshIcons($('#wzBody')); });
     return;
   }
   next.style.visibility = 'visible';
 }
-$('#wzNext').addEventListener('click', () => { if (WZ.step < 3) { WZ.step++; renderWizard(); refreshIcons(); } });
-$('#wzBack').addEventListener('click', () => { if (WZ.step > 0) { WZ.step--; renderWizard(); refreshIcons(); } });
+$('#wzNext').addEventListener('click', () => { if (WZ.step < 3) { WZ.step++; renderWizard(); refreshIcons($('#wzBody')); } });
+$('#wzBack').addEventListener('click', () => { if (WZ.step > 0) { WZ.step--; renderWizard(); refreshIcons($('#wzBody')); } });
 
 /* ======================= Skill tabs ======================= */
 function setSkill(i) {
@@ -498,7 +495,7 @@ function renderChannel() {
       chTab === 'popular' ? t('Video terpopuler', 'Popular videos') : t('Video terbaru', 'Latest videos');
     g.innerHTML = `<a class="col-span-full rounded-2xl bg-white p-6 text-center font-bold text-blue-700" href="${href}" target="_blank" rel="noopener">${label} · YouTube ↗</a>`;
   }
-  if (document.readyState === "complete" || CH) refreshIcons();
+  if (document.readyState === "complete" || CH) refreshIcons($('#channel'));
 }
 const channelTabs = $$('.ch-tab');
 channelTabs.forEach((tab, i) => {
@@ -567,7 +564,7 @@ async function loadHomeProducts() {
         </div>
       </a>`).join('');
     $('#products').style.display = '';
-    refreshIcons();
+    refreshIcons($('#products'));
   } catch (e) { if (DEV) console.warn('products.json belum tersedia:', e.message); }
 }
 
@@ -689,6 +686,19 @@ function initHeroDemo() {
   },6800);
 }
 
+// One-shot initialization for offscreen content. Direct links and keyboard
+// navigation also bring sections into the observer's margin.
+function whenNear(section, run) {
+  if (!section || !('IntersectionObserver' in window)) return run();
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      run();
+    }
+  }, {rootMargin:'600px'});
+  observer.observe(section);
+}
+
 /* ======================= Init ======================= */
 window.addEventListener('DOMContentLoaded', () => {
   $('#yr').textContent = new Date().getFullYear();
@@ -699,19 +709,21 @@ window.addEventListener('DOMContentLoaded', () => {
   if(leadType){$('#cfType').value=leadType;updateLeadHint();}
   restoreLocaleDraft();
   if(leadType && location.hash === "#contact") requestAnimationFrame(() => $("#contact").scrollIntoView({behavior:"auto",block:"start"}));
-  initHeroDemo();
-  // Render a working channel link immediately and hydrate near the viewport.
-  if ('IntersectionObserver' in window) {
-    const videos = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { videos.disconnect(); loadChannel(); }
-    }, {rootMargin:'600px'});
-    videos.observe($('#channel'));
-  } else loadChannel();
+  whenNear($('#showcase'), initHeroDemo);
+  whenNear($('#channel'), loadChannel);
   loadHomeProducts();
   activatePath('shop', false);
   const hash = location.hash, intent = new URLSearchParams(location.search).get('intent');
   if (intent === 'build' || hash === '#build') activatePath('build', false); else if (hash === '#learn' || intent === 'learn') activatePath('learn', false);
-  refreshIcons();
+  // Prioritize visible controls. Don't construct hundreds of SVG nodes during startup.
+  refreshIcons($('#hero'));
+  refreshIcons($('#nav'));
+  for (const section of $$('#main > section:not(#hero)')) {
+    if (section.querySelector('i[data-lucide]')) whenNear(section, () => refreshIcons(section));
+  }
+  for (const el of $$('body > :not(main,header,script)')) {
+    if (el.querySelector('i[data-lucide]')) refreshIcons(el);
+  }
   observeReveals();
   onScroll();
 });
