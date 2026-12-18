@@ -1,0 +1,1274 @@
+[
+  {
+    "version": "V1.1.1",
+    "sha": "23a5dc5",
+    "platform": "mobile",
+    "run": 1,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 87,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 2233.1342,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 2233.1342,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 381,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 768820,
+        "unit": "byte"
+      }
+    },
+    "requests": 17,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 103044
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 61503
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 53610
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188869
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/assets/lab/villa.svg",
+        "bytes": 3990
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 0
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.1",
+    "sha": "23a5dc5",
+    "platform": "mobile",
+    "run": 2,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 90,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 1952.9210000000003,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 1952.9210000000003,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 333,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 768821,
+        "unit": "byte"
+      }
+    },
+    "requests": 17,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 103044
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 61503
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 53610
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188870
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/assets/lab/villa.svg",
+        "bytes": 3990
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 0
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.1",
+    "sha": "23a5dc5",
+    "platform": "mobile",
+    "run": 3,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 1954.5456,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 1954.5456,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 180,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.0002735867686562726,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 769618,
+        "unit": "byte"
+      }
+    },
+    "requests": 17,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 103044
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 61503
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 53610
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 189099
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/assets/lab/villa.svg",
+        "bytes": 3990
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 568
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.1",
+    "sha": "23a5dc5",
+    "platform": "desktop",
+    "run": 1,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 454.3237,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 454.3237,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 10.5,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.0005042131473836046,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 769383,
+        "unit": "byte"
+      }
+    },
+    "requests": 17,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 103044
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 61503
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 53610
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188864
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/assets/lab/villa.svg",
+        "bytes": 3990
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 568
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.1",
+    "sha": "23a5dc5",
+    "platform": "desktop",
+    "run": 2,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 457.5160000000001,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 457.5160000000001,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 2.5,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.0005042131473836046,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 769389,
+        "unit": "byte"
+      }
+    },
+    "requests": 17,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 103044
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 61503
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 53610
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188870
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/assets/lab/villa.svg",
+        "bytes": 3990
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 568
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.1",
+    "sha": "23a5dc5",
+    "platform": "desktop",
+    "run": 3,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 452.0781316926866,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 452.0781316926866,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 3,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.01725312639621224,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 768821,
+        "unit": "byte"
+      }
+    },
+    "requests": 17,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 103044
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 61503
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 53610
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188870
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/assets/lab/villa.svg",
+        "bytes": 3990
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 0
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.2",
+    "sha": "7e37e2f",
+    "platform": "mobile",
+    "run": 1,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 90,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 2104.7025000000003,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 2104.7025000000003,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 333,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 776437,
+        "unit": "byte"
+      }
+    },
+    "requests": 16,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 111513
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 63021
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 55229
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188870
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 0
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.2",
+    "sha": "7e37e2f",
+    "platform": "mobile",
+    "run": 2,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 2105.9872,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 2105.9872,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 212,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.0002864872410672721,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 777005,
+        "unit": "byte"
+      }
+    },
+    "requests": 16,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 111513
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 63021
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 55229
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188870
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 568
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.2",
+    "sha": "7e37e2f",
+    "platform": "mobile",
+    "run": 3,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 86,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 2172.1054999999997,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 2172.1054999999997,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 417.79162499999984,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 776437,
+        "unit": "byte"
+      }
+    },
+    "requests": 16,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 111513
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 63021
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 55229
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188870
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 0
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.2",
+    "sha": "7e37e2f",
+    "platform": "desktop",
+    "run": 1,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 456.61249999999995,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 456.61249999999995,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 26.000000000000227,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.0006859009312707669,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 777004,
+        "unit": "byte"
+      }
+    },
+    "requests": 16,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 111513
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 63021
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 55229
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188869
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 568
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.2",
+    "sha": "7e37e2f",
+    "platform": "desktop",
+    "run": 2,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 455.2468,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 455.2468,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 1.5000000000001137,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.0006859009312707669,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 776437,
+        "unit": "byte"
+      }
+    },
+    "requests": 16,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 111513
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 63021
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 55229
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188870
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 0
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "version": "V1.1.2",
+    "sha": "7e37e2f",
+    "platform": "desktop",
+    "run": 3,
+    "lighthouse": "13.9.0",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 454.33619999999996,
+        "unit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "value": 454.33619999999996,
+        "unit": "millisecond"
+      },
+      "total-blocking-time": {
+        "value": 65.38320000000022,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.0006859009312707669,
+        "unit": "unitless"
+      },
+      "total-byte-weight": {
+        "value": 776437,
+        "unit": "byte"
+      }
+    },
+    "requests": 16,
+    "resources": [
+      {
+        "file": "/",
+        "bytes": 111513
+      },
+      {
+        "file": "/assets/dist/utilities.css",
+        "bytes": 51768
+      },
+      {
+        "file": "/assets/dist/inter.woff2",
+        "bytes": 48558
+      },
+      {
+        "file": "/assets/dist/sora.woff2",
+        "bytes": 33842
+      },
+      {
+        "file": "/assets/css/fonts.css",
+        "bytes": 558
+      },
+      {
+        "file": "/assets/dist/icons.js",
+        "bytes": 61078
+      },
+      {
+        "file": "/assets/dist/home.js",
+        "bytes": 63021
+      },
+      {
+        "file": "/assets/dist/home.css",
+        "bytes": 55229
+      },
+      {
+        "file": "/contents/imgheader.png",
+        "bytes": 27512
+      },
+      {
+        "file": "www.googletagmanager.com/gtm.js",
+        "bytes": 188870
+      },
+      {
+        "file": "/assets/aurora/waves.svg",
+        "bytes": 1672
+      },
+      {
+        "file": "/data/products.json",
+        "bytes": 24142
+      },
+      {
+        "file": "/assets/thumbs/n2u4pof5-card.webp",
+        "bytes": 44160
+      },
+      {
+        "file": "/assets/thumbs/luwd0i23-card.webp",
+        "bytes": 50274
+      },
+      {
+        "file": "www.google-analytics.com/g/collect",
+        "bytes": 0
+      },
+      {
+        "file": "/contents/favicon.png",
+        "bytes": 14240
+      }
+    ],
+    "warnings": []
+  }
+]
