@@ -1,0 +1,87 @@
+/* Loaded only by the Website Development hero. */
+.nala{container-type:inline-size}
+.nala .demo-panel{gap:10px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.nala .demo-heading{font-size:clamp(17px,5cqi,21px);min-height:2.4em;text-wrap:balance;display:grid;align-content:center}
+.nala .demo-caption{min-height:3.3em;line-height:1.55}
+.nala .sample{height:376px;background:#f8f2df;color:#153932;--forest:#113931;--paper:#fff5da;--scene:url(/assets/lab/villa.svg)}
+.nala .sample :is(button,input,select){border-radius:20px;background:var(--forest);color:white;min-height:38px;padding:7px 12px}
+.nala .sample button:hover{background:#296152}
+.nala :is(button,input,select,[tabindex]):focus-visible{outline:3px solid #ffbe49;outline-offset:-3px;box-shadow:0 0 0 2px #11283b}
+.nala .sample p{margin:6px 0;color:inherit;font:inherit}
+.nala .sample strong{display:block;font:normal 24px/1.08 Georgia,serif;letter-spacing:-.03em}
+.nala-home,.nala-story,.nala-inquiry{flex:none;height:100%;overflow:auto}
+.nala-home{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:0 16px 24px;color:white;background:#163d36}
+.nala-home .retreat-scene{animation:none}
+.nala-nav,.nala-menu,.nala-dock{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.nala-nav{min-height:54px;font-size:11px;border-bottom:1px solid #ffffff63}
+.nala-nav b{font-family:Georgia,serif;font-size:16px}
+.nala-nav span{margin-left:auto}
+.nala .nala-nav button,.nala .nala-dock [data-scroll],.nala [data-close]{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
+.nala .nala-nav button:hover,.nala .nala-dock [data-scroll]:hover,.nala [data-close]:hover{background:#78979040}
+.nala .retreat-copy strong{font-size:clamp(36px,10cqi,50px);margin:8px 0 18px}
+.nala .retreat-copy button{background:var(--paper);color:var(--forest);padding-inline:20px}
+.nala .retreat-copy button:hover{background:white}
+.nala-story .nala-nav{padding-inline:14px;background:var(--forest);color:white}
+.nala-garden{height:112px;background:var(--scene) 80% 60%/cover}
+.nala-text{padding:16px}
+.nala-text b{display:block;margin-top:16px;border-top:1px solid #adc2af;padding-top:12px}
+.nala-offer .nala-scroll{min-height:0;flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#678677 #f8f2df}
+.nala-banner{background:#ffcd85;color:#392514;text-align:center;padding:10px 4px;font-weight:800}
+.nala-sunrise{background:linear-gradient(#63220d18,#102926ed),var(--scene) 70% center/cover;min-height:216px;display:flex;flex-direction:column;justify-content:end;align-items:center;text-align:center;color:white;padding:18px;gap:8px}
+.nala .nala-sunrise strong{font-size:clamp(27px,8cqi,37px);text-wrap:balance;max-width:17ch}
+.nala-dock{flex:none;padding:6px 8px;margin:6px;background:#fffdf5;border-radius:24px;box-shadow:0 3px 14px #102e3326}
+.nala .nala-dock button{font-size:11px}
+.nala-inquiry{padding:16px;display:grid;gap:8px;align-content:start}
+.nala-inquiry label{display:grid;grid-template-columns:1fr minmax(0,60%);align-items:center;gap:4px}
+.nala .nala-inquiry :is(input,select){background:#fff;color:inherit;font:inherit;width:100%;min-width:0;border:1px solid #657e76;padding:5px}
+.nala-inquiry output:empty{display:none}
+
+/* A landscape laptop above two portrait devices. Frames never intersect. */
+.nala .nala-devices{display:grid;grid-template-columns:minmax(0,192px) minmax(96px,112px);grid-template-rows:140px 186px;justify-content:center;align-content:center;gap:20px 14px;padding:10px;background:radial-gradient(ellipse at top,#436967,#101e32 80%);color:var(--forest)}
+.nala-devices>div{position:relative;border:5px solid #101b22;border-radius:12px;background:var(--paper);box-shadow:0 0 0 1px #aabbb9,0 6px 14px #0003;font-size:10px;display:flex;flex-direction:column;min-width:0}
+.nala-devices .nala-menu{min-height:27px;padding:0 7px;font-size:9px;white-space:nowrap}
+.nala-devices .nala-laptop{grid-column:1/-1;margin-inline:6px;border-radius:8px 8px 3px 3px}
+.nala-laptop::after{content:"";position:absolute;bottom:-10px;left:-5%;width:110%;height:6px;background:linear-gradient(#eff4f7,#90a0ac);border-radius:0 0 9px 9px}
+.nala-wide,.nala-photo{background:var(--scene) center/cover;flex:1}
+.nala-laptop .nala-wide{display:flex;align-items:center;background-position:right center;background-size:cover;background-repeat:no-repeat}
+.nala-laptop .nala-wide>div{background:var(--forest);height:100%;width:43%;color:white;padding:7px 8px}
+.nala .nala-wide strong,.nala .nala-mobile strong{font-size:16px;max-width:10ch;margin:4px 0}
+.nala .nala-wide small{font-size:8px}
+.nala-laptop .nala-wide span,.nala-tablet>span{display:inline-block;background:var(--paper);color:var(--forest);padding:3px 6px;border-radius:14px;font-size:9px}
+.nala-tablet .nala-wide{display:flex;align-items:end;padding:8px;background:linear-gradient(transparent,#031f1ee6),var(--scene) center/cover;color:white}
+.nala-tablet>span{margin:5px auto;background:var(--forest);color:white}
+.nala .nala-mobile strong{font-size:14px;margin:4px auto;text-align:center}
+.nala .nala-mobile button{font-size:10px;padding:4px;min-height:34px;margin:0 3px 4px}
+.nala .nala-mobile .nala-menu{padding-right:0;gap:1px}
+.nala .nala-mobile [data-mobile]{display:grid;place-items:center;width:32px;margin:0;background:transparent}
+.nala-mobile i{width:14px;height:2px;background:var(--forest);box-shadow:0 4px var(--forest),0 -4px var(--forest)}
+#nala-links{position:absolute;inset:34px 0 0;background:var(--paper);display:grid;align-content:center}
+@container (max-width:360px){
+  .nala .demo-caption{min-height:4.65em}
+  .nala .lab-tabs button{font-size:11px;padding:4px 1px}
+  .nala-home{padding-inline:10px}
+  .nala .nala-nav button{font-size:11px}
+  .nala .nala-dock button{padding-inline:6px;font-size:11px}
+  .nala .nala-dock{gap:2px;margin:4px;padding-inline:4px}
+  .nala .nala-nav{gap:4px}
+  .nala .nala-nav button{padding-inline:2px}
+  .nala .nala-tablet .nala-menu{gap:2px}
+  .nala .nala-nav b{font-size:12px}
+  .nala-devices .nala-menu{font-size:8px;padding-inline:4px}
+  .nala .nala-wide strong{font-size:14px}
+  .nala .nala-laptop .nala-wide>div{width:49%}
+  .nala .nala-laptop .nala-wide span{padding-inline:3px}
+  .nala .nala-laptop .nala-wide>div{padding:6px 4px}
+  .nala .nala-devices{column-gap:9px;grid-template-columns:minmax(0,1fr) 98px}
+  .nala .nala-mobile button{font-size:10px;padding-inline:1px}
+  .nala .nala-inquiry{padding:12px}
+  .nala-garden{height:75px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .nala-home,.nala-story,.nala-inquiry,.nala-devices>div{animation:nala-enter .42s ease-out both}
+  .nala-devices>.nala-tablet{animation-delay:.55s}
+  .nala-devices>.nala-mobile{animation-delay:1.1s}
+  .nala[data-paused] .nala-devices>div{animation-play-state:paused}
+  .nala-devices>div:focus-within{opacity:1!important;transform:none!important}
+}
+@keyframes nala-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
