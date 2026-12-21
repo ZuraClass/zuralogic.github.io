@@ -1,0 +1,629 @@
+<!doctype html><html lang="id" data-locale="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NALA · V1.1.4</title><style>/* Service pages: Studio V1, independent of the homepage and Tailwind runtime. */
+:root{--ink:#101e36;--night:#09152a;--blue:#2a46cc;--electric:#9db8ff;--paper:#f7f8fb;--line:#dce3ee;--muted:#506079;--pad:clamp(18px,4vw,48px);--space:clamp(48px,7vw,88px);--width:1240px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.2;letter-spacing:-.035em}h1{font-size:clamp(38px,5vw,65px)}h2{font-size:clamp(28px,3.4vw,44px)}h3{font-size:21px}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #6499ff;outline-offset:4px}[hidden]{display:none!important}.shell{max-width:var(--width);margin:auto;padding-inline:var(--pad)}.skip{position:absolute;left:8px;top:-100px;background:white;color:var(--ink);padding:10px;z-index:100}.skip:focus{top:8px}.header{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid var(--line)}.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:12px}.brand img{width:clamp(108px,14vw,160px);height:auto}.nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600}.nav a:hover,.footer a:hover{color:var(--blue);text-decoration:underline}.header-actions{display:flex;align-items:center;gap:8px}.lang{min-height:44px;min-width:48px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:white;font-weight:700}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 19px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid transparent;text-align:center}.btn-dark{background:var(--night);color:white}.btn-primary{background:var(--electric);color:var(--night)}.btn-outline{border-color:#647897;color:white}.btn-light{border-color:var(--line);background:white;color:var(--blue)}.btn:hover{filter:brightness(.94)}.crumb{font-size:13px;color:#b8c9e4;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:8px}.crumb a{text-decoration:underline;text-underline-offset:3px}.hero{background:var(--night);color:white;padding:clamp(40px,6vw,76px) 0 var(--space)}.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(26px,5vw,64px);align-items:center}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}.hero .eyebrow,.cta .eyebrow{color:var(--electric)}.hero h1 em{color:var(--electric);font-style:normal}.hero p{margin-top:20px;color:#c0cce0;max-width:64ch;font-size:17px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.hero .micro{font-size:12px;color:#a9b9d0;margin-top:16px}.lab{background:#14243e;border:1px solid #304565;padding:clamp(14px,2vw,24px);border-radius:20px;min-width:0;box-shadow:0 20px 50px #0003}.lab h2{font-size:21px;margin:0 0 16px}.lab-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}.lab-tabs button{min-height:48px;border:1px solid #405779;color:#c8d5ea;border-radius:8px;background:#0c1b31;font-size:12px;padding:7px;overflow-wrap:anywhere}.lab-tabs button[aria-pressed=true]{background:#2c4770;color:white;border-color:#91b7ff}.demo-panel{background:#0b192d;border-radius:12px;padding:16px;min-height:245px;display:grid;gap:14px;animation:appear .3s ease both}.demo-label{font-size:10px;letter-spacing:.1em;color:#a7c1ff;font-weight:700}.demo-heading{font-family:Sora,Inter,sans-serif;font-size:22px;font-weight:700;line-height:1.2}.lab-note{font-size:12px;color:#b9cce8;margin-top:12px}.demo-caption{font-size:13px;color:#c1d1e8}@keyframes appear{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}.section{padding-block:var(--space)}.section+.section{border-top:1px solid var(--line)}.intro{max-width:760px;margin-bottom:28px}.intro p{color:var(--muted);margin-top:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:17px;background:white;min-width:0}.card p{color:var(--muted);font-size:15px;margin-top:10px}.card-index{color:var(--blue);font-weight:700;font-size:12px;display:block;margin-bottom:14px}.card a{display:inline-flex;min-height:44px;align-items:center;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:12px}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.deliver{background:#eaf0ff;border:1px solid #d6e1fa;border-radius:20px;padding:clamp(24px,4vw,40px)}.checklist{margin:16px 0 0;padding-left:22px;display:grid;gap:10px}.checklist li::marker{color:var(--blue)}.faq{display:grid;gap:12px}.faq details{background:white;border:1px solid var(--line);border-radius:12px;padding:16px 20px}.faq summary{font-weight:700;cursor:pointer}.faq p{margin-top:12px;color:var(--muted)}.cta{background:var(--night);color:white;padding:clamp(28px,5vw,54px);border-radius:20px}.cta p{color:#c0cce0;max-width:70ch;margin-top:14px}.footer{border-top:1px solid var(--line);background:white;padding:36px 0}.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:26px}.footer img{width:145px;height:auto}.footer p,.footer a{font-size:14px;color:var(--muted)}.footer h2{font-size:15px;margin-bottom:10px}.footer a{display:block;padding:4px 0}.footer .brand{display:inline-block}.footer p{margin-top:12px}.footer-bottom{border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.lab{max-width:700px;width:100%}.header-inner{flex-wrap:wrap;gap:8px 14px}.nav{order:3;width:100%;gap:16px;overflow-wrap:anywhere;font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}html{scroll-padding-top:132px}}
+@media(max-width:600px){.header{position:relative}.header-inner{min-height:64px}.header-actions .btn{padding:10px 12px;min-height:44px}.hero h1{font-size:clamp(34px,9vw,45px)}.hero p{font-size:16px}.actions{display:grid;grid-template-columns:1fr}.grid,.grid.two,.steps{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.lab-tabs button{font-size:11px}.demo-panel{padding:12px}html{scroll-padding-top:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.demo-panel{animation:none}}
+
+/* Compact service spacing and four visual entry cards. */
+:root{--space:clamp(34px,5vw,62px)}
+html{scroll-padding-top:84px}
+.hero{padding:clamp(26px,3.6vw,44px) 0 clamp(36px,5vw,64px)}
+.hero-grid{gap:clamp(22px,3.5vw,44px)}
+.crumb{margin-bottom:18px}
+.hero h1{font-size:clamp(36px,4.4vw,58px)}
+.hero p{margin-top:14px}
+.actions{margin-top:20px;gap:10px}
+.hero .micro{margin-top:12px}
+.intro{margin-bottom:20px}
+.card{padding:clamp(18px,2.3vw,26px)}
+.card-index{margin-bottom:10px}
+.lab{padding:clamp(14px,2vw,22px)}
+.service-hub-lab h2{margin-bottom:14px;font-size:clamp(18px,2vw,22px)}
+.hub-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hub-card{display:flex;flex-direction:column;gap:7px;min-width:0;min-height:132px;padding:14px;background:#0c1b31;color:#fff;border:1px solid #3b5070;border-radius:11px;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+.hub-card:hover{background:#223d62;border-color:#91b7ff;transform:translateY(-2px)}
+.hub-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.hub-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#263f64;color:#b4caff}
+.hub-icon svg{width:19px;height:19px}
+.hub-arrow{color:#a9c2ff;font-size:16px;line-height:1}
+.hub-card h3{font-size:15px;line-height:1.35;letter-spacing:-.015em;overflow-wrap:break-word}
+.hub-description{font-size:12px;line-height:1.4;color:#bdcbe2}
+@media(max-width:900px){.hero-grid{gap:24px}.hero h1{font-size:clamp(34px,6vw,48px)}}
+@media(max-width:600px){html{scroll-padding-top:72px}.hero{padding-block:26px 36px}.hero h1{font-size:clamp(32px,8vw,42px)}.section{padding-block:36px}.hub-card{padding:11px;min-height:126px}.hub-card h3{font-size:14px}.hub-description{font-size:11px}.hub-card-grid{gap:8px}.lab{padding:12px}}
+@media(max-width:340px){.hub-card h3{font-size:13px}.hub-card{padding:9px}}
+@media(prefers-reduced-motion:reduce){.hub-card{transition:none}.hub-card:hover{transform:none}}
+
+/* Local, interactive concept sites. No external embeds or client data. */
+.sample,.comparison,.hub-preview{container-type:inline-size;min-width:0}
+.sample,.hub-preview{position:relative;overflow:hidden;border-radius:10px;background:#f5f8ff;color:#102445;font:500 13px/1.45 Inter,sans-serif}
+.sample{display:flex;flex-direction:column;min-height:218px}
+.sample [hidden],.comparison [hidden],.demo-panel[hidden]{display:none!important}
+.sample button,.compare-controls button{font:700 12px/1.35 Inter,sans-serif;color:white;cursor:pointer;background:#244aae;min-height:38px;border:0;border-radius:8px;padding:8px 14px}
+.sample button:hover{background:#15368c}
+.sample button:focus-visible,.comparison button:focus-visible{outline:3px solid #ffb336;outline-offset:2px;box-shadow:0 0 0 5px #09234a}
+.sample small{font:700 10px/1.4 Inter,sans-serif;letter-spacing:.09em}
+.retreat{isolation:isolate;justify-content:space-between;background:#102e33;color:#fffaf0;padding:16px;min-height:242px}
+.retreat-scene,.hub-villa{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20760%20430%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2385b0bd%22%2F%3E%3Cstop%20offset%3D%22.59%22%20stop-color%3D%22%23fcd8a1%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ed996a%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22water%22%20x2%3D%22.1%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23559698%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23184555%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22pane%22%20x2%3D%22.85%22%20y2%3D%22.45%22%3E%3Cstop%20stop-color%3D%22%2399542c%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23ffd797%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffc67c%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cpattern%20id%3D%22wood%22%20width%3D%227%22%20height%3D%2210%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20fill%3D%22%239f6841%22%20d%3D%22M0%200h5v10H0z%22%2F%3E%3C%2Fpattern%3E%0A%20%20%20%20%3Cpattern%20id%3D%22glass%22%20width%3D%2248%22%20height%3D%22130%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20fill%3D%22%23392e23%22%20d%3D%22M0%200h4v130H0z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20opacity%3D%22.19%22%20d%3D%22M6%200h14v130H6z%22%2F%3E%3C%2Fpattern%3E%0A%20%20%20%20%3Cg%20id%3D%22pine%22%20fill%3D%22currentColor%22%3E%3Cpath%20d%3D%22M0%200l-14%2048%206-1-14%2037%209-3-16%2029%2022-6-19%2022%2023-3v25h6v-26l21%203-17-22%2023%206-18-29%209%204L8%2045l6%203Z%22%2F%3E%3C%2Fg%3E%0A%20%20%20%20%3Cg%20id%3D%22grove%22%3E%3Cuse%20href%3D%22%23pine%22%20transform%3D%22translate(0%2064)%20scale(.62)%22%2F%3E%3Cuse%20href%3D%22%23pine%22%20x%3D%2226%22%2F%3E%3Cuse%20href%3D%22%23pine%22%20transform%3D%22translate(50%2032)%20scale(.79)%22%2F%3E%3Cuse%20href%3D%22%23pine%22%20x%3D%2282%22%20y%3D%2214%22%2F%3E%3Cuse%20href%3D%22%23pine%22%20transform%3D%22translate(108%2052)%20scale(.7)%22%2F%3E%3C%2Fg%3E%0A%20%20%20%20%3Cg%20id%3D%22lodge%22%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%2349382a%22%20d%3D%22M358%20215h327v96H358z%22%2F%3E%3Cpath%20fill%3D%22url(%23wood)%22%20d%3D%22M366%20222h300v89H366z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url(%23pane)%22%20d%3D%22M420%20226h194v82H420z%22%2F%3E%3Cpath%20fill%3D%22%23814d32%22%20d%3D%22M516%20238h68v70h-68z%22%2F%3E%3Cpath%20fill%3D%22%23492d23%22%20d%3D%22M532%20286h39v22h-39z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23ffbf6a%22%20d%3D%22M537%20306l7-13%205%206%208-5%207%2012z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23513927%22%20d%3D%22M429%20282h65v15h-65zM438%20296h3v12h-3zM484%20296h3v12h-3z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23ffe4a3%22%20d%3D%22M451%20226h2v26h-2zm-13%2033%2010-10h9l10%2010z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url(%23glass)%22%20d%3D%22M420%20226h194v82H420z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23302a22%22%20d%3D%22M330%20204h378l-29%2022H362z%22%2F%3E%3Cpath%20fill%3D%22%23f4d4a2%22%20d%3D%22M330%20199h378v9H330z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23533324%22%20d%3D%22M474%20204v-81h152v81z%22%2F%3E%3Cpath%20fill%3D%22url(%23wood)%22%20d%3D%22M474%20204v-81h152v81z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23345053%22%20d%3D%22M484%20142h97v56h-97z%22%2F%3E%3Cpath%20fill%3D%22%2366807a%22%20d%3D%22M484%20142h97v8l-97%2038z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20stroke%3D%22%231e2624%22%20stroke-width%3D%224%22%20d%3D%22M516%20142v56m32-56v56%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23352922%22%20d%3D%22M442%20115l222-37-28%2047-167%2024z%22%2F%3E%3Cpath%20fill%3D%22%23f4d8ac%22%20d%3D%22M442%20109l222-37v11l-222%2036z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23272922%22%20d%3D%22M349%20211h6v101h-6zm340%200h6v101h-6zm-200%200h6v101h-6z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23dbb782%22%20d%3D%22M312%20308h412v7H312z%22%2F%3E%3Cpath%20fill%3D%22%23362b25%22%20d%3D%22M296%20315h437v7H296z%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20fill%3D%22url(%23sky)%22%20d%3D%22M0%200h760v430H0z%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22397%22%20cy%3D%22130%22%20r%3D%2249%22%20fill%3D%22%23ffecba%22%20opacity%3D%22.92%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23899998%22%20d%3D%22M0%20205L136%2083l72%2031%2028-10%2094%2059%2060%2012%2026%2019%20135-39%20147-63%2062%2016v220H0Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23557879%22%20d%3D%22M0%20215L180%20128l67%2038%2047%205%20105%2067%2059%2010%20245-124%2057-9v217H0Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23335659%22%20d%3D%22M0%20170l250%2044%20119%2061%20250-75%20141-31v168H0z%22%2F%3E%0A%20%20%3Cg%20color%3D%22%23294b4c%22%3E%3Cuse%20href%3D%22%23grove%22%20x%3D%22151%22%20y%3D%22161%22%2F%3E%3Cuse%20href%3D%22%23grove%22%20x%3D%22245%22%20y%3D%22178%22%2F%3E%3Cuse%20href%3D%22%23grove%22%20x%3D%22631%22%20y%3D%22126%22%2F%3E%3C%2Fg%3E%0A%20%20%3Cpath%20fill%3D%22url(%23water)%22%20d%3D%22M0%20321h760v109H0z%22%2F%3E%0A%20%20%3Cuse%20href%3D%22%23lodge%22%2F%3E%3Cuse%20href%3D%22%23lodge%22%20opacity%3D%22.31%22%20transform%3D%22translate(0%20553)%20scale(1%20-.72)%22%2F%3E%0A%20%20%3Cpath%20stroke%3D%22%23f8e8cc%22%20stroke-width%3D%222%22%20opacity%3D%22.45%22%20d%3D%22M244%20332h188m-80%2013h182m27%205h70m-139%2010h76m-48%2024h94m-79%2012h20m-230-21h128m-206%2032h129%22%2F%3E%0A%20%20%3Cg%20color%3D%22%23102e33%22%3E%3Cuse%20href%3D%22%23grove%22%20transform%3D%22translate(624%2036)%20scale(1.8%202)%22%2F%3E%3Cuse%20href%3D%22%23pine%22%20transform%3D%22translate(700%20-38)%20scale(2.6)%22%2F%3E%3Cuse%20href%3D%22%23grove%22%20transform%3D%22translate(55%20-20)%20scale(2.8)%22%2F%3E%3C%2Fg%3E%0A%20%20%3Cpath%20fill%3D%22%230d282c%22%20d%3D%22M0%20276l215%2029%2047%2027%2063%2015-100%2021-55%2062H0zm760-12-58%2030-60%2037-44%205%2069%2018%2039%2033-42%2043h96z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2335464a%22%20stroke-width%3D%223%22%20d%3D%22M259%2060q9%200%2014%207%204-10%2012-11m10%2022q7%200%2011%206%203-7%208-8%22%2F%3E%0A%3C%2Fsvg%3E%0A") center/cover}
+.retreat-scene{z-index:-1}
+.retreat-scene::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071e21eb,rgba(4,28,29,.74) 33%,#11242200 76%),linear-gradient(#061b2075,transparent 45%)}
+.retreat-nav,.furniture-nav,.sample-head,.order-row,.workspace li,.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.retreat-nav,.furniture-nav{font-size:10px;letter-spacing:.06em}
+.retreat-nav{padding-bottom:10px;border-bottom:1px solid #ffffff63}
+.retreat-nav b{font-size:13px}
+.retreat-copy{padding-top:18px}
+.retreat-copy strong,.furniture-content strong{display:block;font:normal clamp(25px,7cqi,37px)/1.02 Georgia,serif;letter-spacing:-.035em;margin:6px 0 15px;max-width:9ch}
+.retreat button{background:#f6edcf;color:#122b28;border-radius:30px}
+.retreat button:hover{background:white}
+.retreat-detail{margin-top:10px;display:grid;gap:6px;justify-items:start;align-self:start;padding:14px;border-radius:9px;background:#102e33ed}
+.retreat-detail b{font:24px Georgia,serif}
+.retreat-detail button{margin-top:5px}
+.phone{width:min(100%,212px);margin:auto;border:5px solid #8293ae;border-radius:23px}
+.phone .retreat-nav{font-size:9px}
+.compare-controls{justify-content:center;margin-bottom:9px}
+.compare-controls button{flex:1;background:#20375a;color:#dbebff}
+.compare-controls button[aria-pressed=true]{background:#d6e3ff;color:#0e2048}
+.furniture{background:#faeee0;color:#402619;justify-content:space-between;padding:14px}
+.comparison .furniture{min-height:195px}
+.furniture-nav b{font:800 18px Sora,sans-serif;letter-spacing:-.06em}
+.furniture-content{display:grid;align-items:center;grid-template-columns:1fr 48%;flex:1;gap:6px}
+.furniture-content strong{max-width:none;margin:5px 0 8px}
+.furniture-content b{display:block;margin-top:10px}
+.seat{width:100%;height:144px}
+.previous{background:white;color:#263e70}
+.previous .furniture-nav{background:#e3e9f2;padding:6px;border-bottom:2px solid #4d6687}
+.previous .furniture-nav b,.previous strong{font:700 15px Arial,sans-serif;letter-spacing:0;text-transform:uppercase}
+.previous .furniture-content{direction:rtl;grid-template-columns:1fr 30%;text-align:left;border:1px solid #cad4ea;margin-top:8px;padding:10px}
+.previous .furniture-content>*{direction:ltr}
+.previous strong{text-decoration:underline}
+.previous .seat{height:96px}
+.sample-head{padding:13px 16px;background:#e4ecff;color:#153886}
+.sample-head b{font-size:14px}
+.register .sample-head{background:#c6f5e6;color:#0d4b43}
+.receipt-body{padding:4px 16px}
+.order-row{padding:8px 0}
+.total{border-top:1px dashed #91a8b9;color:#0a6559;font-size:17px}
+.stepper{padding:4px 15px 12px;justify-content:flex-end;margin-top:auto}
+.stepper span{margin-right:auto;font-weight:700}
+.stepper button{width:40px;height:40px;font-size:19px;line-height:1;background:#105f56}
+.stepper button:disabled{opacity:.55;cursor:default}
+.workspace ol{display:grid;flex:1;margin:0;padding:5px 16px 10px;list-style:none}
+.workspace li{padding:9px 0}
+.workspace li::before{content:"✓";background:#d1f4eb;color:#10594b;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;flex:none}
+.workspace li+li{border-top:1px solid #dae2ee}
+.workspace li b{margin-left:auto;color:#153886;text-align:right}
+.workspace button{margin:0 14px 14px}
+.stats strong{font:700 28px Sora,sans-serif;padding:12px 16px}
+.stats small{color:#05664d}
+.stats svg{width:100%;height:92px;margin-top:auto;transform-origin:bottom}
+.hub-preview{height:72px;background:#0f2144;display:grid;place-items:center}
+.hub-preview .seat{background:#faeee0;height:72px}
+.hub-bars,.hub-flow{display:flex;gap:4%;width:86%;height:48px;align-items:end}
+.hub-bars i{flex:1;background:linear-gradient(#9ed4ff,#637bef);border-radius:3px;transform-origin:bottom}
+.hub-flow{color:#c0daff;align-items:center;justify-content:center;gap:4px;font-size:11px}
+.hub-flow b{padding:5px;background:#284272;border-radius:6px}
+.hub-flow b:last-child{background:#b7eee4;color:#05423d}
+@container(max-width:310px){
+  .sample small,.furniture-nav,.retreat-nav{font-size:9px}
+  .sample-head,.workspace li,.order-row,.furniture-content{font-size:11px}
+  .sample-head b,.retreat-nav b{font-size:12px}
+  .sample-head{padding:11px}
+  .seat{height:106px}
+  .total{font-size:15px}
+  .retreat-scene{background-position:62% center}
+  .retreat-scene::before{background:linear-gradient(90deg,#071e21df,#08232199 56%,transparent)}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes lab-arrive{from{opacity:.2;transform:translateY(6px)}}
+  @keyframes lab-rise{from{transform:scaleY(.05)}}
+  @keyframes lab-zoom{from{transform:scale(1.065)}}
+  .retreat-scene{animation:lab-zoom 3s ease-out}
+  .retreat-copy,.retreat-detail,.furniture-content,.receipt-body,.workspace li,.hub-flow b{animation:lab-arrive .36s ease-out backwards}
+  .workspace li:nth-child(2),.hub-flow b:nth-child(2){animation-delay:.18s}
+  .workspace li:nth-child(3),.hub-flow b:nth-child(3){animation-delay:.36s}
+  .stats svg,.hub-bars i{animation:lab-rise .64s ease-out}
+  .hub-preview>*{transition:transform .35s}
+  .hub-card:is(:hover,:focus-visible) .hub-preview>*{transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  .workspace [data-lab-action]{display:none}
+}
+
+/* Aurora Glass V1.1: public visual layer, loaded after existing styles. */
+:root{--ag-white:#f8faff;--ag-muted:#ccd8ed;--ag-border:#a0beff48;--ag-gradient:linear-gradient(105deg,#a2c9ff 4%,#a9acff 60%,#c3a2fa)}
+html:has(body[data-zl-theme]){scroll-padding-top:110px}
+body[data-zl-theme]{padding-top:12px;overflow-x:clip!important;background-image:linear-gradient(#0c1a38 0 112px,transparent 112px)!important;background-repeat:no-repeat!important}
+body[data-zl-theme] #nav.zl-site-header,body[data-zl-theme]>header.frosted-nav{position:sticky;top:12px;z-index:50;width:calc(100% - 32px);max-width:1240px;margin:0 auto 12px;background:#e9f0fc;color:#101e36;border:1px solid #ffffffb0;border-radius:20px;box-shadow:0 8px 26px #07162b24,inset 0 1px 0 #ffffffc0;overflow:visible}
+@supports(backdrop-filter:blur(16px)){body[data-zl-theme] #nav.zl-site-header,body[data-zl-theme]>header.frosted-nav{background:rgba(244,248,255,.8);backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%)}}
+body[data-zl-theme] #nav .zl-header-inner{min-height:68px;padding:10px clamp(16px,3vw,32px);max-width:none}
+body[data-zl-theme] #nav .zl-nav-link,body[data-zl-theme] #nav .zl-nav-group>summary{color:#182944}
+body[data-zl-theme] #nav .zl-wa{background:#0b1735;border-radius:12px}
+body[data-zl-theme] #nav .zl-lang,body[data-zl-theme] #nav #menuBtn{background:#ffffff9c;border-color:#a9b9d655;border-radius:12px}
+body[data-zl-theme] #nav #mobileMenu{border-radius:0 0 19px 19px;background:#f7faff;max-height:calc(100dvh - 104px)}
+body[data-zl-theme] #nav .zl-dropdown{background:#f7faff;border-color:#d6e0f2;border-radius:14px}
+[data-zl-aurora]{position:relative;isolation:isolate;overflow:hidden;background:#0b1735!important;color:var(--ag-white)}
+[data-zl-aurora]::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-2%;background:radial-gradient(ellipse at 2% 8%,#135a9a48,transparent 43%),radial-gradient(ellipse at 100% 0%,#5f43c945,transparent 48%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22w%22%20x2%3D%221%22%20y2%3D%22.18%22%3E%3Cstop%20stop-color%3D%22%23226bd1%22%20stop-opacity%3D%22.48%22%2F%3E%3Cstop%20offset%3D%22.28%22%20stop-color%3D%22%23153f89%22%20stop-opacity%3D%22.13%22%2F%3E%3Cstop%20offset%3D%22.63%22%20stop-color%3D%22%232e55bc%22%20stop-opacity%3D%22.36%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238060df%22%20stop-opacity%3D%22.28%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22e%22%3E%3Cstop%20stop-color%3D%22%2354b8ff%22%20stop-opacity%3D%22.52%22%2F%3E%3Cstop%20offset%3D%22.36%22%20stop-color%3D%22%23325ec0%22%20stop-opacity%3D%22.13%22%2F%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%235a82ff%22%20stop-opacity%3D%22.44%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a58aff%22%20stop-opacity%3D%22.48%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22t%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23254aa1%22%20stop-opacity%3D%22.10%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237753dd%22%20stop-opacity%3D%22.38%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2218%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M-90%20636C120%20575%20270%20845%20520%20837S865%20676%201080%20748%201430%20832%201680%20582V1010H-90Z%22%20fill%3D%22url(%23w)%22%2F%3E%3Cpath%20d%3D%22M-90%20636C120%20575%20270%20845%20520%20837S865%20676%201080%20748%201430%20832%201680%20582%22%20fill%3D%22none%22%20stroke%3D%22url(%23e)%22%20stroke-width%3D%2222%22%20filter%3D%22url(%23b)%22%20opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M-90%20636C120%20575%20270%20845%20520%20837S865%20676%201080%20748%201430%20832%201680%20582%22%20fill%3D%22none%22%20stroke%3D%22url(%23e)%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M1160-130C1235%206%201340%20238%201680%20119V-130Z%22%20fill%3D%22url(%23t)%22%2F%3E%3Cpath%20d%3D%22M1160-130C1235%206%201340%20238%201680%20119%22%20fill%3D%22none%22%20stroke%3D%22%237d80ff%22%20stroke-opacity%3D%22.26%22%20stroke-width%3D%2216%22%20filter%3D%22url(%23b)%22%2F%3E%3C%2Fsvg%3E") center bottom/100% 100% no-repeat}
+/* One short compositor-only entrance. Touch and reduced motion stay static. */
+@media(min-width:1001px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  [data-zl-aurora]::before{animation:zl-aurora-drift 4.5s ease-out}
+  @keyframes zl-aurora-drift{from{transform:translate3d(-1%,1%,0) scale(1.025)}to{transform:none}}
+}
+[data-zl-aurora] h1{color:#f8faff;text-shadow:0 2px 22px #07122622;overflow-wrap:break-word}
+@supports(background-clip:text){[data-zl-aurora] h1 em,[data-zl-aurora] h1 .text-grad{font-style:normal;color:#adbbff;background:var(--ag-gradient);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+[data-zl-aurora]:is([data-zl-aurora=service],[data-zl-aurora=insights],[data-zl-aurora=catalog],[data-zl-aurora=product],[data-zl-aurora=resource]) h1{color:#b8c8ff;background:linear-gradient(110deg,#fff 5%,#e5ecff 52%,#a6afff 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
+[data-zl-aurora] .eyebrow,[data-zl-aurora] .studio-eyebrow{color:#b5cbff}
+[data-zl-aurora] .crumb,[data-zl-aurora] .pd-breadcrumb{color:#c5d4f0}
+[data-zl-aurora] :is(.studio-btn-primary,.btn-primary){background:#f7faff;color:#101e36;border-color:#fff8;box-shadow:0 5px 18px #08132b22}
+[data-zl-aurora] :is(.studio-btn-outline,.btn-outline){background:#111f3b40;border-color:#92a7d37a;color:#f8faff}
+[data-zl-aurora] :is(.studio-btn-outline,.btn-outline):hover{background:#344e7b85;border-color:#bacdff}
+[data-zl-aurora] :is(.studio-lab,.lab,.pd-summary){background:linear-gradient(135deg,rgba(62,87,145,.49),rgba(22,40,74,.74));border:1px solid var(--ag-border);border-radius:21px;box-shadow:0 22px 56px #030b2055,inset 0 1px 0 #c3d7ff19;min-width:0}
+[data-zl-aurora] :is(.studio-stage,.studio-mode-tabs,.demo-panel){background:#0b1934b8;border-color:#9bb7ec2b}
+[data-zl-aurora] :is(.studio-mode-tabs button[aria-selected=true],.lab-tabs button[aria-pressed=true]){background:#526baf9c;border-color:#bacdff77}
+[data-zl-aurora] .studio-hero-copy>p,[data-zl-aurora].hero p,[data-zl-aurora].insights-hero p{color:var(--ag-muted)}
+#hero.studio-hero[data-zl-aurora]{background:#0b1735!important}
+#hero[data-zl-aurora] .studio-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:clamp(28px,4.7vw,66px);padding-block:clamp(54px,6.7vw,98px)}
+#hero[data-zl-aurora] .studio-hero-copy h1{font-size:clamp(39px,4.55vw,68px);line-height:1.11;letter-spacing:-.052em}
+#hero[data-zl-aurora] .studio-hero-copy h1 em{color:#adbbff}
+#hero[data-zl-aurora] .studio-hero-foot{border-color:#96afd744}
+[data-zl-aurora] .hub-card{background:#233b68b8;border-color:#a4bfff44;transition:background .2s,border-color .2s,transform .2s}
+[data-zl-aurora] .hub-card:hover,[data-zl-aurora] .hub-card:focus-visible{background:#37568ac9;border-color:#b4caff;transform:translateY(-2px)}
+[data-zl-aurora=about]{max-width:none!important;width:100%;padding-inline:clamp(20px,4vw,48px)}
+[data-zl-aurora=about]>.grid{max-width:1144px;margin:auto}
+[data-zl-aurora=about] h1{color:#f8faff}
+[data-zl-aurora=about]>.grid>div:first-child>p{color:#ccd9ef}
+[data-zl-aurora=about]>.grid>div:first-child>.glass{background:#1c3156b8;color:#c3d8ff;border:1px solid #b3c8f347}
+[data-zl-aurora=about]>.grid>div:first-child a.glass{color:#f8faff;background:#263c65bb;border-color:#a6b9e16b}
+[data-zl-aurora=about]>.grid>div:first-child a.bg-zura-navy{background:#f7faff;color:#101e36}
+[data-zl-aurora=about] .about-stage>.glass{background:linear-gradient(145deg,#344d7ac9,#15284de0);border:1px solid var(--ag-border);box-shadow:0 18px 48px #07112655}
+[data-zl-aurora=about] .about-stage>.glass>div:first-child>span,[data-zl-aurora=about] .about-stage>.glass>p{color:#c9d7ed}
+[data-zl-aurora=about] .about-stage .rounded-2xl{transition:transform .2s,box-shadow .2s}
+[data-zl-aurora=about] .about-stage .rounded-2xl:hover{transform:translateY(-2px);box-shadow:0 6px 20px #08162c40}
+[data-zl-aurora=catalog],[data-zl-aurora=resource]{max-width:none!important;width:100%;border:1px solid #314c7b;border-radius:24px;padding:clamp(24px,4vw,48px) clamp(24px,4vw,48px) 60px;box-shadow:0 12px 32px #0b173520}
+[data-zl-aurora=catalog] h1,[data-zl-aurora=catalog]>p{max-width:800px}
+[data-zl-aurora=catalog]>p,[data-zl-aurora=resource]>p{color:#cfdbf0}
+[data-zl-aurora=catalog]>div:first-child,[data-zl-aurora=resource] h1 span{color:#b5cbff}
+[data-zl-aurora=product] .pd-summary{padding:clamp(18px,3vw,30px)}
+[data-zl-aurora=product] :is(.pd-intro,.pd-caption,.pd-text-link,.pd-summary .pd-language-note){color:#d1def4}
+[data-zl-aurora=product] .pd-tags span{background:#394f80;color:#e0eaff}
+[data-zl-aurora=product] .pd-prices>div{background:#edf3ff;border-color:#b5c9f0}
+[data-zl-aurora=product] .btn-dark{background:#f7faff;color:#101e36}
+[data-zl-aurora=product] .btn-light{background:#233c67b8;border-color:#b6c8eb69;color:#f8faff}
+[data-zl-aurora=product] .pd-thumbs a[aria-current=true]{border-color:#adc4ff}
+[data-zl-aurora=product] .pd-cover{box-shadow:0 14px 36px #050e2555}
+[data-zl-aurora=insights] .insights-hero-figure{border-radius:18px;padding:8px;background:#6e96d826;border:1px solid #b7ceff46;box-shadow:0 16px 40px #050e254f}
+[data-zl-aurora=insights] .insights-hero-figure .insights-visual{transition:transform .35s}
+[data-zl-aurora=insights] .insights-hero-figure:hover .insights-visual{transform:scale(.985)}
+[data-zl-aurora=help]>section{box-shadow:0 25px 65px #050e2555;border-color:#c2d5ff9e}
+[data-zl-aurora=help] h1{color:#101e36;text-shadow:none}
+[data-zl-aurora=help]>div[aria-hidden=true]{opacity:.3}
+[data-zl-aurora=legal]{border-color:#a8c1f64f}
+@media(max-width:900px){#hero[data-zl-aurora] .studio-hero-inner{grid-template-columns:minmax(0,1fr);gap:32px}#hero[data-zl-aurora] .studio-hero-copy h1{max-width:16ch}}
+@media(max-width:639px){html:has(body[data-zl-theme]){scroll-padding-top:108px}body[data-zl-theme]{padding-top:8px}body[data-zl-theme] #nav.zl-site-header,body[data-zl-theme]>header.frosted-nav{width:calc(100% - 16px);top:8px;margin-bottom:8px;border-radius:16px}body[data-zl-theme] #nav .zl-header-inner{min-height:60px;padding:8px 12px;gap:8px}body[data-zl-theme] #nav .zl-header-actions{gap:6px}body[data-zl-theme]>header.frosted-nav>div{max-width:100%;gap:8px;flex-wrap:wrap;height:auto;min-height:60px;padding:10px 12px}[data-zl-aurora]::before{inset:-5%;background-size:auto,auto,auto 100%}[data-zl-aurora=catalog],[data-zl-aurora=resource]{border-radius:18px;padding:24px 18px 60px}#hero[data-zl-aurora] .studio-hero-inner{padding-block:48px 42px}#hero[data-zl-aurora] .studio-hero-copy h1{font-size:clamp(36px,9.2vw,52px)}}
+@media(prefers-reduced-motion:reduce){[data-zl-aurora]::before{animation:none!important;transform:none!important}}
+@media print{body[data-zl-theme]{padding:0;background:white!important}body[data-zl-theme] #nav.zl-site-header,body[data-zl-theme]>header.frosted-nav{position:static;background:white;box-shadow:none}[data-zl-aurora]::before{display:none!important}}
+
+.zl-aurora-action{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:22px;padding:10px 17px;border-radius:11px;color:#101e36!important;background:#f7faff;border:1px solid #ffffff80;font:700 14px/1.4 Inter,system-ui,sans-serif;text-decoration:none;transition:background .2s,box-shadow .2s}
+.zl-aurora-action:hover{background:#dce7ff;box-shadow:0 4px 18px #92b1ff40}
+.zl-aurora-action:focus-visible{outline:3px solid #b7cbff;outline-offset:3px}
+@media(max-width:1000px){#hero[data-zl-aurora] .studio-hero-inner{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:639px){[data-zl-aurora=service],[data-zl-aurora=insights],[data-zl-aurora=product],[data-zl-aurora=about],[data-zl-aurora=legal]{padding-bottom:max(64px,5vw)}}
+@media(prefers-reduced-motion:reduce){[data-zl-aurora] .hub-card,[data-zl-aurora] .about-stage .rounded-2xl,[data-zl-aurora] .insights-visual,.zl-aurora-action{transition:none!important;transform:none!important}}
+
+/* Frosted panels retain translucent fallback when backdrop blur is unavailable. */
+@media(min-width:1001px){[data-zl-aurora] :is(.studio-lab,.lab,.pd-summary),[data-zl-aurora=about] .about-stage>.glass{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
+[data-zl-aurora=help]{padding-bottom:64px}
+@media print{[data-zl-aurora]{background:white!important;color:#101e36!important}[data-zl-aurora] h1,[data-zl-aurora] h1 em,[data-zl-aurora] h1 .text-grad{color:#101e36!important;-webkit-text-fill-color:#101e36!important;background:none!important;text-shadow:none!important}[data-zl-aurora] p{color:#334155!important}}
+/* Keep symbols outside the Latin font subset legible across platforms. */
+[data-zl-aurora] :is(.hub-arrow,.sample button [aria-hidden],.zl-aurora-action [aria-hidden]){font-family:system-ui,sans-serif}
+
+/* Loaded only by the Website Development hero. */
+.nala{container-type:inline-size}
+.nala .demo-panel{gap:10px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.nala .demo-heading{font-size:clamp(17px,5cqi,21px);min-height:2.4em;text-wrap:balance;display:grid;align-content:center}
+.nala .demo-caption{min-height:3.3em;line-height:1.55}
+.nala .sample{height:376px;background:#f8f2df;color:#153932;--forest:#113931;--paper:#fff5da;--scene:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20760%20430%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2385b0bd%22%2F%3E%3Cstop%20offset%3D%22.59%22%20stop-color%3D%22%23fcd8a1%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ed996a%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22water%22%20x2%3D%22.1%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23559698%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23184555%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22pane%22%20x2%3D%22.85%22%20y2%3D%22.45%22%3E%3Cstop%20stop-color%3D%22%2399542c%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23ffd797%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffc67c%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cpattern%20id%3D%22wood%22%20width%3D%227%22%20height%3D%2210%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20fill%3D%22%239f6841%22%20d%3D%22M0%200h5v10H0z%22%2F%3E%3C%2Fpattern%3E%0A%20%20%20%20%3Cpattern%20id%3D%22glass%22%20width%3D%2248%22%20height%3D%22130%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20fill%3D%22%23392e23%22%20d%3D%22M0%200h4v130H0z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20opacity%3D%22.19%22%20d%3D%22M6%200h14v130H6z%22%2F%3E%3C%2Fpattern%3E%0A%20%20%20%20%3Cg%20id%3D%22pine%22%20fill%3D%22currentColor%22%3E%3Cpath%20d%3D%22M0%200l-14%2048%206-1-14%2037%209-3-16%2029%2022-6-19%2022%2023-3v25h6v-26l21%203-17-22%2023%206-18-29%209%204L8%2045l6%203Z%22%2F%3E%3C%2Fg%3E%0A%20%20%20%20%3Cg%20id%3D%22grove%22%3E%3Cuse%20href%3D%22%23pine%22%20transform%3D%22translate(0%2064)%20scale(.62)%22%2F%3E%3Cuse%20href%3D%22%23pine%22%20x%3D%2226%22%2F%3E%3Cuse%20href%3D%22%23pine%22%20transform%3D%22translate(50%2032)%20scale(.79)%22%2F%3E%3Cuse%20href%3D%22%23pine%22%20x%3D%2282%22%20y%3D%2214%22%2F%3E%3Cuse%20href%3D%22%23pine%22%20transform%3D%22translate(108%2052)%20scale(.7)%22%2F%3E%3C%2Fg%3E%0A%20%20%20%20%3Cg%20id%3D%22lodge%22%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%2349382a%22%20d%3D%22M358%20215h327v96H358z%22%2F%3E%3Cpath%20fill%3D%22url(%23wood)%22%20d%3D%22M366%20222h300v89H366z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url(%23pane)%22%20d%3D%22M420%20226h194v82H420z%22%2F%3E%3Cpath%20fill%3D%22%23814d32%22%20d%3D%22M516%20238h68v70h-68z%22%2F%3E%3Cpath%20fill%3D%22%23492d23%22%20d%3D%22M532%20286h39v22h-39z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23ffbf6a%22%20d%3D%22M537%20306l7-13%205%206%208-5%207%2012z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23513927%22%20d%3D%22M429%20282h65v15h-65zM438%20296h3v12h-3zM484%20296h3v12h-3z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23ffe4a3%22%20d%3D%22M451%20226h2v26h-2zm-13%2033%2010-10h9l10%2010z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url(%23glass)%22%20d%3D%22M420%20226h194v82H420z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23302a22%22%20d%3D%22M330%20204h378l-29%2022H362z%22%2F%3E%3Cpath%20fill%3D%22%23f4d4a2%22%20d%3D%22M330%20199h378v9H330z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23533324%22%20d%3D%22M474%20204v-81h152v81z%22%2F%3E%3Cpath%20fill%3D%22url(%23wood)%22%20d%3D%22M474%20204v-81h152v81z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23345053%22%20d%3D%22M484%20142h97v56h-97z%22%2F%3E%3Cpath%20fill%3D%22%2366807a%22%20d%3D%22M484%20142h97v8l-97%2038z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20stroke%3D%22%231e2624%22%20stroke-width%3D%224%22%20d%3D%22M516%20142v56m32-56v56%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23352922%22%20d%3D%22M442%20115l222-37-28%2047-167%2024z%22%2F%3E%3Cpath%20fill%3D%22%23f4d8ac%22%20d%3D%22M442%20109l222-37v11l-222%2036z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23272922%22%20d%3D%22M349%20211h6v101h-6zm340%200h6v101h-6zm-200%200h6v101h-6z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23dbb782%22%20d%3D%22M312%20308h412v7H312z%22%2F%3E%3Cpath%20fill%3D%22%23362b25%22%20d%3D%22M296%20315h437v7H296z%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20fill%3D%22url(%23sky)%22%20d%3D%22M0%200h760v430H0z%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22397%22%20cy%3D%22130%22%20r%3D%2249%22%20fill%3D%22%23ffecba%22%20opacity%3D%22.92%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23899998%22%20d%3D%22M0%20205L136%2083l72%2031%2028-10%2094%2059%2060%2012%2026%2019%20135-39%20147-63%2062%2016v220H0Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23557879%22%20d%3D%22M0%20215L180%20128l67%2038%2047%205%20105%2067%2059%2010%20245-124%2057-9v217H0Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23335659%22%20d%3D%22M0%20170l250%2044%20119%2061%20250-75%20141-31v168H0z%22%2F%3E%0A%20%20%3Cg%20color%3D%22%23294b4c%22%3E%3Cuse%20href%3D%22%23grove%22%20x%3D%22151%22%20y%3D%22161%22%2F%3E%3Cuse%20href%3D%22%23grove%22%20x%3D%22245%22%20y%3D%22178%22%2F%3E%3Cuse%20href%3D%22%23grove%22%20x%3D%22631%22%20y%3D%22126%22%2F%3E%3C%2Fg%3E%0A%20%20%3Cpath%20fill%3D%22url(%23water)%22%20d%3D%22M0%20321h760v109H0z%22%2F%3E%0A%20%20%3Cuse%20href%3D%22%23lodge%22%2F%3E%3Cuse%20href%3D%22%23lodge%22%20opacity%3D%22.31%22%20transform%3D%22translate(0%20553)%20scale(1%20-.72)%22%2F%3E%0A%20%20%3Cpath%20stroke%3D%22%23f8e8cc%22%20stroke-width%3D%222%22%20opacity%3D%22.45%22%20d%3D%22M244%20332h188m-80%2013h182m27%205h70m-139%2010h76m-48%2024h94m-79%2012h20m-230-21h128m-206%2032h129%22%2F%3E%0A%20%20%3Cg%20color%3D%22%23102e33%22%3E%3Cuse%20href%3D%22%23grove%22%20transform%3D%22translate(624%2036)%20scale(1.8%202)%22%2F%3E%3Cuse%20href%3D%22%23pine%22%20transform%3D%22translate(700%20-38)%20scale(2.6)%22%2F%3E%3Cuse%20href%3D%22%23grove%22%20transform%3D%22translate(55%20-20)%20scale(2.8)%22%2F%3E%3C%2Fg%3E%0A%20%20%3Cpath%20fill%3D%22%230d282c%22%20d%3D%22M0%20276l215%2029%2047%2027%2063%2015-100%2021-55%2062H0zm760-12-58%2030-60%2037-44%205%2069%2018%2039%2033-42%2043h96z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2335464a%22%20stroke-width%3D%223%22%20d%3D%22M259%2060q9%200%2014%207%204-10%2012-11m10%2022q7%200%2011%206%203-7%208-8%22%2F%3E%0A%3C%2Fsvg%3E%0A")}
+.nala .sample :is(button,input,select){border-radius:20px;background:var(--forest);color:white;min-height:38px;padding:7px 12px}
+.nala .sample button:hover{background:#296152}
+.nala :is(button,input,select,[tabindex]):focus-visible{outline:3px solid #ffbe49;outline-offset:-3px;box-shadow:0 0 0 2px #11283b}
+.nala .sample p{margin:6px 0;color:inherit;font:inherit}
+.nala .sample strong{display:block;font:normal 24px/1.08 Georgia,serif;letter-spacing:-.03em}
+.nala-home,.nala-story,.nala-inquiry{flex:none;height:100%;overflow:auto}
+.nala-home{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:0 16px 24px;color:white;background:#163d36}
+.nala-home .retreat-scene{animation:none}
+.nala-nav,.nala-menu,.nala-dock{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.nala-nav{min-height:54px;font-size:11px;border-bottom:1px solid #ffffff63}
+.nala-nav b{font-family:Georgia,serif;font-size:16px}
+.nala-nav span{margin-left:auto}
+.nala .nala-nav button,.nala .nala-dock [data-scroll],.nala [data-close]{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
+.nala .nala-nav button:hover,.nala .nala-dock [data-scroll]:hover,.nala [data-close]:hover{background:#78979040}
+.nala .retreat-copy strong{font-size:clamp(36px,10cqi,50px);margin:8px 0 18px}
+.nala .retreat-copy button{background:var(--paper);color:var(--forest);padding-inline:20px}
+.nala .retreat-copy button:hover{background:white}
+.nala-story .nala-nav{padding-inline:14px;background:var(--forest);color:white}
+.nala-garden{height:112px;background:var(--scene) 80% 60%/cover}
+.nala-text{padding:16px}
+.nala-text b{display:block;margin-top:16px;border-top:1px solid #adc2af;padding-top:12px}
+.nala-offer .nala-scroll{min-height:0;flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#678677 #f8f2df}
+.nala-banner{background:#ffcd85;color:#392514;text-align:center;padding:10px 4px;font-weight:800}
+.nala-sunrise{background:linear-gradient(#63220d18,#102926ed),var(--scene) 70% center/cover;min-height:216px;display:flex;flex-direction:column;justify-content:end;align-items:center;text-align:center;color:white;padding:18px;gap:8px}
+.nala .nala-sunrise strong{font-size:clamp(27px,8cqi,37px);text-wrap:balance;max-width:17ch}
+.nala-dock{flex:none;padding:6px 8px;margin:6px;background:#fffdf5;border-radius:24px;box-shadow:0 3px 14px #102e3326}
+.nala .nala-dock button{font-size:11px}
+.nala-inquiry{padding:16px;display:grid;gap:8px;align-content:start}
+.nala-inquiry label{display:grid;grid-template-columns:1fr minmax(0,60%);align-items:center;gap:4px}
+.nala .nala-inquiry :is(input,select){background:#fff;color:inherit;font:inherit;width:100%;min-width:0;border:1px solid #657e76;padding:5px}
+.nala-inquiry output:empty{display:none}
+
+/* A landscape laptop above two portrait devices. Frames never intersect. */
+.nala .nala-devices{display:grid;grid-template-columns:minmax(0,192px) minmax(96px,112px);grid-template-rows:140px 186px;justify-content:center;align-content:center;gap:20px 14px;padding:10px;background:radial-gradient(ellipse at top,#436967,#101e32 80%);color:var(--forest)}
+.nala-devices>div{position:relative;border:5px solid #101b22;border-radius:12px;background:var(--paper);box-shadow:0 0 0 1px #aabbb9,0 6px 14px #0003;font-size:10px;display:flex;flex-direction:column;min-width:0}
+.nala-devices .nala-menu{min-height:27px;padding:0 7px;font-size:9px;white-space:nowrap}
+.nala-devices .nala-laptop{grid-column:1/-1;margin-inline:6px;border-radius:8px 8px 3px 3px}
+.nala-laptop::after{content:"";position:absolute;bottom:-10px;left:-5%;width:110%;height:6px;background:linear-gradient(#eff4f7,#90a0ac);border-radius:0 0 9px 9px}
+.nala-wide,.nala-photo{background:var(--scene) center/cover;flex:1}
+.nala-laptop .nala-wide{display:flex;align-items:center;background-position:right center;background-size:cover;background-repeat:no-repeat}
+.nala-laptop .nala-wide>div{background:var(--forest);height:100%;width:43%;color:white;padding:7px 8px}
+.nala .nala-wide strong,.nala .nala-mobile strong{font-size:16px;max-width:10ch;margin:4px 0}
+.nala .nala-wide small{font-size:8px}
+.nala-laptop .nala-wide span,.nala-tablet>span{display:inline-block;background:var(--paper);color:var(--forest);padding:3px 6px;border-radius:14px;font-size:9px}
+.nala-tablet .nala-wide{display:flex;align-items:end;padding:8px;background:linear-gradient(transparent,#031f1ee6),var(--scene) center/cover;color:white}
+.nala-tablet>span{margin:5px auto;background:var(--forest);color:white}
+.nala .nala-mobile strong{font-size:14px;margin:4px auto;text-align:center}
+.nala .nala-mobile button{font-size:10px;padding:4px;min-height:34px;margin:0 3px 4px}
+.nala .nala-mobile .nala-menu{padding-right:0;gap:1px}
+.nala .nala-mobile [data-mobile]{display:grid;place-items:center;width:32px;margin:0;background:transparent}
+.nala-mobile i{width:14px;height:2px;background:var(--forest);box-shadow:0 4px var(--forest),0 -4px var(--forest)}
+#nala-links{position:absolute;inset:34px 0 0;background:var(--paper);display:grid;align-content:center}
+@container (max-width:360px){
+  .nala .demo-caption{min-height:4.65em}
+  .nala .lab-tabs button{font-size:11px;padding:4px 1px}
+  .nala-home{padding-inline:10px}
+  .nala .nala-nav button{font-size:11px}
+  .nala .nala-dock button{padding-inline:6px;font-size:11px}
+  .nala .nala-dock{gap:2px;margin:4px;padding-inline:4px}
+  .nala .nala-nav{gap:4px}
+  .nala .nala-nav button{padding-inline:2px}
+  .nala .nala-tablet .nala-menu{gap:2px}
+  .nala .nala-nav b{font-size:12px}
+  .nala-devices .nala-menu{font-size:8px;padding-inline:4px}
+  .nala .nala-wide strong{font-size:14px}
+  .nala .nala-laptop .nala-wide>div{width:49%}
+  .nala .nala-laptop .nala-wide span{padding-inline:3px}
+  .nala .nala-laptop .nala-wide>div{padding:6px 4px}
+  .nala .nala-devices{column-gap:9px;grid-template-columns:minmax(0,1fr) 98px}
+  .nala .nala-mobile button{font-size:10px;padding-inline:1px}
+  .nala .nala-inquiry{padding:12px}
+  .nala-garden{height:75px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .nala-home,.nala-story,.nala-inquiry,.nala-devices>div{animation:nala-enter .42s ease-out both}
+  .nala-devices>.nala-tablet{animation-delay:.55s}
+  .nala-devices>.nala-mobile{animation-delay:1.1s}
+  .nala[data-paused] .nala-devices>div{animation-play-state:paused}
+  .nala-devices>div:focus-within{opacity:1!important;transform:none!important}
+}
+@keyframes nala-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+body{background:#0b1735;color:white}.lab{margin:auto;width:100%;max-width:536px}.review{text-align:center;padding:10px}.review a{padding:8px;text-decoration:underline}</style></head>
+<body><div class="review">V1.1.4 · NALA Retreat <a href="#id">ID</a><a href="#en">EN</a></div>
+<template id="preview-id"><div class="lab nala">
+  <h2 data-en="Explore solution concepts">Jelajahi contoh solusi</h2>
+  <div class="lab-tabs" role="group" aria-label="Contoh website" data-en-aria="Website examples">
+    <button type="button" data-demo-tab="0" aria-pressed="true" aria-controls="demo-0" data-en="Profile">Profil</button>
+    <button type="button" data-demo-tab="1" aria-pressed="false" aria-controls="demo-1" data-en="Campaign">Kampanye</button>
+    <button type="button" data-demo-tab="2" aria-pressed="false" aria-controls="demo-2" data-en="Responsive">Responsif</button>
+  </div>
+  <div class="demo-panel" id="demo-0" data-demo-panel="0">
+    <span class="demo-label" data-en="01 / BUILD TRUST">01 / BANGUN KEPERCAYAAN</span>
+    <div class="demo-heading">Company profile</div>
+    <div class="sample nala-profile">
+      <div class="nala-home">
+        <div class="retreat-scene"></div>
+        <div class="nala-nav"><b>N A L A</b><span data-en="Home">Beranda</span><button type="button" data-about data-en="About us">Tentang kami</button></div>
+        <div class="retreat-copy">
+          <small>NALA RETREAT · UBUD, BALI</small>
+          <strong data-en="Room to breathe.">Ruang untuk jeda.</strong>
+          <button type="button" data-about data-en="Learn more">Selengkapnya</button>
+        </div>
+      </div>
+      <div class="nala-story" hidden>
+        <div class="nala-nav"><b>N A L A</b><button type="button" data-home data-en="Back to home">Kembali ke beranda</button></div>
+        <div class="nala-garden"></div>
+        <div class="nala-text">
+          <strong data-en="About us">Tentang kami</strong>
+          <p data-en="NALA Retreat is a small retreat in Ubud, built around the rhythm of village life.">NALA Retreat adalah penginapan kecil di Ubud yang mengikuti irama kehidupan desa.</p>
+          <p data-en="We work with local artisans and protect the gardens around each villa.">Kami bekerja sama dengan perajin lokal dan merawat kebun di sekitar setiap vila.</p>
+        </div>
+      </div>
+    </div>
+    <div class="demo-caption" data-en="Build credibility and present your business professionally.">Bangun kredibilitas dan perkenalkan bisnis secara profesional.</div>
+  </div>
+  <div class="demo-panel" id="demo-1" data-demo-panel="1" hidden>
+    <span class="demo-label" data-en="02 / DRIVE CONVERSION">02 / DORONG KONVERSI</span>
+    <div class="demo-heading">Landing page</div>
+    <div class="sample nala-offer">
+      <div class="nala-scroll" tabindex="0" role="region" aria-label="Paket liburan simulasi" data-en-aria="Sample escape package">
+        <div class="nala-banner" lang="en">Exclusive Escape — Save 25%</div>
+        <div class="nala-sunrise">
+          <small>NALA RETREAT · UBUD</small>
+          <strong data-en="Wake up above the palms.">Pagi di atas rimbun kelapa.</strong>
+          <span data-en="Two nights for two · Breakfast included">Dua malam untuk dua orang · Termasuk sarapan</span>
+        </div>
+        <div class="nala-text">
+          <strong data-en="Your escape includes">Dalam paket ini</strong>
+          <p data-en="Save 25% on a two-night private villa stay for two.">Hemat 25% untuk dua malam di vila pribadi bagi dua orang.</p>
+          <b data-en="01　A slow morning">01　Pagi yang tenang</b>
+          <p data-en="Enjoy breakfast by your private pool overlooking the valley.">Nikmati sarapan di tepi kolam pribadi dengan panorama lembah.</p>
+          <b data-en="02　A walk through Ubud">02　Jelajahi Ubud</b>
+          <p data-en="Follow a local guide through rice terraces and finish with herbal tea.">Susuri terasering bersama pemandu lokal lalu nikmati teh herbal.</p>
+          <small data-en="Fictional offer · Demo only">Penawaran fiktif · Hanya demo</small>
+        </div>
+      </div>
+      <div class="nala-dock">
+        <button type="button" data-scroll data-en="Scroll down">Gulir ke bawah</button>
+        <button type="button" data-book aria-controls="nala-inquiry" aria-expanded="false" data-en="Book Now">Pesan sekarang</button>
+      </div>
+      <div class="nala-inquiry" id="nala-inquiry" role="group" aria-labelledby="nala-heading" hidden>
+        <strong id="nala-heading" data-en="Booking inquiry">Permintaan reservasi</strong>
+        <p data-en="Simulation only. Nothing is sent or booked.">Hanya simulasi. Tidak ada data terkirim atau pemesanan nyata.</p>
+        <label><span data-en="Arrival date">Tanggal tiba</span><input type="date" required></label>
+        <label><span data-en="Guests">Tamu</span><select><option>1</option><option selected>2</option></select></label>
+        <button type="button" data-summary data-en="Preview inquiry">Lihat ringkasan</button>
+        <output aria-live="polite"></output>
+        <button type="button" data-close data-en="Back to offer">Kembali ke promo</button>
+      </div>
+    </div>
+    <div class="demo-caption" data-en="Turn visitor attention into action with focused offers and clear calls to action.">Ubah perhatian pengunjung menjadi tindakan melalui penawaran dan CTA yang terarah.</div>
+  </div>
+  <div class="demo-panel" id="demo-2" data-demo-panel="2" hidden>
+    <span class="demo-label" data-en="03 / REACH EVERY CUSTOMER">03 / JANGKAU SETIAP PELANGGAN</span>
+    <div class="demo-heading" data-en="One website. Every screen.">Satu website. Semua perangkat.</div>
+    <div class="sample nala-devices">
+      <div class="nala-laptop" aria-hidden="true">
+        <div class="nala-menu"><b>N A L A</b><span data-en="Home　 Villas　 About us">Beranda　 Vila　 Tentang kami</span></div>
+        <div class="nala-wide"><div><small>UBUD · BALI</small><strong data-en="Room to breathe.">Ruang untuk jeda.</strong><span data-en="Learn more">Selengkapnya</span></div></div>
+      </div>
+      <div class="nala-tablet" aria-hidden="true">
+        <div class="nala-menu"><b>N A L A</b><span data-en="Villas　 Menu">Vila　 Menu</span></div>
+        <div class="nala-wide"><strong data-en="Room to breathe.">Ruang untuk jeda.</strong></div>
+        <span data-en="Learn more">Selengkapnya</span>
+      </div>
+      <div class="nala-mobile" role="group" aria-label="Pratinjau ponsel" data-en-aria="Phone preview">
+        <div class="nala-menu"><b>NALA</b><button type="button" data-mobile aria-expanded="false" aria-controls="nala-links" aria-label="Menu NALA"><i></i></button></div>
+        <div class="nala-photo"></div>
+        <strong data-en="Room to breathe.">Ruang untuk jeda.</strong>
+        <button type="button" data-profile data-story data-en="Learn more">Selengkapnya</button>
+        <div id="nala-links" hidden>
+          <button type="button" data-profile data-en="Home">Beranda</button>
+          <button type="button" data-profile data-story data-en="About us">Tentang kami</button>
+        </div>
+      </div>
+    </div>
+    <div class="demo-caption" data-en="Reach customers with an optimized experience across screen sizes.">Jangkau pelanggan dengan pengalaman optimal di berbagai ukuran layar.</div>
+  </div>
+  <div class="lab-note"><span data-en="Interactive concept, not a client project or actual data.">Ilustrasi interaktif, bukan proyek klien atau data aktual.</span></div></div></template>
+<template id="preview-en"><div class="lab nala">
+  <h2 data-en="Explore solution concepts">Explore solution concepts</h2>
+  <div class="lab-tabs" role="group" aria-label="Website examples" data-en-aria="Website examples">
+    <button type="button" data-demo-tab="0" aria-pressed="true" aria-controls="demo-0" data-en="Profile">Profile</button>
+    <button type="button" data-demo-tab="1" aria-pressed="false" aria-controls="demo-1" data-en="Campaign">Campaign</button>
+    <button type="button" data-demo-tab="2" aria-pressed="false" aria-controls="demo-2" data-en="Responsive">Responsive</button>
+  </div>
+  <div class="demo-panel" id="demo-0" data-demo-panel="0">
+    <span class="demo-label" data-en="01 / BUILD TRUST">01 / BUILD TRUST</span>
+    <div class="demo-heading">Company profile</div>
+    <div class="sample nala-profile">
+      <div class="nala-home">
+        <div class="retreat-scene"></div>
+        <div class="nala-nav"><b>N A L A</b><span data-en="Home">Home</span><button type="button" data-about data-en="About us">About us</button></div>
+        <div class="retreat-copy">
+          <small>NALA RETREAT · UBUD, BALI</small>
+          <strong data-en="Room to breathe.">Room to breathe.</strong>
+          <button type="button" data-about data-en="Learn more">Learn more</button>
+        </div>
+      </div>
+      <div class="nala-story" hidden>
+        <div class="nala-nav"><b>N A L A</b><button type="button" data-home data-en="Back to home">Back to home</button></div>
+        <div class="nala-garden"></div>
+        <div class="nala-text">
+          <strong data-en="About us">About us</strong>
+          <p data-en="NALA Retreat is a small retreat in Ubud, built around the rhythm of village life.">NALA Retreat is a small retreat in Ubud, built around the rhythm of village life.</p>
+          <p data-en="We work with local artisans and protect the gardens around each villa.">We work with local artisans and protect the gardens around each villa.</p>
+        </div>
+      </div>
+    </div>
+    <div class="demo-caption" data-en="Build credibility and present your business professionally.">Build credibility and present your business professionally.</div>
+  </div>
+  <div class="demo-panel" id="demo-1" data-demo-panel="1" hidden>
+    <span class="demo-label" data-en="02 / DRIVE CONVERSION">02 / DRIVE CONVERSION</span>
+    <div class="demo-heading">Landing page</div>
+    <div class="sample nala-offer">
+      <div class="nala-scroll" tabindex="0" role="region" aria-label="Sample escape package" data-en-aria="Sample escape package">
+        <div class="nala-banner" lang="en">Exclusive Escape — Save 25%</div>
+        <div class="nala-sunrise">
+          <small>NALA RETREAT · UBUD</small>
+          <strong data-en="Wake up above the palms.">Wake up above the palms.</strong>
+          <span data-en="Two nights for two · Breakfast included">Two nights for two · Breakfast included</span>
+        </div>
+        <div class="nala-text">
+          <strong data-en="Your escape includes">Your escape includes</strong>
+          <p data-en="Save 25% on a two-night private villa stay for two.">Save 25% on a two-night private villa stay for two.</p>
+          <b data-en="01　A slow morning">01　A slow morning</b>
+          <p data-en="Enjoy breakfast by your private pool overlooking the valley.">Enjoy breakfast by your private pool overlooking the valley.</p>
+          <b data-en="02　A walk through Ubud">02　A walk through Ubud</b>
+          <p data-en="Follow a local guide through rice terraces and finish with herbal tea.">Follow a local guide through rice terraces and finish with herbal tea.</p>
+          <small data-en="Fictional offer · Demo only">Fictional offer · Demo only</small>
+        </div>
+      </div>
+      <div class="nala-dock">
+        <button type="button" data-scroll data-en="Scroll down">Scroll down</button>
+        <button type="button" data-book aria-controls="nala-inquiry" aria-expanded="false" data-en="Book Now">Book Now</button>
+      </div>
+      <div class="nala-inquiry" id="nala-inquiry" role="group" aria-labelledby="nala-heading" hidden>
+        <strong id="nala-heading" data-en="Booking inquiry">Booking inquiry</strong>
+        <p data-en="Simulation only. Nothing is sent or booked.">Simulation only. Nothing is sent or booked.</p>
+        <label><span data-en="Arrival date">Arrival date</span><input type="date" required></label>
+        <label><span data-en="Guests">Guests</span><select><option>1</option><option selected>2</option></select></label>
+        <button type="button" data-summary data-en="Preview inquiry">Preview inquiry</button>
+        <output aria-live="polite"></output>
+        <button type="button" data-close data-en="Back to offer">Back to offer</button>
+      </div>
+    </div>
+    <div class="demo-caption" data-en="Turn visitor attention into action with focused offers and clear calls to action.">Turn visitor attention into action with focused offers and clear calls to action.</div>
+  </div>
+  <div class="demo-panel" id="demo-2" data-demo-panel="2" hidden>
+    <span class="demo-label" data-en="03 / REACH EVERY CUSTOMER">03 / REACH EVERY CUSTOMER</span>
+    <div class="demo-heading" data-en="One website. Every screen.">One website. Every screen.</div>
+    <div class="sample nala-devices">
+      <div class="nala-laptop" aria-hidden="true">
+        <div class="nala-menu"><b>N A L A</b><span data-en="Home　 Villas　 About us">Home　 Villas　 About us</span></div>
+        <div class="nala-wide"><div><small>UBUD · BALI</small><strong data-en="Room to breathe.">Room to breathe.</strong><span data-en="Learn more">Learn more</span></div></div>
+      </div>
+      <div class="nala-tablet" aria-hidden="true">
+        <div class="nala-menu"><b>N A L A</b><span data-en="Villas　 Menu">Villas　 Menu</span></div>
+        <div class="nala-wide"><strong data-en="Room to breathe.">Room to breathe.</strong></div>
+        <span data-en="Learn more">Learn more</span>
+      </div>
+      <div class="nala-mobile" role="group" aria-label="Phone preview" data-en-aria="Phone preview">
+        <div class="nala-menu"><b>NALA</b><button type="button" data-mobile aria-expanded="false" aria-controls="nala-links" aria-label="Menu NALA"><i></i></button></div>
+        <div class="nala-photo"></div>
+        <strong data-en="Room to breathe.">Room to breathe.</strong>
+        <button type="button" data-profile data-story data-en="Learn more">Learn more</button>
+        <div id="nala-links" hidden>
+          <button type="button" data-profile data-en="Home">Home</button>
+          <button type="button" data-profile data-story data-en="About us">About us</button>
+        </div>
+      </div>
+    </div>
+    <div class="demo-caption" data-en="Reach customers with an optimized experience across screen sizes.">Reach customers with an optimized experience across screen sizes.</div>
+  </div>
+  <div class="lab-note"><span data-en="Interactive concept, not a client project or actual data.">Interactive concept, not a client project or actual data.</span></div></div></template>
+<section class="hero" data-zl-aurora="service"><div class="shell"></div></section>
+<script>const lang=location.hash==='#en'?'en':'id';document.documentElement.dataset.locale=document.documentElement.lang=lang;document.querySelector('.shell').append(document.getElementById('preview-'+lang).content.cloneNode(true));window.addEventListener('hashchange',()=>location.reload());</script><script>// Shared services.js owns the pressed states and panel visibility.
+(() => {
+  const lab = document.querySelector('.lab.nala');
+  if (!lab) return;
+  const find = selector => lab.querySelector(selector);
+  const tabs = Array.from(lab.querySelectorAll('[data-demo-tab]'));
+  const focus = node => node.focus({ preventScroll: true });
+  const home = find('.nala-home');
+  const story = find('.nala-story');
+  const content = find('.nala-scroll');
+  const dock = find('.nala-dock');
+  const inquiry = find('.nala-inquiry');
+  const book = find('[data-book]');
+  const date = find('input');
+  const guests = find('select');
+  const summary = find('output');
+  const menu = find('[data-mobile]');
+  const links = find('#nala-links');
+  const english = document.documentElement.dataset.locale === 'en';
+  let opener = find('[data-about]');
+
+  find('.lab-tabs').addEventListener('keydown', event => {
+    const index = tabs.indexOf(event.target);
+    const next = {ArrowRight:index+1, ArrowLeft:index-1, Home:0, End:tabs.length-1}[event.key];
+    if (index < 0 || next === undefined) return;
+    event.preventDefault();
+    const tab = tabs[(next+tabs.length)%tabs.length];
+    tab.focus();
+    tab.click();
+  });
+
+  function profile(about) {
+    home.hidden = about;
+    story.hidden = !about;
+    (about ? story : home).scrollTop = 0;
+    focus(about ? find('[data-home]') : opener);
+  }
+  function booking(open) {
+    content.hidden = dock.hidden = open;
+    inquiry.hidden = !open;
+    if (open) inquiry.scrollTop = 0;
+    book.setAttribute('aria-expanded', String(open));
+    focus(open ? date : book);
+  }
+  function toggleMenu(open) {
+    links.hidden = !open;
+    find('.nala-mobile > [data-profile]').inert = open;
+    menu.setAttribute('aria-expanded', String(open));
+    focus(open ? links.querySelector('button') : menu);
+  }
+
+  function scrollHint() {
+    if (!content.clientHeight) return;
+    const end = content.scrollTop + content.clientHeight >= content.scrollHeight - 2;
+    const hint = find('[data-scroll]');
+    const label = end ? (english ? 'Back to top' : 'Ke atas') : (english ? 'Scroll down' : 'Gulir ke bawah');
+    if (hint.textContent !== label) hint.textContent = label;
+  }
+  content.addEventListener('scroll', scrollHint, {passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(scrollHint).observe(content);
+  inquiry.addEventListener('input', () => { summary.textContent = ''; });
+  lab.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.hasAttribute('data-about')) {
+      opener = button;
+      profile(true);
+    } else if (button.hasAttribute('data-home')) profile(false);
+    else if (button.hasAttribute('data-scroll')) {
+      const end = content.scrollTop + content.clientHeight >= content.scrollHeight - 2;
+      content.scrollTop = end ? 0 : content.scrollTop + content.clientHeight * .8;
+    } else if (button === book) booking(true);
+    else if (button.hasAttribute('data-close')) booking(false);
+    else if (button.hasAttribute('data-summary')) {
+      if (!date.reportValidity()) return;
+      const day = date.valueAsDate.toLocaleDateString(english ? 'en-GB' : 'id-ID', {dateStyle:'medium', timeZone:'UTC'});
+      const party = english ? (guests.value === '1' ? '1 guest' : '2 guests') : guests.value + ' tamu';
+      summary.textContent = [day, party, english ? '2 nights' : '2 malam'].join(' · ');
+    } else if (button === menu) toggleMenu(links.hidden);
+    else if (button.hasAttribute('data-profile')) {
+      const about = button.hasAttribute('data-story');
+      toggleMenu(false);
+      tabs[0].click();
+      opener = find('[data-about]');
+      profile(about);
+    }
+  });
+  lab.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (inquiry.contains(event.target)) booking(false);
+    else if (!links.hidden && find('.nala-mobile').contains(event.target)) toggleMenu(false);
+    else if (story.contains(event.target)) profile(false);
+  });
+
+  let visible = true;
+  const pause = () => lab.toggleAttribute('data-paused', document.hidden || !visible);
+  document.addEventListener('visibilitychange', pause);
+  pause();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      pause();
+    }).observe(find('.nala-devices'));
+  }
+})();
+</script><script>/* Shared service-page UI. Content and inquiry links remain usable without JS. */
+(function(){
+  'use strict';
+  let lang='id';
+  try{const saved=localStorage.getItem('zl_lang');lang=saved==='en'||saved==='id'?saved:(navigator.language||'id').toLowerCase().startsWith('id')?'id':'en';}catch(e){}
+  if(document.documentElement.dataset.locale)lang=document.documentElement.dataset.locale;
+  const langBtn=document.getElementById('langBtn')||document.querySelector('[data-lang-toggle]');
+  const trans=Array.from(document.querySelectorAll('[data-en]'));
+  trans.forEach(el=>{el.dataset.id=el.textContent;});
+  function apply(){
+    document.documentElement.lang=lang;
+    trans.forEach(el=>{const value=lang==='en'?el.dataset.en:el.dataset.id;if(el.textContent!==value)el.textContent=value;});
+    if(langBtn){const label=langBtn.querySelector('#langLabel');if(label)label.textContent=lang.toUpperCase();langBtn.setAttribute('aria-label',lang==='id'?'ID · Switch to English':'EN · Ganti ke Bahasa Indonesia');}
+    document.querySelectorAll('[data-wa-en]').forEach(a=>{a.href=lang==='en'?a.dataset.waEn:a.dataset.waId;});
+  }
+  if(langBtn)langBtn.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(document.documentElement.dataset.locale&&window.ZLLocale&&langBtn.hasAttribute('data-language-link')){window.ZLLocale.switchPage(e);return;}lang=lang==='id'?'en':'id';try{localStorage.setItem('zl_lang',lang);}catch(e){}apply();});
+  const tabs=Array.from(document.querySelectorAll('[data-demo-tab]'));
+  const panels=Array.from(document.querySelectorAll('[data-demo-panel]'));
+  function select(key){tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.demoTab===key)));panels.forEach(p=>{p.hidden=p.dataset.demoPanel!==key;});}
+  tabs.forEach(b=>b.addEventListener('click',()=>select(b.dataset.demoTab)));
+  if(tabs.length)select(tabs[0].dataset.demoTab);
+  apply();
+})();</script></body></html>
