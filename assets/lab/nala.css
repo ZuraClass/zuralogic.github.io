@@ -3,79 +3,104 @@
 .nala .demo-panel{gap:10px;min-width:0;grid-template-columns:minmax(0,1fr)}
 .nala .demo-heading{font-size:clamp(17px,5cqi,21px);min-height:2.4em;text-wrap:balance;display:grid;align-content:center}
 .nala .demo-caption{min-height:3.3em;line-height:1.55}
-.nala .sample{height:376px;background:#f8f2df;color:#153932;--forest:#113931;--paper:#fff5da;--scene:url(/assets/lab/villa.svg)}
+.nala .sample{height:376px;background:var(--paper);color:var(--ink);
+  --forest:#19382e;--paper:#f5f1e3;--ink:#24352d;--gold:#d8b579;
+  --scene:url(/assets/lab/nala-villa.webp)}
 .nala .sample :is(button,input,select){border-radius:20px;background:var(--forest);color:white;min-height:38px;padding:7px 12px}
 .nala .sample button:hover{background:#296152}
 .nala :is(button,input,select,[tabindex]):focus-visible{outline:3px solid #ffbe49;outline-offset:-3px;box-shadow:0 0 0 2px #11283b}
-.nala .sample p{margin:6px 0;color:inherit;font:inherit}
+/* Outrank Aurora's service hero paragraph rule, including the booking view. */
+.nala .sample :is(.nala-text,.nala-inquiry) p{margin:7px 0;color:var(--ink);font:inherit;line-height:1.55}
+.nala .sample :is(a,label,output,.nala-text small,.nala-text strong,.nala-inquiry strong){color:var(--forest)}
+.nala .sample :is(.nala-home,.nala-sunrise) :is(strong,small,span){color:white}
+.nala .sample :is(.nala-story,.nala-scroll,.nala-inquiry){scrollbar-width:thin;scrollbar-color:#68796955 transparent}
+.nala .sample :is(.nala-story,.nala-scroll,.nala-inquiry):hover{scrollbar-color:#61776b transparent}
 .nala .sample strong{display:block;font:normal 24px/1.08 Georgia,serif;letter-spacing:-.03em}
 .nala-home,.nala-story,.nala-inquiry{flex:none;height:100%;overflow:auto}
-.nala-home{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:0 16px 24px;color:white;background:#163d36}
-.nala-home .retreat-scene{animation:none}
+.nala-home{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:0 16px 24px;color:white;background:var(--forest)}
+.nala-home .retreat-scene{animation:none;background:var(--scene) 63% center/cover}
+.nala-home .retreat-scene::before{background:linear-gradient(180deg,#041910df,#041910ad 54px,transparent 35%,#04191055 56%,#041910ed)}
+.nala .nala-home .retreat-copy{margin:0 -16px -24px;padding:22px 20px 24px;background:linear-gradient(transparent,#061911b8 22px)}
+.nala-home .retreat-copy small{letter-spacing:.16em}
 .nala-nav,.nala-menu,.nala-dock{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .nala-nav{min-height:54px;font-size:11px;border-bottom:1px solid #ffffff63}
-.nala-nav b{font-family:Georgia,serif;font-size:16px}
+.nala-nav b{font:normal 18px Georgia,serif;letter-spacing:.08em}
 .nala-nav span{margin-left:auto}
 .nala .nala-nav button,.nala .nala-dock [data-scroll],.nala [data-close]{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
-.nala .nala-nav button:hover,.nala .nala-dock [data-scroll]:hover,.nala [data-close]:hover{background:#78979040}
+.nala .nala-nav button:hover,.nala .nala-dock [data-scroll]:hover,.nala [data-close]:hover{background:#78979024}
 .nala .retreat-copy strong{font-size:clamp(36px,10cqi,50px);margin:8px 0 18px}
 .nala .retreat-copy button{background:var(--paper);color:var(--forest);padding-inline:20px}
 .nala .retreat-copy button:hover{background:white}
 .nala-story .nala-nav{padding-inline:14px;background:var(--forest);color:white}
-.nala-garden{height:112px;background:var(--scene) 80% 60%/cover}
+.nala-garden{height:110px;background:var(--scene) 75% 53%/125% auto}
 .nala-text{padding:16px}
 .nala-text b{display:block;margin-top:16px;border-top:1px solid #adc2af;padding-top:12px}
-.nala-offer .nala-scroll{min-height:0;flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#678677 #f8f2df}
-.nala-banner{background:#ffcd85;color:#392514;text-align:center;padding:10px 4px;font-weight:800}
-.nala-sunrise{background:linear-gradient(#63220d18,#102926ed),var(--scene) 70% center/cover;min-height:216px;display:flex;flex-direction:column;justify-content:end;align-items:center;text-align:center;color:white;padding:18px;gap:8px}
+.nala-offer .nala-scroll{min-height:0;flex:1;overflow-y:auto;}
+.nala-banner{background:var(--gold);color:var(--forest);text-align:center;padding:10px 4px;font-weight:800}
+.nala-sunrise{background:linear-gradient(#07190e99,#07190ec9),var(--scene) 25% 65%/cover;min-height:238px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;padding:18px;gap:8px}
 .nala .nala-sunrise strong{font-size:clamp(27px,8cqi,37px);text-wrap:balance;max-width:17ch}
-.nala-dock{flex:none;padding:6px 8px;margin:6px;background:#fffdf5;border-radius:24px;box-shadow:0 3px 14px #102e3326}
+.nala-dock{flex:none;padding:6px 8px;margin:6px;background:white;border-radius:24px;box-shadow:0 3px 14px #102e3326}
 .nala .nala-dock button{font-size:11px}
 .nala-inquiry{padding:16px;display:grid;gap:8px;align-content:start}
 .nala-inquiry label{display:grid;grid-template-columns:1fr minmax(0,60%);align-items:center;gap:4px}
-.nala .nala-inquiry :is(input,select){background:#fff;color:inherit;font:inherit;width:100%;min-width:0;border:1px solid #657e76;padding:5px}
+.nala .nala-inquiry :is(input,select){background:#fff;color:var(--ink);font:inherit;width:100%;min-width:0;border:1px solid #657e76;padding:5px}
 .nala-inquiry output:empty{display:none}
 
-/* A landscape laptop above two portrait devices. Frames never intersect. */
-.nala .nala-devices{display:grid;grid-template-columns:minmax(0,192px) minmax(96px,112px);grid-template-rows:140px 186px;justify-content:center;align-content:center;gap:20px 14px;padding:10px;background:radial-gradient(ellipse at top,#436967,#101e32 80%);color:var(--forest)}
-.nala-devices>div{position:relative;border:5px solid #101b22;border-radius:12px;background:var(--paper);box-shadow:0 0 0 1px #aabbb9,0 6px 14px #0003;font-size:10px;display:flex;flex-direction:column;min-width:0}
-.nala-devices .nala-menu{min-height:27px;padding:0 7px;font-size:9px;white-space:nowrap}
-.nala-devices .nala-laptop{grid-column:1/-1;margin-inline:6px;border-radius:8px 8px 3px 3px}
-.nala-laptop::after{content:"";position:absolute;bottom:-10px;left:-5%;width:110%;height:6px;background:linear-gradient(#eff4f7,#90a0ac);border-radius:0 0 9px 9px}
+/* Aspect ratios apply to the content box, excluding each bezel. */
+.nala .nala-devices{
+  display:block;isolation:isolate;
+  background:radial-gradient(ellipse at 35% 35%,#50746e,#243d45 52%,#101e32);
+  color:var(--forest)
+}
+.nala-devices>div{
+  position:absolute;box-sizing:content-box;display:flex;flex-direction:column;
+  border:4px solid #101618;background:var(--paper);border-radius:10px;
+  box-shadow:0 0 0 1px #a2acb2,0 -1px 0 1px #e7edf0,0 14px 24px #00120e70;
+  font-size:10px
+}
+.nala-devices .nala-menu{font:600 clamp(8px,2.2cqi,10px) Inter,sans-serif;padding:0 4%;height:18%;flex:none;white-space:nowrap}
+.nala-tablet .nala-menu{padding-left:16px}
+.nala-menu b{font-family:Georgia,serif}
+.nala-laptop{width:min(74%,348px);aspect-ratio:16/10;left:max(6%,50% - 198px);top:46px}
+.nala-laptop::after{content:"";position:absolute;bottom:-12px;left:-6%;width:112%;height:9px;
+  background:linear-gradient(90deg,transparent 41%,#53616f 41% 59%,transparent 59%) center top/100% 3px no-repeat,
+    linear-gradient(#fbffff,#a2afba 57%,#57616b);border-radius:1px 1px 10px 10px}
 .nala-wide,.nala-photo{background:var(--scene) center/cover;flex:1}
-.nala-laptop .nala-wide{display:flex;align-items:center;background-position:right center;background-size:cover;background-repeat:no-repeat}
-.nala-laptop .nala-wide>div{background:var(--forest);height:100%;width:43%;color:white;padding:7px 8px}
-.nala .nala-wide strong,.nala .nala-mobile strong{font-size:16px;max-width:10ch;margin:4px 0}
-.nala .nala-wide small{font-size:8px}
-.nala-laptop .nala-wide span,.nala-tablet>span{display:inline-block;background:var(--paper);color:var(--forest);padding:3px 6px;border-radius:14px;font-size:9px}
-.nala-tablet .nala-wide{display:flex;align-items:end;padding:8px;background:linear-gradient(transparent,#031f1ee6),var(--scene) center/cover;color:white}
-.nala-tablet>span{margin:5px auto;background:var(--forest);color:white}
-.nala .nala-mobile strong{font-size:14px;margin:4px auto;text-align:center}
-.nala .nala-mobile button{font-size:10px;padding:4px;min-height:34px;margin:0 3px 4px}
-.nala .nala-mobile .nala-menu{padding-right:0;gap:1px}
+.nala-laptop .nala-wide{background-position:72% center;border-radius:0 0 6px 6px}
+.nala-laptop .nala-wide>div{display:grid;align-content:center;justify-items:start;gap:6px;background:var(--forest);height:100%;width:43%;color:white;padding:0 4%;border-bottom-left-radius:5px}
+.nala .nala-wide strong,.nala .nala-mobile strong{font-size:clamp(15px,5cqi,24px);max-width:10ch;color:white}
+.nala .nala-wide small{font-size:8px;color:var(--paper)}
+.nala-laptop .nala-wide span,.nala-tablet>span{background:var(--paper);color:var(--forest);padding:4px 7px;border-radius:14px;font-size:9px;font-weight:700}
+.nala-tablet{width:min(37%,164px);aspect-ratio:3/4;right:max(5%,50% - 210px);bottom:34px}
+.nala-tablet .nala-wide{display:flex;align-items:end;padding:8px;background:linear-gradient(transparent 8%,#031f1ee6 55%),var(--scene) 68% center/cover}
+.nala .nala-tablet strong{font-size:clamp(14px,4cqi,18px);margin-left:auto;max-width:76%;text-align:right}
+.nala-tablet>span{margin:6px 5px 6px auto;background:var(--forest);color:white}
+.nala-mobile{width:clamp(82px,19%,92px);aspect-ratio:9/19.5;right:calc(max(5%,50% - 210px) + min(37%,164px) - 12px);bottom:15px}
+.nala-devices .nala-mobile{border-radius:15px}
+.nala .nala-mobile strong{font-size:14px;margin:6px auto;text-align:center;color:var(--forest)}
+.nala .nala-mobile button{font-size:10px;padding:3px 1px;min-height:34px;margin:0 3px 4px}
+.nala .nala-mobile .nala-menu{padding:0 0 0 7px;gap:1px;height:35px}
 .nala .nala-mobile [data-mobile]{display:grid;place-items:center;width:32px;margin:0;background:transparent}
 .nala-mobile i{width:14px;height:2px;background:var(--forest);box-shadow:0 4px var(--forest),0 -4px var(--forest)}
-#nala-links{position:absolute;inset:34px 0 0;background:var(--paper);display:grid;align-content:center}
-@container (max-width:360px){
+#nala-links{position:absolute;inset:34px 0 0;background:var(--paper);display:grid;align-content:center;border-radius:0 0 11px 11px}
+@container (max-width:390px){
   .nala .demo-caption{min-height:4.65em}
   .nala .lab-tabs button{font-size:11px;padding:4px 1px}
   .nala-home{padding-inline:10px}
-  .nala .nala-nav button{font-size:11px}
+  .nala .nala-home .retreat-copy{margin-inline:-10px}
+  .nala .nala-nav{gap:4px}
+  .nala .nala-nav b{font-size:13px}
+  .nala .nala-nav button{font-size:11px;padding-inline:2px}
   .nala .nala-dock button{padding-inline:6px;font-size:11px}
   .nala .nala-dock{gap:2px;margin:4px;padding-inline:4px}
-  .nala .nala-nav{gap:4px}
-  .nala .nala-nav button{padding-inline:2px}
-  .nala .nala-tablet .nala-menu{gap:2px}
-  .nala .nala-nav b{font-size:12px}
-  .nala-devices .nala-menu{font-size:8px;padding-inline:4px}
-  .nala .nala-wide strong{font-size:14px}
-  .nala .nala-laptop .nala-wide>div{width:49%}
-  .nala .nala-laptop .nala-wide span{padding-inline:3px}
-  .nala .nala-laptop .nala-wide>div{padding:6px 4px}
-  .nala .nala-devices{column-gap:9px;grid-template-columns:minmax(0,1fr) 98px}
-  .nala .nala-mobile button{font-size:10px;padding-inline:1px}
   .nala .nala-inquiry{padding:12px}
   .nala-garden{height:75px}
+  .nala-laptop{width:82%;top:23px;left:6%}
+  .nala-tablet{width:clamp(120px,46%,147px);bottom:32px}
+  .nala-mobile{right:calc(5% + clamp(120px,46%,147px) - 12px)}
+  .nala .nala-wide strong{font-size:14px}
+  .nala-laptop .nala-wide>div{padding-inline:3%;width:48%;gap:4px}
+  .nala-laptop .nala-wide span{padding:3px;font-size:8px}
 }
 @media(prefers-reduced-motion:no-preference){
   .nala-home,.nala-story,.nala-inquiry,.nala-devices>div{animation:nala-enter .42s ease-out both}
