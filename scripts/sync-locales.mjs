@@ -18,6 +18,17 @@ const meta={
  '/products/':{title:'Ready-to-Use Business Apps & Templates | Zuralogic',description:'Explore POS apps, store management and digital business templates. Review features, pricing, package contents and payment options.'},
  '/about/':{title:'About Zuralogic | Technology Studio & Digital Products',description:'Meet Zuralogic, an Indonesia-based technology studio offering practical digital products, custom business systems, automation and education.'}
 };
+// ID sharing tags and the versioned image URL come from index.html.
+// Override only EN homepage cards after variant() applies its SEO defaults.
+function englishHomeCards(html) {
+ const copy = {
+  title: 'Website, App & Business System Solutions',
+  description: 'Zuralogic is a technology studio specializing in website development and redesign, ready-to-use apps, custom business systems, and automation.',
+  'image:alt': 'Zuralogic — Build smarter. Grow with technology. Dashboard with a donut chart and a bar chart.'
+ };
+ return html.replace(/(<meta (?:property="og|name="twitter):(title|description|image:alt)" content=")[^"]*"/g,
+  (_, prefix, field) => prefix + copy[field].replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '"');
+}
 const data=JSON.parse(read('data/products.json')),insights=JSON.parse(read('data/insights.json')),old=JSON.parse(read('data/product-pages.json')),next=G.manifest(data.products);
 const productRoutes=data.products.filter(p=>G.published(p)&&L.complete(p)).map(G.href);
 const insightRoutes=['/insights/',...insights.articles.map(I.route)];
@@ -27,7 +38,8 @@ for(const route of L.core){
  const file=route==='/'?'index.html':route.slice(1)+'index.html';
  const source=read(file);
  outputs.set(file,L.variant(source,route,'id',{},routes));
- outputs.set('en/'+file,L.variant(source,route,'en',meta[route],routes));
+ const english=L.variant(source,route,'en',meta[route],routes);
+ outputs.set('en/'+file,route==='/' ? englishHomeCards(english) : english);
 }
 const shell=G.shellFrom(outputs.get('index.html'));
 for(const page of next.pages)outputs.set(page.path,G.build(data.products.find(p=>String(p.id)===page.id),data.products,shell,page.lang));
