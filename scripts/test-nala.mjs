@@ -69,11 +69,20 @@ try {
       assert(await frames.evaluateAll(nodes => {
         const box = nodes[0].parentElement.getBoundingClientRect();
         const rects = nodes.map(node => node.getBoundingClientRect());
+        const ratios = [16/10, 3/4, 9/19.5];
+        const [laptop,tablet,phone] = rects;
+        if (!(laptop.width > tablet.width && tablet.width > phone.width &&
+              phone.right > tablet.left && phone.left < tablet.left && tablet.left > laptop.left && tablet.bottom > laptop.bottom)) return false;
         return nodes.every((node,i) => {
           const r = rects[i];
           return getComputedStyle(node).opacity === '1' && r.left >= box.left && r.right <= box.right &&
-            r.top >= box.top && r.bottom <= box.bottom && node.scrollWidth <= node.clientWidth + (i === 0 ? 14 : 1) &&
-            rects.every((o,j) => i === j || r.bottom <= o.top || r.top >= o.bottom || r.left >= o.right || r.right <= o.left);
+            r.top >= box.top && r.bottom <= box.bottom && Math.abs(node.clientWidth / node.clientHeight - ratios[i]) < .02 &&
+            [...node.querySelectorAll('strong,button,span,small,b')].every(item => {
+              if (!item.offsetWidth) return true;
+              const t = item.getBoundingClientRect();
+              return t.left >= r.left && t.right <= r.right && t.bottom <= r.bottom &&
+                rects.slice(i+1).every(o => t.right <= o.left || t.bottom <= o.top || t.left >= o.right);
+            });
         });
       }));
       await click('[data-mobile]');
