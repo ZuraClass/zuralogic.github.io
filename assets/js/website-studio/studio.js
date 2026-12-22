@@ -1,4 +1,4 @@
-import { createStore } from './store.js';
+import { createStore, snapshot } from './store.js';
 import { configure, errors, paintColor, refreshFeature } from './configurator.js';
 import { steps, options } from './registry.js';
 import { messages } from './i18n.js';
@@ -28,23 +28,7 @@ const shell = `
         <button data-action="next"><span data-copy="next"></span> →</button>
       </div>
     </div>
-    <div class="ws-preview">
-      <strong data-copy="sample"></strong>
-      <div class="ws-browser" aria-hidden="true">
-        <div class="ws-bar"><i></i><i></i><i></i></div>
-        <div class="ws-landscape">
-          <svg viewBox="0 0 500 170" preserveAspectRatio="none">
-            <circle cx="366" cy="56" r="27" fill="#fff4d5"/>
-            <path fill="#a6b7ef" d="M0 148L90 57L168 130L296 35L500 155V170H0Z"/>
-            <path fill="#758dd6" d="M0 125Q96 65 207 120T500 66V170H0Z"/>
-            <path fill="#425ab0" d="M0 116Q120 192 283 120T500 120V170H0Z"/>
-            <path fill="#263976" d="M0 151Q96 108 228 151T500 136V170H0Z"/>
-          </svg>
-        </div>
-        <div class="ws-blocks"><i></i><i></i><i></i></div>
-      </div>
-      <p data-copy="note"></p>
-    </div>
+    <div class="ws-preview"><p data-copy="loadingPreview"></p></div>
   </div>
   <dialog aria-labelledby="ws-question" aria-describedby="ws-warning">
     <h3 id="ws-question"></h3><p id="ws-warning"></p>
@@ -69,7 +53,37 @@ export function mount(root, host) {
   const dialog = find('dialog');
   const other = host === 'id' ? 'en' : 'id';
 
+  // Load on first visible preview only, including a mobile mode change.
+  const preview=find('.ws-preview');
+  let draw, loading=false, frame=0, clear=false;
+  function schedule(reset=false) {
+    clear ||= reset;
+    if (frame) return;
+    frame=requestAnimationFrame(async()=>{
+      frame=0;
+      if (!preview.clientWidth) return;
+      if (!draw) {
+        if (loading) return;
+        loading=true;
+        try {
+          const module=await import('./preview.js');
+          draw=await module.mountPreview(preview);
+        } catch {
+          const fallback=preview.querySelector('p');
+          fallback.dataset.copy='previewError';
+          fallback.textContent=messages[store.current.ui.locale].previewError;
+          if (preview.shadowRoot) preview.shadowRoot.replaceChildren(document.createElement('slot'));
+          return;
+        }
+      }
+      draw(snapshot(store.current),clear);
+      clear=false;
+    });
+  }
+  new ResizeObserver(()=>schedule()).observe(preview);
+
   function render() {
+    schedule();
     const { ui } = store.current;
     const copy = messages[ui.locale];
     const index = steps.indexOf(ui.step);
@@ -121,6 +135,7 @@ export function mount(root, host) {
     const input=event.target;
     if (!['text','textarea'].includes(input.type)) return;
     store.change(input.dataset.field,input.value);
+    schedule();
     errors(fields,store.current,messages[store.current.ui.locale]);
     if (input.dataset.field==='primaryColor') paintColor(fields,input.value);
   });
@@ -128,6 +143,7 @@ export function mount(root, host) {
     const input=event.target;
     if (!['select-one','checkbox','radio'].includes(input.type)) return;
     const proposal=store.change(input.dataset.field,input.value);
+    schedule();
     if (!proposal && refreshFeature(input,store.current,messages[store.current.ui.locale])) return;
     render();
     restore(input.id);
@@ -165,6 +181,7 @@ export function mount(root, host) {
       case 'leave':
         dialog.close();
         store.update('reset');
+        schedule(true);
         render();
         return window.ZLLocale.switchPage();
       case 'keep':
@@ -183,6 +200,7 @@ export function mount(root, host) {
           return;
         }
         store.update('reset');
+        schedule(true);
         break;
       case 'configure':
       case 'preview':

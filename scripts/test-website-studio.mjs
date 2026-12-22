@@ -59,10 +59,11 @@ try {
       await root.waitFor();
       await trigger.click();
       assert.equal(await root.locator('ol').count(),1);
-      assert.equal(requests.filter(u=>u.includes('website-studio')).length,9);
+      const previewAsset = url => /\/website-studio\/(preview(-content|-sections)?\.js|other\.webp|retail\.webp)$|\/zl-website-preview\.css$/.test(url);
+      assert.equal(requests.filter(u=>u.includes('website-studio') && !previewAsset(u)).length,9);
       assert.equal(await root.getAttribute('lang'),locale);
       await page.evaluate(()=>document.fonts.ready);
-      const count = requests.length;
+      const count = requests.filter(u=>!previewAsset(u)).length;
       const field = id => root.locator('#ws-'+id);
       const group = id => root.locator('[data-group="'+id+'"] summary');
       await action('next').click();
@@ -159,7 +160,7 @@ try {
       assert.equal(await root.getAttribute('lang'),other);
       assert.equal(await name.inputValue(),business);
       assert.equal(page.url(),url);
-      assert.equal(requests.length,count);
+      assert.equal(requests.filter(u=>!previewAsset(u)).length,count);
       assert(await page.evaluate(() => !JSON.stringify([localStorage,sessionStorage,history.state,document.cookie]).includes('onerror')));
       await action('reset').click();
       await action('confirm').click();

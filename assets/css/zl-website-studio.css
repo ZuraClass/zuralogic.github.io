@@ -31,7 +31,7 @@
   box-shadow: 0 0 0 6px white;
 }
 #ws-app .ws-tools, #ws-app .ws-tools :is(strong,label), #ws-app li,
-#ws-app .ws-actions, #ws-app .ws-industry, #ws-app .ws-bar {
+#ws-app .ws-actions, #ws-app .ws-industry {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -80,7 +80,7 @@
   min-width: 0;
   min-height: 420px;
 }
-#ws-app small, #ws-app .ws-preview strong {
+#ws-app small {
   font-size: 12px;
   font-weight: 750;
   color: var(--ws-accent);
@@ -99,30 +99,12 @@
 #ws-app :is([data-action=next],[data-action=keep],[data-action=confirm]) { background: var(--ws-accent); color: white; border-color: transparent }
 #ws-app .ws-preview {
   container: ws-preview / inline-size;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  text-align: center;
-  background: radial-gradient(#6075a82e 1px,transparent 1px) 0 0/16px 16px,
-    linear-gradient(135deg,#ecf5ff,#e1e7ff 55%,#f1eaff);
+  padding: 0;
+  align-self: start;
+  min-height: clamp(550px,71vh,760px);
+  background: #edf2fe;
 }
-#ws-app .ws-preview p { color: #374562 }
-#ws-app .ws-browser {
-  width: min(92%, 460px);
-  aspect-ratio: 1.72;
-  border-radius: 12px;
-  box-shadow: 0 18px 36px -15px #354e9666;
-  background: white;
-  padding: 0 4% 4%;
-  display: grid;
-  grid-template-rows: 16% 62% 1fr;
-}
-#ws-app .ws-bar { gap: 5px }
-#ws-app .ws-bar i { background: #adbbe0; width: 7px; height: 7px; border-radius: 50% }
-#ws-app .ws-landscape { background: linear-gradient(#b7ccff,#f8dbed); border-radius: 6px; min-height: 0 }
-#ws-app .ws-landscape svg { display: block; width: 100%; height: 100%; border-radius: inherit }
-#ws-app .ws-blocks { display: flex; gap: 5%; padding-top: 4% }
-#ws-app .ws-blocks i { flex: 1; border-radius: 4px; background: #e7ecfa }
+#ws-app .ws-preview > p { padding: 20px }
 #ws-app dialog { border: none; border-radius: 18px; padding: 24px; width: min(430px,94%); color: var(--ink) }
 #ws-app dialog::backdrop { background: #09152ac9 }
 #ws-app dialog button { display: block; width: 100%; margin-top: 12px }
@@ -145,9 +127,9 @@
   #ws-app .ws-tools label { flex: 1; flex-wrap: wrap; gap: 4px; font-size: 13px }
   #ws-app .ws-tools { align-items: end; gap: 8px }
   #ws-app .ws-tools :is(select,button) { padding-inline: 6px; font-size: 13px }
-  #ws-app .ws-form, #ws-app .ws-preview { padding: 16px; min-height: 350px }
+  #ws-app .ws-form { padding: 16px; min-height: 350px }
   #ws-app .ws-actions button { padding-inline: 9px }
-  #ws-app .ws-browser { width: 100% }
+  #ws-app .ws-preview { min-height: clamp(565px,83dvh,830px) }
 }
 
 /* Configuration fields stay inside the existing Studio panel. */
