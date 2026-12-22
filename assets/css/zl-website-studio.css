@@ -149,3 +149,48 @@
   #ws-app .ws-actions button { padding-inline: 9px }
   #ws-app .ws-browser { width: 100% }
 }
+
+/* Configuration fields stay inside the existing Studio panel. */
+#ws-app .ws-fields { display: grid; gap: 16px; grid-template-columns: minmax(0,1fr) }
+#ws-app .ws-field { display: grid; gap: 5px; min-width: 0 }
+#ws-app .ws-fields :is(select,input:not([type=checkbox],[type=radio]),textarea) {
+  width: 100%; min-width: 0; min-height: 46px; padding: 9px 10px; margin: 0;
+  color: var(--ink); background: white; font: 400 16px/1.5 Inter,sans-serif;
+  border: 1px solid #73839e; border-radius: 9px;
+}
+#ws-app textarea { resize: vertical; min-height: 82px }
+#ws-app .ws-fields details { border-block-start: 1px solid var(--line); padding-top: 4px }
+#ws-app .ws-fields summary { cursor: pointer; padding: 11px 0; min-height: 46px }
+#ws-app .ws-fields summary b {
+  float: right; color: #2942a2; background: #eaf0ff; text-align: center;
+  font-size: 13px; min-width: 24px; border-radius: 8px; padding: 2px 5px;
+}
+#ws-app .ws-fields fieldset { margin: 0; padding: 0; min-width: 0; border: 0 }
+#ws-app .ws-fields legend { padding: 0; font-size: 15px }
+#ws-app .ws-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+#ws-app .ws-choice {
+  display: flex; align-items: center; gap: 10px; margin-top: 7px; padding: 10px;
+  border: 1px solid var(--line); border-radius: 10px; min-height: 46px; cursor: pointer;
+}
+#ws-app .ws-choice:has(:checked) { border-color: var(--ws-accent); background: #eff3ff }
+#ws-app .ws-choice:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 1px }
+#ws-app .ws-choice input {
+  min-height: 0; width: 18px; height: 18px; flex: none; margin: 0;
+  padding: 0; accent-color: var(--ws-accent); cursor: pointer;
+}
+#ws-app .ws-hint { display: block; color: #465974; font-size: 13px; font-weight: 450 }
+#ws-app .ws-error { color: #a61c38; font-size: 13px }
+#ws-app .ws-fields [aria-invalid=true] { border-color: #a61c38 }
+#ws-app .ws-tip { color: #213b90; background: #edf2ff; padding: 12px; border-radius: 10px }
+#ws-app .ws-palette { display: flex; gap: 6px; flex-wrap: wrap }
+#ws-app .ws-palette button { padding: 8px }
+#ws-app .ws-chip { padding: 10px; border-radius: 8px; text-align: center }
+#ws-app .ws-fields :is(dl,h4,dd) { margin: 0 }
+#ws-app .ws-fields h4 { color: var(--ws-accent); font-size: 16px; border-top: 1px solid var(--line); padding-top: 16px }
+#ws-app .ws-fields dt { font-size: 13px; color: var(--muted); margin-bottom: 2px }
+#ws-app .ws-fields dd { margin-bottom: 12px; font-weight: 500; white-space: pre-wrap }
+#ws-app #ws-warning span { display: block; font-weight: 600; margin-top: 6px }
+#ws-app dialog { max-height: 90dvh; overflow: auto }
+@media(max-width:960px) {
+  #ws-app .ws-tools label { flex-wrap: wrap }
+}

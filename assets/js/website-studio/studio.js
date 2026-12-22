@@ -1,8 +1,9 @@
 import { createStore } from './store.js';
-import { steps, example } from './registry.js';
+import { configure, errors, paintColor } from './configurator.js';
+import { steps, options } from './registry.js';
 import { messages } from './i18n.js';
 
-// Static markup only. The sample name stays in the native input and store.
+// Static markup only. Dynamic labels and configuration values use DOM text nodes.
 const shell = `
   <div class="ws-tools">
     <strong><i aria-hidden="true"></i>Website Studio</strong>
@@ -21,17 +22,7 @@ const shell = `
       <small></small>
       <h3 tabindex="-1"></h3>
       <p class="ws-description"></p>
-      <div class="ws-fields">
-        <label><span data-copy="name"></span>
-          <input type="text" maxlength="80" autocomplete="off" spellcheck="false" dir="auto">
-        </label>
-        <div class="ws-industry">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 21h20M5 21V4l11-2v19M16 10h4v11M8 8h2m2 0h1M8 12h2m2 0h1M8 16h2m2 0h1"/>
-          </svg>
-          <div><span data-copy="industry"></span><strong></strong></div>
-        </div>
-      </div>
+      <div class="ws-fields"></div>
       <div class="ws-actions">
         <button data-action="back">← <span data-copy="back"></span></button>
         <button data-action="next"><span data-copy="next"></span> →</button>
@@ -71,14 +62,15 @@ export function mount(root, host) {
   root.tabIndex = -1;
   root.setAttribute('role', 'region');
   root.setAttribute('aria-label', 'Website Studio');
-  const input = find('input');
+  const fields = find('.ws-fields');
+  let pending;
   const language = find('select');
   const title = find('h3');
   const dialog = find('dialog');
   const other = host === 'id' ? 'en' : 'id';
 
   function render() {
-    const { ui, business } = store.current;
+    const { ui } = store.current;
     const copy = messages[ui.locale];
     const index = steps.indexOf(ui.step);
     root.lang = language.value = ui.locale;
@@ -88,7 +80,9 @@ export function mount(root, host) {
     root.querySelectorAll('li').forEach((item, i) => {
       if (i === index) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
-      item.querySelector('b').textContent = i < index ? '✓' : i + 1;
+      const done = store.current.validation.complete.includes(steps[i]) && i !== index;
+      item.querySelector('b').textContent = done ? '✓' : i + 1;
+      item.setAttribute('aria-label', copy[steps[i]] + (done ? ' · '+copy.complete : ''));
     });
     for (const mode of ['configure', 'preview']) {
       button(mode).setAttribute('aria-pressed', String(mode === ui.mode));
@@ -96,10 +90,7 @@ export function mount(root, host) {
     find('small').textContent = [copy.progress, index+1, copy.of, steps.length].join(' ');
     title.textContent = copy[ui.step];
     find('.ws-description').textContent = index ? copy[ui.step + 'Note'] : copy.intro;
-    find('.ws-fields').hidden = index !== 0;
-    find('.ws-industry strong').textContent = example[ui.locale + 'Label'];
-    input.placeholder = copy.hint;
-    if (input.value !== business.name) input.value = business.name;
+    configure(fields,store.current,copy);
     button('back').disabled = !index;
     button('next').hidden = index === steps.length - 1;
   }
@@ -108,12 +99,49 @@ export function mount(root, host) {
     const copy = messages[store.current.ui.locale];
     find('#ws-question').textContent = copy[kind + 'Title'];
     find('#ws-warning').textContent = copy[kind + 'Text'];
-    button('confirm').hidden = kind !== 'reset';
+    button('confirm').hidden = kind === 'switch';
+    button('confirm').textContent = kind==='change' ? copy.apply : copy.reset;
+    if (kind==='change') {
+      for (const {key,id,add} of pending.effects) {
+        const row = document.createElement('span');
+        row.textContent=(add?copy.add:copy.remove)+' · '+copy[key]+' · '+options[key][id].label[store.current.ui.locale];
+        find('#ws-warning').append(row);
+      }
+    }
     button('keep').hidden = button('leave').hidden = kind !== 'switch';
     dialog.showModal();
   }
 
-  input.addEventListener('input', () => store.update('name', input.value));
+  function restore(id) {
+    const target = id ? document.getElementById(id) : null;
+    if (target && root.contains(target)) target.focus({preventScroll:true});
+  }
+  dialog.addEventListener('cancel', () => { pending=null; });
+  fields.addEventListener('input', event => {
+    const input=event.target;
+    if (!['text','textarea'].includes(input.type)) return;
+    store.change(input.dataset.field,input.value);
+    errors(fields,store.current,messages[store.current.ui.locale]);
+    if (input.dataset.field==='primaryColor') paintColor(fields,input.value);
+  });
+  fields.addEventListener('change', event => {
+    const input=event.target;
+    if (!['select-one','checkbox','radio'].includes(input.type)) return;
+    const proposal=store.change(input.dataset.field,input.value);
+    render();
+    restore(input.id);
+    if (proposal) {
+      pending={...proposal,focus:input.id};
+      ask('change');
+    }
+  });
+  fields.addEventListener('click',event=>{
+    const color=event.target.dataset.color;
+    if (!color) return;
+    store.change('primaryColor',color);
+    render();
+    find('#ws-primaryColor').focus();
+  });
   language.addEventListener('change', () => {
     store.update('locale', language.value);
     render();
@@ -132,7 +160,7 @@ export function mount(root, host) {
     const action = event.target.closest('button')?.dataset.action;
     switch (action) {
       case 'reset': return ask('reset');
-      case 'cancel': return dialog.close();
+      case 'cancel': pending=null; return dialog.close();
       case 'leave':
         dialog.close();
         store.update('reset');
@@ -145,6 +173,14 @@ export function mount(root, host) {
         return language.focus();
       case 'confirm':
         dialog.close();
+        if (pending) {
+          const proposal=pending;
+          pending=null;
+          proposal.confirm();
+          render();
+          restore(proposal.focus);
+          return;
+        }
         store.update('reset');
         break;
       case 'configure':
@@ -153,8 +189,13 @@ export function mount(root, host) {
         return render();
       case 'next':
       case 'back': {
-        const index = steps.indexOf(store.current.ui.step);
-        store.update('step', steps[index + (action === 'next' ? 1 : -1)]);
+        const previous=store.current.ui.step;
+        store.update(action);
+        if (previous===store.current.ui.step) {
+          render();
+          find('[aria-invalid="true"]')?.focus();
+          return;
+        }
         break;
       }
       default: return;
