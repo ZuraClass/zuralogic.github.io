@@ -102,6 +102,12 @@ try {
         await action('next').click();
         assert.equal(await root.locator('[aria-current=step] b').innerText(),String(i));
         if (i===3) {
+          const leadCount=group('leads').locator('b');
+          await field('selected-whatsapp').press('Space');
+          assert.equal(await leadCount.innerText(),'1');
+          assert(await field('selected-whatsapp').evaluate(el=>document.activeElement===el));
+          await field('selected-whatsapp').press('Space');
+          assert.equal(await leadCount.innerText(),'0');
           await group('leads').click();
           await group('commerce').click();
           await field('selected-payment_gateway').press('Space');

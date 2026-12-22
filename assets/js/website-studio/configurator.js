@@ -33,6 +33,21 @@ export function errors(root,state,t) {
   }
 }
 
+// An independent checkbox change already has native focus and checked state.
+// Rebuild only when related controls, warnings or a confirmation may change.
+export function refreshFeature(input,state,t) {
+  if (input.dataset.field!=='selected') return false;
+  const id=input.value;
+  if (id==='multilingual' || options.selected[id].kind==='advanced') return false;
+  const panel=input.closest('details');
+  panel.querySelector('summary b').textContent=String(state.features.selected.filter(key=>
+    options.selected[key].group===panel.dataset.group).length);
+  const hint=input.parentElement.querySelector('.ws-reason');
+  const reason=suggestions(state)['selected.'+id];
+  hint.textContent=reason ? (reason==='industry'?t.forIndustry:t.forType) : '';
+  return true;
+}
+
 export function configure(root,state,t) {
   const {business:b,structure:s,features:f,design:d,ui}=state;
   const locale=ui.locale;
@@ -127,8 +142,11 @@ export function configure(root,state,t) {
       if (entry.requires?.length) info.push(t.needs+' '+entry.requires.map(x=>label('selected',x)).join(', '));
       if (key==='selected' && id==='blog') info.push(t.blogRule);
       const reason=reasons[key+'.'+id];
-      if (reason) info.push(reason==='industry'?t.forIndustry:t.forType);
       if (info.length) desc.append(element('span',info.join(' · '),'ws-hint'));
+      if (reason || key==='selected') {
+        const text=reason ? (reason==='industry'?t.forIndustry:t.forType) : '';
+        desc.append(element('span',text,'ws-hint ws-reason'));
+      }
       card.append(input,desc);
       group.append(card);
     }

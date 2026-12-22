@@ -1,5 +1,5 @@
 import { createStore } from './store.js';
-import { configure, errors, paintColor } from './configurator.js';
+import { configure, errors, paintColor, refreshFeature } from './configurator.js';
 import { steps, options } from './registry.js';
 import { messages } from './i18n.js';
 
@@ -128,6 +128,7 @@ export function mount(root, host) {
     const input=event.target;
     if (!['select-one','checkbox','radio'].includes(input.type)) return;
     const proposal=store.change(input.dataset.field,input.value);
+    if (!proposal && refreshFeature(input,store.current,messages[store.current.ui.locale])) return;
     render();
     restore(input.id);
     if (proposal) {
