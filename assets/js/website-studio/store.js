@@ -1,4 +1,4 @@
-import { defaults, budgets, issuesFor } from './brief.js';
+import { defaults, budgets, choices, issuesFor } from './brief.js';
 import { steps, colors } from './registry.js';
 import { plan, validate, languages, foreground } from './rules.js';
 import { effectiveType } from './recommendations.js';
@@ -64,7 +64,8 @@ export function createStore(locale) {
       const next=structuredClone(current);
       let effects=[];
       if (Object.hasOwn(defaults,field)) {
-        if (typeof value!=='string' || (field==='budget' && !budgets.includes(value))) throw new RangeError(field);
+        const allowed=field==='budget'?budgets:choices[field];
+        if (typeof value!=='string' || (allowed && !allowed.includes(value))) throw new RangeError(field);
         next.brief[field]=value;
       } else effects=plan(next,field,value,draft);
       next.provenance.dirty=JSON.stringify([next.business,next.structure,next.features,next.design,next.brief])!==baseline ||

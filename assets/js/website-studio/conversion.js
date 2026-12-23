@@ -1,4 +1,4 @@
-import { budgets, defaults, requirements, serialize } from './brief.js';
+import { budgets, choices, defaults, requirements, serialize } from './brief.js';
 import { snapshot } from './store.js';
 import { destination, personalized } from './whatsapp.js';
 
@@ -9,7 +9,7 @@ function node(tag,text='',className='') {
   return el;
 }
 
-export function review(root,store,t,schedule) {
+export function review(root,store,t,schedule,track) {
   const opened=new Set(Array.from(root.querySelectorAll('details[open]'),el=>el.dataset.group));
   root.replaceChildren();
   root.dataset.step='review';
@@ -27,7 +27,8 @@ export function review(root,store,t,schedule) {
   function field(parent,key) {
     const wrap=node('div','','ws-field');
     const label=node('label',key==='name'?t.businessName:t[key]);
-    const input=node(key==='budget'?'select':key==='notes'?'textarea':'input');
+    const ids=key==='budget'?budgets:choices[key];
+    const input=node(ids?'select':key==='notes'?'textarea':'input');
     const error=node('span','','ws-error');
     input.id=label.htmlFor='ws-'+key;
     error.id=input.id+'-error';
@@ -36,8 +37,9 @@ export function review(root,store,t,schedule) {
     input.required=key==='name'||key==='contactName';
     input.setAttribute('aria-describedby',error.id);
     input.dir='auto';
+    if (ids) for (const id of ids) input.add(new Option(t[id],id));
+    if (key==='targetLaunch') wrap.append(node('p',t.launchHint,'ws-hint'));
     if (key==='budget') {
-      for (const id of budgets) input.add(new Option(t[id],id));
       wrap.append(node('p',t.planning,'ws-hint'));
     }
     if (key.endsWith('Website')) input.placeholder='https://';
@@ -47,7 +49,7 @@ export function review(root,store,t,schedule) {
     wrap.append(label,input,error);
     parent.append(wrap);
     controls.set(key,{wrap,input,error});
-    input.addEventListener(key==='budget'?'change':'input',()=>{
+    input.addEventListener(ids?'change':'input',()=>{
       store.change(key,input.value,true);
       refresh(key==='name');
       if (key==='name') schedule();
@@ -100,6 +102,7 @@ export function review(root,store,t,schedule) {
       error.hidden=!show;
     }
     const message=serialize(data,groups);
+    if (message) track('complete',{page_count:data.structure.pages.length,feature_count:data.features.selected.length});
     if (output.value!==message) output.value=message;
     output.hidden=label.hidden=copy.hidden=!message;
     hint.hidden=Boolean(message);
@@ -115,6 +118,7 @@ export function review(root,store,t,schedule) {
     attempted=true;
     const message=refresh(true);
     if (!message) {
+      track('error',{error_code:'invalid_brief'});
       const first=root.querySelector('[aria-invalid=true]');
       if (optional.contains(first)) optional.open=true;
       first?.focus();
@@ -123,19 +127,22 @@ export function review(root,store,t,schedule) {
     const url=personalized(message);
     feedback(url?t.paste:t.long+' '+t.paste);
     if (url) {
+      track('whatsapp_click',{cta_location:'brief'});
       try { window.open(url,'_blank','noopener,noreferrer'); }
-      catch { feedback(t.paste); }
-    }
+      catch { track('error',{error_code:'popup'}); feedback(t.paste); }
+    } else track('error',{error_code:'too_long'});
   };
+  direct.onclick=()=>track('whatsapp_click',{cta_location:'direct'});
   copy.onclick=async()=>{
     const message=output.value;
     if (!message) return;
     const current=()=>output.isConnected && output.value===message;
     try {
       await navigator.clipboard.writeText(message);
-      if (current()) feedback(t.copied);
+      if (current()) { feedback(t.copied); track('brief_copy'); }
     } catch {
       if (!current()) return;
+      track('error',{error_code:'clipboard'});
       output.focus();
       output.select();
       feedback(t.manual);

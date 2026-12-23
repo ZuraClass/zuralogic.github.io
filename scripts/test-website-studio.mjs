@@ -179,9 +179,9 @@ try {
       page.setDefaultTimeout(5000);
       await page.route('**/'+failure, r=>r.abort());
       await page.goto(url+'#website-studio');
-      const link = page.locator('#website-studio a');
+      const link = page.locator('#website-studio .intro a[href^="https://wa.me/"]');
       assert(await link.isVisible());
-      assert.equal(await link.getAttribute('href'), await page.locator('.hero .actions a').first().getAttribute('href'));
+      assert.equal(await link.getAttribute('href'), await page.locator('.hero .actions a').nth(1).getAttribute('href'));
       if (failure==='none') {
         await page.locator('#ws-app').waitFor();
         await page.locator('#ws-name').fill(sample);

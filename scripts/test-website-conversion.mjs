@@ -89,9 +89,9 @@ try {
     await field('existingWebsite').fill('https://example.org/?q=a+b&z=2');
     await field('referenceWebsite').fill('http://example.org/demo');
     const en=locale==='en';
-    await field('logoAvailability').fill(en?'Ready':'Tersedia');
-    await field('contentReadiness').fill(en?'In progress':'Sedang disiapkan');
-    await field('targetLaunch').fill(en?'Flexible':'Fleksibel');
+    await field('logoAvailability').selectOption('available');
+    await field('contentReadiness').selectOption('partially_ready');
+    await field('targetLaunch').selectOption('flexible');
     const ranges=en?['Undecided','Below IDR 3 million','IDR 3 to under 5 million','IDR 5 to under 10 million','IDR 10–25 million inclusive','Above IDR 25 million','Other currency']:
       ['Belum ditentukan','Di bawah Rp3 juta','Rp3 juta hingga di bawah Rp5 juta','Rp5 juta hingga di bawah Rp10 juta','Rp10–25 juta (inklusif)','Di atas Rp25 juta','Mata uang lain'];
     assert.deepEqual(await field('budget').locator('option').allTextContents(),ranges);
@@ -101,6 +101,7 @@ try {
     }
     await field('budget').selectOption('custom');
     await field('customBudget').fill('SGD 800');
+    for (const label of en?['Available','Partially ready','Flexible']:['Tersedia','Sebagian siap','Fleksibel']) assert((await message.inputValue()).includes(label));
     await field('notes').fill(en?'Please include a product gallery.':'Mohon sertakan galeri produk.');
     await fits();
     await capture('details');
@@ -159,7 +160,8 @@ try {
     await field('primaryObjective').selectOption('online_sales');
     await next(); await field('type').selectOption('ecommerce'); await next(); await next(); await next();
     assert.equal(await field('budget').inputValue(),'undecided');
-    for (const id of ['contactName','notes','existingWebsite','referenceWebsite','targetLaunch','customBudget','logoAvailability','contentReadiness']) assert.equal(await field(id).inputValue(),'');
+    for (const id of ['targetLaunch','logoAvailability','contentReadiness']) assert.equal(await field(id).inputValue(),'undecided');
+    for (const id of ['contactName','notes','existingWebsite','referenceWebsite','customBudget']) assert.equal(await field(id).inputValue(),'');
     assert.deepEqual(failures,[]);
     console.log('PASS',locale,width,'validation review edits budgets exact handoff clipboard fallback privacy reset reflow');
     await page.close();

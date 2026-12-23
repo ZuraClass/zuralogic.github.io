@@ -3,6 +3,30 @@ const section = document.getElementById('website-studio');
 const app = section.querySelector('#ws-app');
 const trigger = section.querySelector('[aria-controls="ws-app"]');
 const error = section.querySelector('[role="status"]');
+const language=document.documentElement.lang;
+const analyticsSettings=null;
+let emit=()=>{};
+if (analyticsSettings) {
+  import('./analytics.js').then(({createAnalytics})=>{
+    emit=createAnalytics(analyticsSettings);
+  }).catch(()=>{});
+}
+const report=(name,fields)=>emit(name,language,fields);
+const intro=section.querySelector('.intro');
+if ('IntersectionObserver' in window) {
+  const observer=new IntersectionObserver(entries=>{
+    if (entries.some(entry=>entry.isIntersecting)) {
+      observer.disconnect();
+      report('view');
+    }
+  });
+  observer.observe(intro);
+}
+for (const [location,parent] of [['hero',document.querySelector('.hero .actions')],['intro',intro]]) {
+  parent.querySelector('a[href^="https://wa.me/6282177755114"]')?.addEventListener('click',()=>{
+    report('whatsapp_click',{cta_location:location});
+  });
+}
 let loading;
 
 function stylesheet() {
@@ -19,31 +43,39 @@ function stylesheet() {
   });
 }
 
-async function activate() {
+async function activate(explicit=false) {
   if (loading) return;
   if (app.hidden) {
     loading = true;
     error.hidden = true;
+    section.dataset.loading='';
+
     trigger.setAttribute('aria-busy', 'true');
     try {
       const [studio] = await Promise.all([import('./studio.js'), stylesheet()]);
-      studio.mount(app, document.documentElement.lang);
+      studio.mount(app,language,(...args)=>emit(...args));
       app.hidden = false;
       trigger.setAttribute('aria-expanded', 'true');
+      trigger.textContent=language==='id'?'Ke pengaturan →':'Go to controls →';
     } catch {
       error.hidden = false;
+      report('error',{error_code:'load'});
       return;
     } finally {
+      delete section.dataset.loading;
       loading = false;
       trigger.removeAttribute('aria-busy');
     }
   }
-  app.focus({preventScroll: true});
-  app.scrollIntoView({block: 'start', behavior: 'instant'});
+  // Fragment visits keep native focus and history. Only an explicit opener moves to controls.
+  if (explicit && (document.activeElement===trigger || document.activeElement===document.body)) {
+    app.focus({preventScroll:true});
+    app.scrollIntoView({block:'start',behavior:'instant'});
+  }
 }
 
 trigger.hidden = false;
-trigger.addEventListener('click', activate);
+trigger.addEventListener('click',()=>activate(true));
 function handleAnchor() {
   if (location.hash === '#website-studio') activate();
 }

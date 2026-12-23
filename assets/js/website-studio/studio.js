@@ -39,8 +39,18 @@ const shell = `
     <button data-action="cancel" data-copy="cancel" autofocus></button>
   </dialog>`;
 
-export function mount(root, host) {
+export function mount(root, host, emit=()=>{}) {
   const store = createStore(host);
+  const once=new Set();
+  function track(name,fields) {
+    if (name==='complete' || name==='preview_view') {
+      if (once.has(name)) return;
+      once.add(name);
+    }
+    emit(name,store.current.ui.locale,fields);
+  }
+  const stepFields=id=>({step_id:id,step_number:steps.indexOf(id)+1});
+  let lastStep;
   const find = selector => root.querySelector(selector);
   const button = action => find('[data-action="' + action + '"]');
   root.innerHTML = shell;
@@ -68,8 +78,9 @@ export function mount(root, host) {
         loading=true;
         try {
           const module=await import('./preview.js');
-          draw=await module.mountPreview(preview);
+          draw=await module.mountPreview(preview,track);
         } catch {
+          track('error',{error_code:'preview'});
           const fallback=preview.querySelector('p');
           fallback.dataset.copy='previewError';
           fallback.textContent=messages[store.current.ui.locale].previewError;
@@ -78,6 +89,7 @@ export function mount(root, host) {
         }
       }
       draw(snapshot(store.current,true),clear);
+      if (preview.clientWidth) track('preview_view');
       clear=false;
     });
   }
@@ -105,7 +117,11 @@ export function mount(root, host) {
     find('small').textContent = [copy.progress, index+1, copy.of, steps.length].join(' ');
     title.textContent = copy[ui.step];
     find('.ws-description').textContent = index ? copy[ui.step + 'Note'] : copy.intro;
-    if (ui.step==='review') review(fields,store,copy,schedule);
+    if (ui.step!==lastStep) {
+      lastStep=ui.step;
+      track('step_view',stepFields(ui.step));
+    }
+    if (ui.step==='review') review(fields,store,copy,schedule,track);
     else configure(fields,store.current,copy);
     button('back').disabled = !index;
     button('next').hidden = index === steps.length - 1;
@@ -146,7 +162,9 @@ export function mount(root, host) {
     if (store.current.ui.step==='review') return;
     const input=event.target;
     if (!['select-one','checkbox','radio'].includes(input.type)) return;
+    const before=store.current.structure.type;
     const proposal=store.change(input.dataset.field,input.value);
+    if (before!==store.current.structure.type) track('type_select',{website_type:store.current.structure.type});
     schedule();
     if (!proposal && refreshFeature(input,store.current,messages[store.current.ui.locale])) return;
     render();
@@ -198,11 +216,16 @@ export function mount(root, host) {
         if (pending) {
           const proposal=pending;
           pending=null;
+          const before=store.current.structure.type;
           proposal.confirm();
+          if (before!==store.current.structure.type) track('type_select',{website_type:store.current.structure.type});
           render();
           restore(proposal.focus);
           return;
         }
+        track('reset');
+        once.clear();
+        lastStep=null;
         store.update('reset');
         schedule(true);
         break;
@@ -218,10 +241,12 @@ export function mount(root, host) {
         const previous=store.current.ui.step;
         store.update(action);
         if (previous===store.current.ui.step) {
+          track('error',{error_code:'invalid_step'});
           render();
           find('[aria-invalid="true"]')?.focus();
           return;
         }
+        if (action==='next') track('step_complete',stepFields(previous));
         break;
       }
       default: return;
@@ -229,5 +254,6 @@ export function mount(root, host) {
     render();
     title.focus();
   });
+  track('start');
   render();
 }

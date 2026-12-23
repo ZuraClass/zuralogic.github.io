@@ -8,7 +8,7 @@ const initial=()=>({
 });
 
 // The only input is a normalized, frozen snapshot. There is no store reference.
-export async function mountPreview(host) {
+export async function mountPreview(host,track=()=>{}) {
   const shadow=host.attachShadow({mode:'open'});
   const sheet=node('link');
   sheet.rel='stylesheet';
@@ -250,6 +250,7 @@ export async function mountPreview(host) {
     switch (command) {
       case 'expand': return dialog.open?collapse():move(true);
       case 'device':
+        if (local.device!==value) track('device_select',{device_mode:value});
         local.device=value;
         local.reading=false;
         closeMenu();

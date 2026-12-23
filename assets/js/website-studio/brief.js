@@ -3,8 +3,13 @@ import { messages } from './i18n.js';
 import { limits } from './rules.js';
 
 export const budgets=Object.freeze(['undecided','under_3m','3m_5m','5m_10m','10m_25m','above_25m','custom']);
+export const choices={
+  logoAvailability:['available','needs_creation','undecided'],
+  contentReadiness:['content_ready','partially_ready','not_ready','undecided'],
+  targetLaunch:['within_month','one_to_three','over_three','flexible','undecided']
+};
 export const defaults=Object.freeze({contactName:'',existingWebsite:'',referenceWebsite:'',
-  logoAvailability:'',contentReadiness:'',budget:'undecided',customBudget:'',targetLaunch:'',notes:''});
+  logoAvailability:'undecided',contentReadiness:'undecided',budget:'undecided',customBudget:'',targetLaunch:'undecided',notes:''});
 
 function safeUrl(value) {
   if (!/^https?:\/\/[^/?#@]+(?:[/?#]|$)/i.test(value) || /[\s\\\x00-\x1f\x7f]/.test(value)) return false;
@@ -26,6 +31,9 @@ export function issuesFor({business,brief}) {
     else if (value.trim() && !safeUrl(value.trim())) issues[key]='unsafe';
   }
   if (brief.notes.length>500) issues.notes='max500';
+  for (const [key,ids] of Object.entries(choices)) {
+    if (!ids.includes(brief[key])) issues[key]='choose';
+  }
   if (!budgets.includes(brief.budget)) issues.budget='choose';
   return issues;
 }
@@ -65,7 +73,7 @@ export function serialize(data,groups=requirements(data)) {
   lines.push('',t.project);
   for (const key of Object.keys(defaults)) {
     if (key==='contactName' || key==='customBudget') continue;
-    let value=b[key];
+    let value=choices[key]?t[b[key]]:b[key];
     if (key==='budget') value=value==='custom'?b.customBudget.trim()||t.undecided:t[value];
     if (value.trim()) lines.push(t[key]+': '+value);
   }
