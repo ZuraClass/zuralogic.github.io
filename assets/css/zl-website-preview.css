@@ -54,7 +54,7 @@ button:hover,summary:hover { text-decoration:underline; text-underline-offset:4p
 .site :is(h2,h3,h4) { font-family:var(--face); text-wrap:balance; letter-spacing:-.045em; line-height:1.08 }
 .site h2 { font-size:clamp(38px,5.1cqi,86px); max-width:19ch }
 .site h3 { font-size:clamp(28px,3.1cqi,54px); margin-bottom:30px }
-.site h4 { font-size:clamp(21px,1.8cqi,30px) }
+.site h4, .site .overview h3 { font-size:clamp(21px,1.8cqi,30px); margin:0 }
 .site p { color:var(--quiet); max-width:55ch }
 .site button,.site input,.site select { border-radius:var(--radius); max-width:100%; min-width:0 }
 .site :is(input,select) { border:1px solid var(--quiet); background:var(--surface); color:var(--ink); padding:11px 16px }
@@ -170,3 +170,8 @@ summary { padding:12px }
 .site .floating { display:block; margin:20px var(--gutter) 20px auto; box-shadow:0 8px 16px #0002 }
 .site .body:has(.floating) { position:relative }
 .site .requirements { white-space:pre-wrap }
+
+@media (forced-colors:active) {
+  :focus-visible { outline:3px solid Highlight }
+  button { border:1px solid ButtonText }
+}

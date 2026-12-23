@@ -109,7 +109,7 @@
 #ws-app dialog::backdrop { background: #09152ac9 }
 #ws-app dialog button { display: block; width: 100%; margin-top: 12px }
 @media (min-width: 1000px) and (min-height: 820px) {
-  #ws-app .ws-preview { position: sticky; top: 120px; align-self: start; min-height: 450px }
+  #ws-app .ws-preview { position: sticky; top: 120px; align-self: start }
 }
 @media (max-width: 960px) {
   #ws-app .ws-columns { display: block }
@@ -184,3 +184,12 @@
 #ws-app .ws-proceed { background: var(--ws-accent); color: white; min-height: 50px; font-size: 16px }
 #ws-app .ws-direct { color: var(--ws-accent); text-align: center; padding: 11px 0; min-height: 44px; text-decoration: underline }
 #ws-app [data-step=review] [hidden] { display: none }
+
+/* Retain focus, control boundaries and selection without gradients or shadows. */
+#ws-app .ws-fields .ws-choice, #ws-app .ws-form button { border-color: #74839c }
+#ws-app .ws-form button.ws-proceed { border-color: var(--ws-accent) }
+@media (forced-colors:active) {
+  #ws-app :focus-visible { outline: 3px solid Highlight }
+  #ws-app .ws-choice:has(:checked) { border: 2px solid Highlight }
+  #ws-app [aria-current=step] { text-decoration: underline }
+}

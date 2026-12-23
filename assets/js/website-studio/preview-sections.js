@@ -110,20 +110,20 @@ function hero(c) {
   image.append(node('span','caption',c.items[0]));
   el.append(text,image);
   if (home && !s.type && s.sections.length===2) {
-    const overview=cards(c,c.items,'services_grid');
+    const overview=cards(c,c.items,'services_grid','h3');
     overview.classList.add('overview');
     el.append(overview);
   }
   return el;
 }
 
-function cards(c,items,kind) {
+function cards(c,items,kind,heading='h4') {
   const grid=node('div','grid');
   items.forEach((item,i)=>{
     const entry=node('article','card');
     if (['gallery','portfolio_grid','products_grid'].includes(kind)) entry.append(photo(c,i));
     else entry.append(node('b','num','0'+(i+1)));
-    entry.append(node('h4','',item));
+    entry.append(node(heading,'',item));
     if (['services_grid','portfolio_grid','latest_articles','products_grid','gallery'].includes(kind)) {
       entry.append(button(kind==='gallery'?c.t.view:c.t.details,'detail',String(i),'minor'));
     }

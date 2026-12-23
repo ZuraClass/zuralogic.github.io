@@ -45,6 +45,9 @@ function stylesheet() {
 
 async function activate(explicit=false) {
   if (loading) return;
+  const fresh=app.hidden;
+  const initialFocus=document.activeElement;
+  const initialScroll=window.scrollY;
   if (app.hidden) {
     loading = true;
     error.hidden = true;
@@ -68,10 +71,16 @@ async function activate(explicit=false) {
     }
   }
   // Fragment visits keep native focus and history. Only an explicit opener moves to controls.
-  if (explicit && (document.activeElement===trigger || document.activeElement===document.body)) {
+  if (!explicit) return;
+  // Commit the new layout before scrolling. Never undo navigation during a slow import.
+  function focusControls() {
+    if (document.activeElement!==initialFocus || Math.abs(window.scrollY-initialScroll)>2) return;
+    if (initialFocus!==trigger && initialFocus!==document.body) return;
     app.focus({preventScroll:true});
     app.scrollIntoView({block:'start',behavior:'instant'});
   }
+  if (fresh) requestAnimationFrame(()=>requestAnimationFrame(focusControls));
+  else focusControls();
 }
 
 trigger.hidden = false;

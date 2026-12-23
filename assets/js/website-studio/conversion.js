@@ -70,6 +70,7 @@ export function review(root,store,t,schedule,track) {
   const hint=node('p',t.missing,'ws-tip');
   const status=node('p','','ws-tip');
   status.setAttribute('role','status');
+  status.setAttribute('aria-atomic','true');
   const proceed=node('button',t.proceed,'ws-proceed');
   const copy=node('button',t.copyBrief,'ws-copy');
   const direct=node('a',t.direct,'ws-direct');
@@ -107,11 +108,11 @@ export function review(root,store,t,schedule,track) {
     output.hidden=label.hidden=copy.hidden=!message;
     hint.hidden=Boolean(message);
     status.textContent='';
-    status.hidden=true;
+    status.classList.add('ws-sr');
     return message;
   }
   function feedback(text) {
-    status.hidden=false;
+    status.classList.remove('ws-sr');
     status.textContent=text;
   }
   proceed.onclick=()=>{
