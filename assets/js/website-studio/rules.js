@@ -46,11 +46,22 @@ export function validate(state) {
   if (f.selected.includes('blog') && !hasArticles(s)) issues.features.selected='blogRule';
   if (f.selected.some(id=>dependencies(id).some(dep=>!f.selected.includes(dep)))) issues.features.selected='needs';
   if (!hex.test(d.primaryColor)) issues.design.primaryColor='invalidColor';
+  // Keep oversized pasted drafts editable. Inactive fields never block progression.
+  for (const [key,max] of Object.entries(limits)) {
+    const step=['business','structure','features','design'].find(id=>Object.hasOwn(state[id],key));
+    if (state[step][key].length<=max || key==='primaryColor' ||
+        (key==='customIndustry' && b.industry!=='other') ||
+        (key==='customPage' && !s.pages.includes('custom_page')) ||
+        (key==='customRequirements' && s.type!=='custom') ||
+        (key==='languageText' && !f.selected.includes('multilingual')) ||
+        (key==='cmsNeeds' && !f.selected.includes('cms'))) continue;
+    issues[step][key]='max'+max;
+  }
   return issues;
 }
 
 // Operate exclusively on a detached draft. Related changes share one confirmation.
-export function plan(state, field, value) {
+export function plan(state, field, value, draft=false) {
   const owner = ['business','structure','features','design'].find(k=>Object.hasOwn(state[k],field));
   if (!owner || typeof value!=='string') throw new TypeError('Invalid action');
   const slice = state[owner];
@@ -58,7 +69,7 @@ export function plan(state, field, value) {
   const sources = state.provenance.sources;
   const effects = [];
   if (Object.hasOwn(limits,field)) {
-    if (value.length>limits[field]) throw new RangeError(field);
+    if (!draft && value.length>limits[field]) throw new RangeError(field);
     if ((field==='customIndustry' && state.business.industry!=='other') ||
         (field==='customPage' && !state.structure.pages.includes('custom_page')) ||
         (field==='customRequirements' && state.structure.type!=='custom') ||

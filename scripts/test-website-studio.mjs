@@ -60,7 +60,7 @@ try {
       await trigger.click();
       assert.equal(await root.locator('ol').count(),1);
       const previewAsset = url => /\/website-studio\/(preview(-content|-sections)?\.js|other\.webp|retail\.webp)$|\/zl-website-preview\.css$/.test(url);
-      assert.equal(requests.filter(u=>u.includes('website-studio') && !previewAsset(u)).length,9);
+      assert.equal(requests.filter(u=>u.includes('website-studio') && !previewAsset(u)).length,12);
       assert.equal(await root.getAttribute('lang'),locale);
       await page.evaluate(()=>document.fonts.ready);
       const count = requests.filter(u=>!previewAsset(u)).length;
@@ -135,6 +135,8 @@ try {
         if (i===5) {
           for (const l of [other,locale]) {
             await lang.selectOption(l);
+            const review=root.locator('[data-group=requirements]');
+            if (!await review.evaluate(el=>el.open)) await review.locator('summary').click();
             const content=await root.locator('.ws-fields').innerText();
             for (const token of [business,'#FFEEAA',l==='en'?'Payment gateway':'Gerbang pembayaran',
               l==='en'?'Creative':'Kreatif',l==='en'?'Dark':'Gelap']) assert(content.includes(token),token);

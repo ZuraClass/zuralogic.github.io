@@ -176,3 +176,11 @@
 @media(max-width:960px) {
   #ws-app .ws-tools label { flex-wrap: wrap }
 }
+
+#ws-app [data-step=review] details > :is(.ws-field,dl) { margin-block: 12px }
+#ws-app [data-step=review] summary, #ws-app label[for=ws-message] { font-weight: 650; color: var(--ws-accent) }
+#ws-app [data-step=review] select { white-space: normal; height: auto }
+#ws-app .ws-fields #ws-message { background: #f5f8ff; font-size: 14px; line-height: 1.65 }
+#ws-app .ws-proceed { background: var(--ws-accent); color: white; min-height: 50px; font-size: 16px }
+#ws-app .ws-direct { color: var(--ws-accent); text-align: center; padding: 11px 0; min-height: 44px; text-decoration: underline }
+#ws-app [data-step=review] [hidden] { display: none }

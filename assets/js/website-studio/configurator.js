@@ -1,7 +1,7 @@
-import { options, groups, colors, required, steps } from './registry.js';
+import { options, groups, colors, required } from './registry.js';
 import { suggestedType, effectiveType, suggestions } from './recommendations.js';
 import { limits, foreground } from './rules.js';
-import { snapshot } from './store.js';
+
 
 function element(tag,text,cls) {
   const node=document.createElement(tag);
@@ -80,7 +80,7 @@ export function configure(root,state,t) {
     const wrap=field(key);
     const input=element(limits[key]>100?'textarea':'input');
     input.value=value(key);
-    input.maxLength=limits[key];
+
     input.autocomplete='off';
     if (input.tagName==='INPUT') input.type='text';
     input.spellcheck=false;
@@ -152,29 +152,6 @@ export function configure(root,state,t) {
     }
     parent.append(group);
   }
-  function review() {
-    const data=snapshot(state);
-    const fields=[
-      ['name','industry','customIndustry','primaryObjective','additionalObjectives'],
-      ['type','customRequirements','navigation','pages','customPage','sections'],
-      ['selected','languages','cmsNeeds'],['style','primaryColor','theme']
-    ];
-    if (data.validation.ready) root.append(element('p','✓ '+t.ready,'ws-tip'));
-    fields.forEach((keys,i)=>{
-      const section=element('dl');
-      root.append(element('h4',t[steps[i]]),section);
-      for (const key of keys) {
-        const raw=data[steps[i]][key];
-        if (!raw || (!raw.length && key!=='selected')) continue;
-        let result=[raw].flat().map(id=>options[key]?label(key,id):id).join(', ');
-        if (key==='type' && raw==='undecided') result+=' · '+label('type',data.structure.effectiveType);
-        if (key==='navigation' && data.structure.navigationTarget==='sections') result+=' · '+t.anchors;
-        section.append(element('dt',t[key==='languages'?'languageText':key]),element('dd',result||t.none));
-      }
-    });
-    root.append(element('p',t.legal));
-  }
-
   switch (ui.step) {
     case 'business':
       text('name');
@@ -223,7 +200,7 @@ export function configure(root,state,t) {
       choices('theme',root);
       break;
     }
-    case 'review': review(); break;
+
   }
   errors(root,state,t);
 }

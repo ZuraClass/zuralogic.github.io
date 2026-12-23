@@ -1,3 +1,4 @@
+import { review } from './conversion.js';
 import { createStore, snapshot } from './store.js';
 import { configure, errors, paintColor, refreshFeature } from './configurator.js';
 import { steps, options } from './registry.js';
@@ -76,7 +77,7 @@ export function mount(root, host) {
           return;
         }
       }
-      draw(snapshot(store.current),clear);
+      draw(snapshot(store.current,true),clear);
       clear=false;
     });
   }
@@ -104,7 +105,8 @@ export function mount(root, host) {
     find('small').textContent = [copy.progress, index+1, copy.of, steps.length].join(' ');
     title.textContent = copy[ui.step];
     find('.ws-description').textContent = index ? copy[ui.step + 'Note'] : copy.intro;
-    configure(fields,store.current,copy);
+    if (ui.step==='review') review(fields,store,copy,schedule);
+    else configure(fields,store.current,copy);
     button('back').disabled = !index;
     button('next').hidden = index === steps.length - 1;
   }
@@ -132,14 +134,16 @@ export function mount(root, host) {
   }
   dialog.addEventListener('cancel', () => { pending=null; });
   fields.addEventListener('input', event => {
+    if (store.current.ui.step==='review') return;
     const input=event.target;
     if (!['text','textarea'].includes(input.type)) return;
-    store.change(input.dataset.field,input.value);
+    store.change(input.dataset.field,input.value,true);
     schedule();
     errors(fields,store.current,messages[store.current.ui.locale]);
     if (input.dataset.field==='primaryColor') paintColor(fields,input.value);
   });
   fields.addEventListener('change', event => {
+    if (store.current.ui.step==='review') return;
     const input=event.target;
     if (!['select-one','checkbox','radio'].includes(input.type)) return;
     const proposal=store.change(input.dataset.field,input.value);
@@ -206,6 +210,9 @@ export function mount(root, host) {
       case 'preview':
         store.update('mode', action);
         return render();
+      case 'edit':
+        store.update('edit',event.target.dataset.step);
+        break;
       case 'next':
       case 'back': {
         const previous=store.current.ui.step;
