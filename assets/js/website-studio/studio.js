@@ -149,18 +149,28 @@ export function mount(root, host, emit=()=>{}) {
     if (target && root.contains(target)) target.focus({preventScroll:true});
   }
   dialog.addEventListener('cancel', () => { pending=null; });
+  // Keep the native picker mounted while it streams input events.
+  function selectColor(value) {
+    const color=value.toUpperCase();
+    if (color===store.current.design.primaryColor) return;
+    store.change('primaryColor',color);
+    paintColor(fields,color);
+    errors(fields,store.current,messages[store.current.ui.locale]);
+    schedule();
+  }
   fields.addEventListener('input', event => {
     if (store.current.ui.step==='review') return;
     const input=event.target;
+    if (input.type==='color') return selectColor(input.value);
     if (!['text','textarea'].includes(input.type)) return;
     store.change(input.dataset.field,input.value,true);
     schedule();
     errors(fields,store.current,messages[store.current.ui.locale]);
-    if (input.dataset.field==='primaryColor') paintColor(fields,input.value);
   });
   fields.addEventListener('change', event => {
     if (store.current.ui.step==='review') return;
     const input=event.target;
+    if (input.type==='color') return selectColor(input.value);
     if (!['select-one','checkbox','radio'].includes(input.type)) return;
     const before=store.current.structure.type;
     const proposal=store.change(input.dataset.field,input.value);
@@ -176,10 +186,7 @@ export function mount(root, host, emit=()=>{}) {
   });
   fields.addEventListener('click',event=>{
     const color=event.target.dataset.color;
-    if (!color) return;
-    store.change('primaryColor',color);
-    render();
-    find('#ws-primaryColor').focus();
+    if (color) selectColor(color);
   });
   language.addEventListener('change', () => {
     store.update('locale', language.value);

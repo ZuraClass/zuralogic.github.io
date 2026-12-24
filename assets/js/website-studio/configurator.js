@@ -13,9 +13,14 @@ export function paintColor(root,value) {
   const chip=root.querySelector('.ws-chip');
   if (!chip) return;
   const ink=foreground(value);
+  const picker=root.querySelector('#ws-primaryColor');
+  if (ink && picker.value!==value.toLowerCase()) picker.value=value;
+  for (const button of root.querySelectorAll('[data-color]')) {
+    button.setAttribute('aria-pressed',String(button.dataset.color===value.toUpperCase()));
+  }
   chip.style.backgroundColor=ink?value:'transparent';
   chip.style.color=ink||'inherit';
-  chip.textContent=ink?'Aa  '+value.toUpperCase():'—';
+  chip.textContent=ink?value.toUpperCase():'—';
 }
 
 export function errors(root,state,t) {
@@ -185,17 +190,31 @@ export function configure(root,state,t) {
       break;
     case 'design': {
       choices('style',root);
+      const group=element('fieldset',null,'ws-colors');
       const palette=element('div',null,'ws-palette');
-      for (const color of colors) {
-        const item=element('button',color);
+      for (const [index,color] of colors.entries()) {
+        const item=element('button');
+        item.type='button';
+        item.setAttribute('aria-label',t.colorNames[index]+' '+color);
         item.dataset.color=color;
         item.style.backgroundColor=color;
         item.style.color=foreground(color);
         palette.append(item);
       }
-      root.append(palette);
-      text('primaryColor');
-      root.append(element('div',null,'ws-chip'));
+      const custom=element('label',null,'ws-custom');
+      const picker=element('input');
+      picker.type='color';
+      picker.setAttribute('aria-label',t.customColor);
+      bind(picker,'primaryColor');
+      const chip=element('span',null,'ws-chip');
+      chip.setAttribute('aria-hidden','true');
+      custom.append(picker,element('span',t.customColor),chip);
+      const error=element('span',null,'ws-error');
+      error.id='ws-error-primaryColor';
+      error.dataset.error='primaryColor';
+      error.setAttribute('role','alert');
+      group.append(element('legend',t.primaryColor),palette,custom,error);
+      root.append(group);
       paintColor(root,d.primaryColor);
       choices('theme',root);
       break;
