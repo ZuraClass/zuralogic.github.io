@@ -122,7 +122,7 @@ export const style = list([
   ['natural','Alami','Natural','Warna bumi yang hangat','Warm earth tones']
 ]);
 export const theme = list([['light','Terang','Light'],['dark','Gelap','Dark']]);
-export const colors = ['#4F46E5','#1E3A8A'];
+export const colors = ['#4F46E5','#0284C7','#00856A','#F59E0B','#E44336','#C02685'];
 export const options = {industry,primaryObjective,additionalObjectives:primaryObjective,type,navigation,pages,sections,selected,style,theme};
 export const required = {pages:['home'],sections:['hero','footer']};
 export const defaults = {

@@ -124,12 +124,27 @@ try {
         if (i===4) {
           await field('style-creative').click();
           await field('theme-dark').click();
-          await field('primaryColor').fill('bad');
-          await action('next').click();
+          const picker=field('primaryColor');
+          const swatches=root.locator('[data-color]');
+          const selected=root.locator('[data-color][aria-pressed=true]');
+          assert.equal(await picker.getAttribute('type'),'color');
+          assert.equal(await swatches.count(),6);
+          assert.equal(await selected.getAttribute('data-color'),'#4F46E5');
+          assert(await swatches.evaluateAll(items=>items.every(el=>el.offsetWidth>=44 && el.offsetHeight>=44)));
+          await swatches.last().press('Space');
+          assert.equal(await picker.inputValue(),(await swatches.last().getAttribute('data-color')).toLowerCase());
+          assert(await swatches.last().evaluate(el=>el===document.activeElement));
+          await picker.evaluate(el=>{
+            el.value='#ffeeaa';
+            el.dispatchEvent(new Event('input',{bubbles:true}));
+          });
+          assert.equal(await selected.count(),0);
+          if (width>=961) await page.waitForFunction(()=>
+            document.querySelector('.ws-preview').shadowRoot?.querySelector('.site')?.style.getPropertyValue('--brand')==='#FFEEAA');
           await lang.selectOption(other);
-          assert.equal(await field('primaryColor').getAttribute('aria-invalid'),'true');
+          assert.equal(await picker.inputValue(),'#ffeeaa');
           await lang.selectOption(locale);
-          await field('primaryColor').fill('#FFEEAA');
+          assert.equal(await root.locator('.ws-chip').innerText(),'#FFEEAA');
           assert.equal(await root.locator('.ws-chip').evaluate(el=>getComputedStyle(el).color),'rgb(0, 0, 0)');
         }
         if (i===5) {
