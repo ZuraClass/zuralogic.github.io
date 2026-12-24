@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Moderasi ulasan | Zuralogic</title>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/zl-tokens.css">
+<link rel="stylesheet" href="/assets/css/zl-reviews.css">
+<link rel="stylesheet" href="/assets/css/zl-review-admin.css">
+<script type="module" src="/assets/js/reviews/admin.js"></script>
+</head><body class="rv-admin">
+<header><a href="/"><img src="/contents/imgheader.png" alt="Zuralogic" width="150"></a><a href="/insights-admin/">Insights CMS ↗</a><button hidden id="out">Keluar</button></header>
+<main>
+<div class="rv-kicker">Zuralogic · Admin</div><h1>Moderasi ulasan</h1>
+<section id="login" class="rv-card">
+<form method="post">
+<label>Email moderator<input type="email" autocomplete="username" required></label>
+<label>Kata sandi<input type="password" autocomplete="current-password" required></label>
+<button disabled>Masuk</button>
+</form></section>
+<p id="notice" role="status"></p>
+<section hidden id="queue">
+<div class="rv-card">
+<div class="filters">
+<strong><span id="pending">0</span> menunggu</strong>
+<label>Penilaian<select id="rating"><option value="">Semua nilai</option></select></label>
+<label>Layanan<select id="service"><option value="">Semua layanan</option></select></label>
+<button id="reload">Perbarui</button>
+</div>
+<p>Periksa keaslian, privasi, relevansi, dan izin. Terapkan standar yang sama untuk semua nilai.</p>
+</div>
+<div id="items" class="rv-stack"></div>
+<nav><button id="prev">← Sebelumnya</button><button id="next">Berikutnya →</button></nav>
+</section>
+</main></body></html>
