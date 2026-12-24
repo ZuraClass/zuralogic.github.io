@@ -3,7 +3,8 @@ module.exports = {
   content: [
     './index.html', './privacy.html', './terms.html',
     './{about,auth,catalog,gethelp,products}/index.html',
-    './resources/*/index.html', './assets/js/**/*.js', './assets/zl-products.js'
+    // Website Studio uses isolated CSS and no Lucide. Its action IDs are not utilities or icons.
+    './resources/*/index.html', './assets/js/*.js', './assets/js/home/**/*.js', './assets/zl-products.js'
   ],
   theme: {
     extend: {
