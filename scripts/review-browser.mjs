@@ -20,9 +20,13 @@ async function open(path,width=1440) {
   await page.route('**/*',async r=>{
     const req=r.request(), url=new URL(req.url());
     if(url.origin===base){
-      if(enabled && url.pathname.endsWith('/reviews/config.js'))return r.fulfill({contentType:'text/javascript',
-        body:"export const project='https://fixture.supabase.co', publishableKey='sb_publishable_fixture', siteKey='fixture'"});
+      if(url.pathname.endsWith('/reviews/config.js'))return r.fulfill({contentType:'text/javascript',
+        body:"export const project='https://fixture.supabase.co', publishableKey='sb_publishable_fixture', siteKey='fixture', submissionsEnabled="+enabled});
       return r.continue();
+    }
+    if(!enabled && (url.hostname==='challenges.cloudflare.com' || url.hostname==='fixture.supabase.co')) {
+      failures.push('Network activity while submission disabled');
+      return r.abort();
     }
     if(url.hostname==='challenges.cloudflare.com')return r.fulfill({contentType:'text/javascript',
       body:"window.turnstile={render:(s,o)=>{window.done=o.callback;done('mock');document.querySelector(s).textContent='TEST · Simulated verification';return 1},reset:()=>done('retry')}"});
@@ -88,6 +92,8 @@ try {
   enabled=false;
   let p=await open('/review/?service=unknown',320);
   assert(await p.isDisabled('#feedback button'));
+  await p.locator('#feedback').dispatchEvent('submit');
+  assert.match(await p.textContent('.rv-status'),/belum tersedia/);
   assert.equal(await p.inputValue('select[name=service_type]'),'');
   await fits(p);await p.close();
   enabled=true;

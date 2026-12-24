@@ -15,7 +15,7 @@ export async function integration({db,sql,call,post,stories,actor}){
       const req=r.request(), url=new URL(req.url());
       if (url.origin===base) {
         if (url.pathname.endsWith('/reviews/config.js')) return r.fulfill({contentType:'text/javascript',
-          body:"export const project='https://fixture.supabase.co',publishableKey='sb_publishable_fixture',siteKey='fixture'"});
+          body:"export const project='https://fixture.supabase.co',publishableKey='sb_publishable_fixture',siteKey='fixture', submissionsEnabled=true"});
         return r.continue();
       }
       if(url.hostname==='challenges.cloudflare.com')return r.fulfill({contentType:'text/javascript',

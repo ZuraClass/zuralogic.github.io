@@ -23,7 +23,20 @@ supabase functions deploy submit-review --project-ref "$STAGING_PROJECT_REF"
 ```
 
 Verify that the trusted ingress appends a client-specific, non-spoofable final X-Forwarded-For address. Adjust trusted-proxy handling before launch if it does not. Missing addressing fails closed. The database caps valid-shaped requests at 10 per salted address and 500 globally per 10-minute window. Expired counters are purged on the next rate check. Confirm gateway quotas and monitor denial rates. Turnstile requires hostname and action review. Do not log request bodies, tokens or addresses.
-7. Set only project (https://<ref>.supabase.co), publishableKey and siteKey in assets/js/reviews/config.js for the authorized build. Blank settings keep submissions disabled and stories hidden. Keep test configurations and database records out of production. Rebuild and verify both locales on the authorized HTTPS origin. Obtain separate Founder approval before merging or deploying production.
+7. The public project URL, publishable key and widget site key are in assets/js/reviews/config.js. Keep submissionsEnabled false on the release branch pending verification. This blocks the form and Turnstile loader only. The hosted endpoint has its own server controls. The homepage can read the public projection and the admin can authenticate independently. Never point a test submission at production.
+
+## Hosted verification before activation
+
+- Prepare an isolated Supabase staging project or data-free branch with separate Auth, moderator, rate salt and Turnstile widget. Use the same migration and function revision as production. Use an access-restricted HTTPS origin and configure both REVIEW_ORIGIN and the widget hostname accordingly. Verify the public project identifier and widget on the staging build. Never copy the production database.
+- In the provider dashboards, compare deployed code and gateway settings. Check the presence of TURNSTILE_SECRET, REVIEW_RATE_SALT, REVIEW_ORIGIN and the platform-provided credentials without sharing their values. Confirm which hop appends the final X-Forwarded-For value and strips untrusted client input. The current handler uses that last value. If the provider cannot establish its trust, stop and correct the trusted address source before enabling the form.
+- On staging only, observe two controlled networks with different egress addresses. Use test requests from each network with a valid form shape and invalid challenge, which should never create a review. The rate RPC runs before challenge verification. Compare baseline and subsequent counts below during the same ten-minute window. Two requests from one network must increment one bucket. One request from the other must create a second bucket. This verifies separation, not trust on its own. Do not log raw IPs, request bodies, tokens or secrets.
+
+```sql
+select count(*) as active_clients, array_agg(hits order by hits) as counts
+from zl_reviews.limits where bucket <> 'global' and expires > now();
+```
+
+- Enable submissionsEnabled only in the isolated staging build once the proxy check passes. Run the staging acceptance list. Before production, review the production host and secret configuration separately, confirm the same trusted ingress contract, and obtain explicit Founder approval. Set submissionsEnabled true in the reviewed production candidate and rebuild. Do not deploy synthetic content.
 
 ## Staging acceptance
 

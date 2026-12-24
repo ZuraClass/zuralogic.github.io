@@ -24,8 +24,29 @@ const send=async(url,init)=>{
   assert(url.endsWith('review_submit'));
   return Response.json(await call('review_submit($1,$2)',[body.request_id,body.payload]));
 };
-const post=(data,transport=send,site=origin)=>submit(new Request(origin,{method:'POST',headers:{origin:site,
-  'Content-Type':'application/json','x-forwarded-for':'192.0.2.1'},body:JSON.stringify(data)}),env,transport);
+const post=(data,transport=send,site=origin,ip='192.0.2.1',config=env)=>submit(new Request(origin,{method:'POST',headers:{origin:site,
+  'Content-Type':'application/json','x-forwarded-for':ip},body:JSON.stringify(data)}),config,transport);
+// Simulated ingress only. The provider must establish the trusted last hop.
+let requests=0;
+const failClosed=async()=>{requests++;return Response.json(false);};
+for (const k of ['TURNSTILE_SECRET','REVIEW_RATE_SALT','SUPABASE_SERVICE_ROLE_KEY','REVIEW_ORIGIN']){
+  const response=await post(sample,failClosed,origin,'192.0.2.1',name=>name===k?undefined:env(name));
+  assert.equal(response.status,k==='REVIEW_ORIGIN'?403:503);
+}
+assert.equal((await post(sample,failClosed,origin,'')).status,503);
+assert.equal(requests,0);
+const keys=[];
+for (const ip of ['192.0.2.1','198.51.100.2, 192.0.2.1','192.0.2.2']) {
+  await post(sample,async(url,init)=>{
+    keys.push(JSON.parse(init.body).client_hash);
+    return Response.json(false);
+  },origin,ip);
+}
+assert.match(keys[0],/^[a-f0-9]{64}$/);
+assert.equal(keys[0],keys[1]);
+assert.notEqual(keys[1],keys[2]);
+console.log('PASS missing config or address fails closed, simulated final-hop address buckets');
+
 for(const invalid of [{rating:0},{rating:6},{rating:1.2},{rating:'3'},{language:'fr'},{customer_name:' '},
   {company_name:'a'.repeat(121)},{review_text:'a'.repeat(1001)},{review_text:'\u0000'},{service_type:'unknown'},
   {publication_consent:'true'},{moderation_status:'published'},{published_at:'2020-01-01'},{website:'bot'}]){
