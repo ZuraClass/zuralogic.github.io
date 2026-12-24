@@ -74,7 +74,23 @@ for (const url of allURLs(read('sitemap.xml'))) {
   if (/cdn\.tailwindcss\.com|fonts\.(?:googleapis|gstatic)\.com|\/assets\/js\/aurora\.js/.test(html)) {
     throw Error('Runtime dependency or removed motion script in ' + url);
   }
-  if (!html.includes('/assets/css/fonts.css') || !html.includes('data-zl-aurora=')) {
+  const service = /^\/(en\/)?services\/website-development\/$/.test(url.slice(origin.length));
+  const sheet = service ? 'assets/dist/website-development.css' : 'assets/css/fonts.css';
+  if (service) {
+    const css = read(sheet);
+    for (const font of ['inter','sora','jetbrains-mono']) {
+      const path = 'assets/dist/' + font + '.woff2';
+      if (!exists(path) || !css.split('@font-face').slice(1).some(rule =>
+        rule.split('}')[0].includes('url(/' + path + ')'))) {
+        throw Error('Missing bundled local font ' + path);
+      }
+    }
+    if (!html.includes('<link rel="stylesheet" href="/' + sheet + '">') ||
+        !html.includes('<script defer src="/assets/js/locale.js')) {
+      throw Error('Website Development critical resources changed in ' + url);
+    }
+  }
+  if (!html.includes('/' + sheet) || !html.includes('data-zl-aurora=')) {
     throw Error('Missing local fonts or theme in ' + url);
   }
 }
