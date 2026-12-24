@@ -1,0 +1,195 @@
+/* Loaded only after intent. Keep host typography and navigation untouched. */
+#ws-app {
+  --ws-accent: #304ac0;
+  scroll-margin-top: 16px;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 78% 0, #38457c, transparent 55%), var(--night);
+  border: 1px solid var(--ag-border);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px #10245220;
+  padding: clamp(12px, 2vw, 26px);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#ws-app :is(input,select,button) {
+  color: inherit;
+  font: inherit;
+  min-height: 44px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 14px;
+  background: white;
+}
+#ws-app button { font-weight: 650; font-size: 14px }
+#ws-app button:hover:enabled { filter: brightness(.94) }
+#ws-app button:disabled { color: var(--muted); cursor: default; background: var(--paper) }
+#ws-app :focus-visible, #ws-app:focus-visible {
+  outline: 3px solid #2459ee;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px white;
+}
+#ws-app .ws-tools, #ws-app .ws-tools :is(strong,label), #ws-app li,
+#ws-app .ws-actions, #ws-app .ws-industry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#ws-app .ws-tools { color: var(--ag-white); flex-wrap: wrap; font-size: 14px }
+#ws-app .ws-tools strong { margin-right: auto; font: 650 19px Sora,sans-serif; letter-spacing: -.04em }
+#ws-app .ws-tools i {
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: var(--ag-gradient);
+  box-shadow: inset 0 0 0 5px #ffffff45;
+  transform: rotate(-12deg);
+}
+#ws-app .ws-tools :is(button,select) { background: #192c52; border-color: #8296c0; padding-inline: 10px }
+#ws-app ol {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  list-style: none;
+  padding: 0;
+  margin: 22px 0;
+  gap: 10px;
+  color: var(--ag-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+#ws-app li { border-top: 2px solid var(--ag-border); padding-top: 12px }
+#ws-app li b {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border: 1px solid #8296c0;
+  border-radius: 50%;
+}
+#ws-app li[aria-current] { color: white; border-color: var(--electric) }
+#ws-app li[aria-current] b { color: var(--night); background: var(--ag-gradient); border: 0 }
+#ws-app .ws-modes { display: none }
+#ws-app .ws-columns { display: grid; grid-template-columns: minmax(315px,38fr) minmax(0,62fr); gap: 14px }
+#ws-app .ws-form, #ws-app .ws-preview {
+  border-radius: 16px;
+  padding: clamp(20px, 2.2vw, 32px);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 420px;
+}
+#ws-app small {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--ws-accent);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#ws-app h3 { margin: 8px 0; font-size: clamp(22px, 2vw, 28px); scroll-margin-top: 48px }
+#ws-app p { color: var(--muted); font-size: 14px }
+#ws-app .ws-fields { margin-block: 22px; font-size: 14px; font-weight: 650 }
+#ws-app input { display: block; width: 100%; font-weight: 400; margin-top: 6px; font-size: 16px; border-color: #73839e }
+#ws-app input::placeholder { color: var(--muted) }
+#ws-app .ws-industry { background: #eff3ff; padding: 12px; border-radius: 10px; margin-top: 16px }
+#ws-app .ws-industry span { display: block; color: var(--muted); font-size: 12px; font-weight: 500 }
+#ws-app svg { color: var(--blue) }
+#ws-app .ws-actions { margin-top: auto; justify-content: space-between; padding-top: 14px }
+#ws-app :is([data-action=next],[data-action=keep],[data-action=confirm]) { background: var(--ws-accent); color: white; border-color: transparent }
+#ws-app .ws-preview {
+  container: ws-preview / inline-size;
+  padding: 0;
+  align-self: start;
+  min-height: clamp(550px,71vh,760px);
+  background: #edf2fe;
+}
+#ws-app .ws-preview > p { padding: 20px }
+#ws-app dialog { border: none; border-radius: 18px; padding: 24px; width: min(430px,94%); color: var(--ink) }
+#ws-app dialog::backdrop { background: #09152ac9 }
+#ws-app dialog button { display: block; width: 100%; margin-top: 12px }
+@media (min-width: 1000px) and (min-height: 820px) {
+  #ws-app .ws-preview { position: sticky; top: 120px; align-self: start }
+}
+@media (max-width: 960px) {
+  #ws-app .ws-columns { display: block }
+  #ws-app .ws-modes { display: flex; gap: 8px; margin-bottom: 12px }
+  #ws-app .ws-modes button { flex: 1; padding: 6px; color: white; background: transparent; border-color: #8398cd }
+  #ws-app [aria-pressed=true]::before { content: '✓ ' }
+  #ws-app .ws-modes [aria-pressed=true] { background: var(--ag-gradient); color: var(--night) }
+  #ws-app[data-mode=configure] .ws-preview, #ws-app[data-mode=preview] .ws-form { display: none }
+  #ws-app li span { display: none }
+  #ws-app li { justify-content: center }
+  #ws-app ol { margin: 14px 0 }
+}
+@media (max-width: 660px) {
+  #ws-app .ws-tools strong { width: 100% }
+  #ws-app .ws-tools label { flex: 1; flex-wrap: wrap; gap: 4px; font-size: 13px }
+  #ws-app .ws-tools { align-items: end; gap: 8px }
+  #ws-app .ws-tools :is(select,button) { padding-inline: 6px; font-size: 13px }
+  #ws-app .ws-form { padding: 16px; min-height: 350px }
+  #ws-app .ws-actions button { padding-inline: 9px }
+  #ws-app .ws-preview { min-height: clamp(565px,83dvh,830px) }
+}
+
+/* Configuration fields stay inside the existing Studio panel. */
+#ws-app .ws-fields { display: grid; gap: 16px; grid-template-columns: minmax(0,1fr) }
+#ws-app .ws-field { display: grid; gap: 5px; min-width: 0 }
+#ws-app .ws-fields :is(select,input:not([type=checkbox],[type=radio]),textarea) {
+  width: 100%; min-width: 0; min-height: 46px; padding: 9px 10px; margin: 0;
+  color: var(--ink); background: white; font: 400 16px/1.5 Inter,sans-serif;
+  border: 1px solid #73839e; border-radius: 9px;
+}
+#ws-app textarea { resize: vertical; min-height: 82px }
+#ws-app .ws-fields details { border-block-start: 1px solid var(--line); padding-top: 4px }
+#ws-app .ws-fields summary { cursor: pointer; padding: 11px 0; min-height: 46px }
+#ws-app .ws-fields summary b {
+  float: right; color: #2942a2; background: #eaf0ff; text-align: center;
+  font-size: 13px; min-width: 24px; border-radius: 8px; padding: 2px 5px;
+}
+#ws-app .ws-fields fieldset { margin: 0; padding: 0; min-width: 0; border: 0 }
+#ws-app .ws-fields legend { padding: 0; font-size: 15px }
+#ws-app .ws-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+#ws-app .ws-choice {
+  display: flex; align-items: center; gap: 10px; margin-top: 7px; padding: 10px;
+  border: 1px solid var(--line); border-radius: 10px; min-height: 46px; cursor: pointer;
+}
+#ws-app .ws-choice:has(:checked) { border-color: var(--ws-accent); background: #eff3ff }
+#ws-app .ws-choice:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 1px }
+#ws-app .ws-choice input {
+  min-height: 0; width: 18px; height: 18px; flex: none; margin: 0;
+  padding: 0; accent-color: var(--ws-accent); cursor: pointer;
+}
+#ws-app .ws-hint { display: block; color: #465974; font-size: 13px; font-weight: 450 }
+#ws-app .ws-error { color: #a61c38; font-size: 13px }
+#ws-app .ws-fields [aria-invalid=true] { border-color: #a61c38 }
+#ws-app .ws-tip { color: #213b90; background: #edf2ff; padding: 12px; border-radius: 10px }
+#ws-app .ws-palette { display: flex; gap: 6px; flex-wrap: wrap }
+#ws-app .ws-palette button { padding: 8px }
+#ws-app .ws-chip { padding: 10px; border-radius: 8px; text-align: center }
+#ws-app .ws-fields :is(dl,h4,dd) { margin: 0 }
+#ws-app .ws-fields h4 { color: var(--ws-accent); font-size: 16px; border-top: 1px solid var(--line); padding-top: 16px }
+#ws-app .ws-fields dt { font-size: 13px; color: var(--muted); margin-bottom: 2px }
+#ws-app .ws-fields dd { margin-bottom: 12px; font-weight: 500; white-space: pre-wrap }
+#ws-app #ws-warning span { display: block; font-weight: 600; margin-top: 6px }
+#ws-app dialog { max-height: 90dvh; overflow: auto }
+@media(max-width:960px) {
+  #ws-app .ws-tools label { flex-wrap: wrap }
+}
+
+#ws-app [data-step=review] details > :is(.ws-field,dl) { margin-block: 12px }
+#ws-app [data-step=review] summary, #ws-app label[for=ws-message] { font-weight: 650; color: var(--ws-accent) }
+#ws-app [data-step=review] select { white-space: normal; height: auto }
+#ws-app .ws-fields #ws-message { background: #f5f8ff; font-size: 14px; line-height: 1.65 }
+#ws-app .ws-proceed { background: var(--ws-accent); color: white; min-height: 50px; font-size: 16px }
+#ws-app .ws-direct { color: var(--ws-accent); text-align: center; padding: 11px 0; min-height: 44px; text-decoration: underline }
+#ws-app [data-step=review] [hidden] { display: none }
+
+/* Retain focus, control boundaries and selection without gradients or shadows. */
+#ws-app .ws-fields .ws-choice, #ws-app .ws-form button { border-color: #74839c }
+#ws-app .ws-form button.ws-proceed { border-color: var(--ws-accent) }
+@media (forced-colors:active) {
+  #ws-app :focus-visible { outline: 3px solid Highlight }
+  #ws-app .ws-choice:has(:checked) { border: 2px solid Highlight }
+  #ws-app [aria-current=step] { text-decoration: underline }
+}

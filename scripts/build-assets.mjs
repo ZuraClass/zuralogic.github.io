@@ -34,6 +34,13 @@ const minify = (file, loader, input) => write(file, transformSync(input, {
 minify('icons.js', 'js', read('scripts/icons.js').replace('/* ICONS */{}', JSON.stringify(subset)));
 minify('home.js', 'js', ['header','footer','leads','locale','home/main','home/studio']
   .map(name => read('assets/js/' + name + '.js')).join('\n;\n'));
+// Keep the service page cascade intact while removing seven blocking requests.
+// Studio itself stays on demand. These shared styles use root-relative asset URLs.
+minify('website-development.css','css',[
+  'css/fonts','css/zl-services','css/zl-preview','lab/nala','css/zl-header',
+  'css/zl-footer','css/zl-leads','css/zl-insights'
+].map(name=>read('assets/'+name+'.css')).join('\n'));
+
 minify('home.css', 'css', ['base','tokens','studio','header','footer','leads','aurora','lab']
   .map(name => read('assets/css/zl-' + name + '.css')).join('\n'));
 
