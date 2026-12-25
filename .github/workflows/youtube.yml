@@ -22,8 +22,8 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           if [ -z "$YOUTUBE_API_KEY" ]; then
-            echo "::warning::Missing YOUTUBE_API_KEY. Keeping last channel snapshot."
-            exit 0
+            echo "::error::Missing YOUTUBE_API_KEY. Keeping last channel snapshot."
+            exit 1
           fi
           node scripts/update-youtube.mjs
           git config user.name "github-actions[bot]"
