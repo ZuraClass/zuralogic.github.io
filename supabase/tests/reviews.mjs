@@ -1,7 +1,9 @@
 // Isolated PostgreSQL engine. Supabase auth identity and Turnstile responses are simulated.
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {submit} from '../functions/submit-review/submit.js';
+import worker from '../_worker.js';
+globalThis.Deno={serve(){}};
+const {submit}=await import('../functions/submit-review/index.ts');
 const {PGlite}=await import(process.env.PGLITE_MODULE || '@electric-sql/pglite');
 const db=new PGlite();
 const actor=crypto.randomUUID();
@@ -13,25 +15,34 @@ create function auth.uid() returns uuid language sql as $$ select current_settin
 insert into auth.users values ('${actor}');`);
 await db.exec(readFileSync(new URL('../migrations/20261224000100_reviews.sql',import.meta.url),'utf8'));
 await sql('insert into zl_reviews.moderators values ($1)',[actor]);
-const origin='https://test.invalid';
-const env=k=>({REVIEW_ORIGIN:origin,SUPABASE_URL:origin}[k]||'local-only');
+await db.exec(readFileSync(new URL('../migrations/20261225000100_gateway.sql',import.meta.url),'utf8'));
+const origin='https://zuralogic.com';
+const secret=crypto.randomUUID().replaceAll('-','').repeat(2);
+const env=k=>({REVIEW_ORIGIN:origin,SUPABASE_URL:'https://unrcmdqzchicznoktbjl.supabase.co',REVIEW_GATEWAY_KEY:secret}[k]||'local-only');
 const sample={rating:1,customer_name:'TEST ONLY',company_name:'',service_type:'website-redesign',
   review_text:'<script>throw Error()</script>',language:'id',publication_consent:false,website:'',token:'test',request_id:crypto.randomUUID()};
 const send=async(url,init)=>{
-  if(url.includes('siteverify')) return Response.json({success:true,hostname:'test.invalid',action:'review'});
+  if(url.includes('siteverify')) return Response.json({success:true,hostname:'zuralogic.com',action:'review'});
   const body=JSON.parse(init.body);
-  if(url.endsWith('review_limit')) return Response.json(await call('review_limit($1)',[body.client_hash]));
+  if(url.endsWith('review_gateway_limit')) return Response.json(await call('review_gateway_limit($1,$2)',[body.client_hash,body.nonce_id]));
   assert(url.endsWith('review_submit'));
   return Response.json(await call('review_submit($1,$2)',[body.request_id,body.payload]));
 };
-const post=(data,transport=send,site=origin,ip='192.0.2.1',config=env)=>submit(new Request(origin,{method:'POST',headers:{origin:site,
-  'Content-Type':'application/json','x-forwarded-for':ip},body:JSON.stringify(data)}),config,transport);
-// Simulated ingress only. The provider must establish the trusted last hop.
+// Route the Worker exclusively to the local function and simulated transports.
+const post=async(data,transport=send,site=origin,ip='192.0.2.1',config=env)=>{
+  const original=globalThis.fetch;
+  globalThis.fetch=(url,init)=>submit(new Request(url,init),config,transport);
+  try {
+    return await worker.fetch(new Request('https://worker.invalid/api/submit-review',{method:'POST',
+      headers:{origin:site,'Content-Type':'application/json','x-forwarded-for':ip,
+        'CF-Connecting-IP':ip.split(', ').at(-1)},body:JSON.stringify(data)}),{REVIEW_GATEWAY_KEY:secret});
+  } finally {globalThis.fetch=original;}
+};
 let requests=0;
 const failClosed=async()=>{requests++;return Response.json(false);};
 for (const k of ['TURNSTILE_SECRET','REVIEW_RATE_SALT','SUPABASE_SERVICE_ROLE_KEY','REVIEW_ORIGIN']){
   const response=await post(sample,failClosed,origin,'192.0.2.1',name=>name===k?undefined:env(name));
-  assert.equal(response.status,k==='REVIEW_ORIGIN'?403:503);
+  assert.equal(response.status,503);
 }
 assert.equal((await post(sample,failClosed,origin,'')).status,503);
 assert.equal(requests,0);
@@ -45,7 +56,7 @@ for (const ip of ['192.0.2.1','198.51.100.2, 192.0.2.1','192.0.2.2']) {
 assert.match(keys[0],/^[a-f0-9]{64}$/);
 assert.equal(keys[0],keys[1]);
 assert.notEqual(keys[1],keys[2]);
-console.log('PASS missing config or address fails closed, simulated final-hop address buckets');
+console.log('PASS missing config or address fails closed, simulated Cloudflare address buckets');
 
 for(const invalid of [{rating:0},{rating:6},{rating:1.2},{rating:'3'},{language:'fr'},{customer_name:' '},
   {company_name:'a'.repeat(121)},{review_text:'a'.repeat(1001)},{review_text:'\u0000'},{service_type:'unknown'},
@@ -53,8 +64,8 @@ for(const invalid of [{rating:0},{rating:6},{rating:1.2},{rating:'3'},{language:
   assert.equal((await post({...sample,...invalid})).status,400);
 }
 assert.equal((await post(sample,send,'https://other.invalid')).status,403);
-assert.equal((await post(sample,async url=>url.includes('siteverify')?Response.json({success:false}):Response.json(true))).status,403);
-assert.equal((await post(sample,async()=>Response.json(false))).status,429);
+assert.equal((await post(sample,async url=>url.includes('siteverify')?Response.json({success:false}):Response.json(200))).status,403);
+assert.equal((await post(sample,async()=>Response.json(429))).status,429);
 assert.equal((await post(sample,async(url,args)=>url.endsWith('review_submit')?Response.json(null):send(url,args))).status,503);
 console.log('PASS server validation, privileged fields, origin, challenge, rate denial and missing insert receipt');
 await db.exec('set role service_role');

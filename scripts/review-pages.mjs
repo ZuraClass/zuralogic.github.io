@@ -14,7 +14,7 @@ export function reviewPages(shell,L,routes) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}">
 <meta name="referrer" content="strict-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://zuralogic-review.appsheetube-official.workers.dev https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://zuralogic.com/review/">
 ${['fonts','zl-tokens','zl-header','zl-footer','zl-aurora','zl-reviews'].map(s=>'<link rel="stylesheet" href="/assets/css/'+s+'.css">').join('\n')}
 <script defer src="/assets/js/header.js?v=5"></script><script defer src="/assets/js/footer.js?v=2"></script>

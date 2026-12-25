@@ -1,5 +1,5 @@
 import {en,services,options,ready} from './shared.js';
-import {project,siteKey,submissionsEnabled} from './config.js';
+import {reviewEndpoint,siteKey,submissionsEnabled} from './config.js';
 const form=document.querySelector('#feedback'), fields=form.elements;
 const button=form.querySelector('button'), status=document.querySelector('.rv-status');
 const text=(id,english)=>en?english:id;
@@ -39,7 +39,7 @@ function retry() {
   if (widget!==undefined) window.turnstile.reset(widget);
 }
 function setup() {
-  if (!submissionsEnabled || !ready || !siteKey) {
+  if (!submissionsEnabled || !reviewEndpoint || !ready || !siteKey) {
     status.textContent=text('Pengiriman ulasan belum tersedia.','Review submission is currently unavailable.');
     return;
   }
@@ -64,7 +64,7 @@ function setup() {
 }
 form.addEventListener('submit',async event=>{
   event.preventDefault();
-  if (busy || saved || !submissionsEnabled || !ready || !siteKey) return;
+  if (busy || saved || !submissionsEnabled || !reviewEndpoint || !ready || !siteKey) return;
   if (!token) {status.textContent=verification;retry();return;}
   const payload={customer_name:fields.customer_name.value,company_name:fields.company_name.value,
     service_type:fields.service_type.value,review_text:fields.review_text.value,
@@ -78,7 +78,7 @@ form.addEventListener('submit',async event=>{
   button.textContent=text('Mengirim…','Submitting…');
   status.textContent=button.textContent;
   try {
-    const r=await fetch(project+'/functions/v1/submit-review',{method:'POST',credentials:'omit',
+    const r=await fetch(reviewEndpoint,{method:'POST',credentials:'omit',redirect:'error',
       headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(22000),
       body:JSON.stringify({...payload,request_id:requestId,token})});
     if (r.status!==201) throw Error(String(r.status));

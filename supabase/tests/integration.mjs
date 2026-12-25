@@ -15,12 +15,13 @@ export async function integration({db,sql,call,post,stories,actor}){
       const req=r.request(), url=new URL(req.url());
       if (url.origin===base) {
         if (url.pathname.endsWith('/reviews/config.js')) return r.fulfill({contentType:'text/javascript',
-          body:"export const project='https://fixture.supabase.co',publishableKey='sb_publishable_fixture',siteKey='fixture', submissionsEnabled=true"});
+          body:"export const project='https://fixture.supabase.co',publishableKey='sb_publishable_fixture',siteKey='fixture',reviewEndpoint='https://zuralogic-review.appsheetube-official.workers.dev/api/submit-review', submissionsEnabled=true"});
         return r.continue();
       }
       if(url.hostname==='challenges.cloudflare.com')return r.fulfill({contentType:'text/javascript',
         body:"window.turnstile={render:(s,o)=>{o.callback('fixture');return 1}}"});
-      if(url.hostname!=='fixture.supabase.co')return r.fulfill({status:204});
+      if(url.pathname.endsWith('/submit-review'))assert.equal(url.href,'https://zuralogic-review.appsheetube-official.workers.dev/api/submit-review');
+      if(!['fixture.supabase.co','zuralogic-review.appsheetube-official.workers.dev'].includes(url.hostname))return r.fulfill({status:204});
       const headers={'Access-Control-Allow-Origin':base,'Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'POST'};
       if(req.method()==='OPTIONS')return r.fulfill({headers});
       const body=req.postDataJSON();

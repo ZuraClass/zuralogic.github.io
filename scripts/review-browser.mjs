@@ -21,16 +21,17 @@ async function open(path,width=1440) {
     const req=r.request(), url=new URL(req.url());
     if(url.origin===base){
       if(url.pathname.endsWith('/reviews/config.js'))return r.fulfill({contentType:'text/javascript',
-        body:"export const project='https://fixture.supabase.co', publishableKey='sb_publishable_fixture', siteKey='fixture', submissionsEnabled="+enabled});
+        body:"export const project='https://fixture.supabase.co', publishableKey='sb_publishable_fixture', siteKey='fixture',reviewEndpoint='https://zuralogic-review.appsheetube-official.workers.dev/api/submit-review', submissionsEnabled="+enabled});
       return r.continue();
     }
-    if(!enabled && (url.hostname==='challenges.cloudflare.com' || url.hostname==='fixture.supabase.co')) {
+    if(!enabled && (url.hostname==='challenges.cloudflare.com' || ['fixture.supabase.co','zuralogic-review.appsheetube-official.workers.dev'].includes(url.hostname))) {
       failures.push('Network activity while submission disabled');
       return r.abort();
     }
     if(url.hostname==='challenges.cloudflare.com')return r.fulfill({contentType:'text/javascript',
       body:"window.turnstile={render:(s,o)=>{window.done=o.callback;done('mock');document.querySelector(s).textContent='TEST · Simulated verification';return 1},reset:()=>done('retry')}"});
-    if(url.hostname!=='fixture.supabase.co')return r.fulfill({status:204});
+    if(url.pathname.endsWith('/submit-review'))assert.equal(url.href,'https://zuralogic-review.appsheetube-official.workers.dev/api/submit-review');
+    if(!['fixture.supabase.co','zuralogic-review.appsheetube-official.workers.dev'].includes(url.hostname))return r.fulfill({status:204});
     const json=(json,status=200)=>r.fulfill({status,json,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}});
     if(req.method()==='OPTIONS')return r.fulfill({headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'POST'}});
     const body=req.postDataJSON();
