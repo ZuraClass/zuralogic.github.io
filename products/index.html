@@ -46,19 +46,19 @@
 
   <link rel="stylesheet" href="/assets/dist/utilities.css?v=111">
   <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/dist/sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
-  <script src="/assets/dist/icons.js?v=111"></script>
+  <script defer src="/assets/dist/icons.js?v=111"></script>
 
   <link rel="stylesheet" href="/assets/zl.css" />
   <!-- Katalog publik dan detail memakai price renderer 3-row dari shared library. -->
-  <script src="/assets/zl-products.js?v=111"></script>
+  <script defer src="/assets/zl-products.js?v=111"></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://zuralogic.com/products/#webpage","url":"https://zuralogic.com/products/","name":"Aplikasi Bisnis Siap Pakai & Template | Zuralogic","description":"Temukan aplikasi kasir, manajemen toko dan template bisnis siap pakai dari Zuralogic. Lihat fitur, harga, isi paket, dan pilihan checkout.","isPartOf":{"@id":"https://zuralogic.com/#website"},"about":{"@id":"https://zuralogic.com/#organization"}}]}</script>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
   <script defer src="/assets/js/footer.js?v=2"></script>
   <link rel="stylesheet" href="/assets/css/zl-header.css?v=2">
   <script defer src="/assets/js/header.js?v=5"></script>
-  <script src="/assets/js/home/icons.js?v=2"></script>
-<script src="/assets/js/locale.js?v=5"></script>
+  <script defer src="/assets/js/home/icons.js?v=2"></script>
+<script defer src="/assets/js/locale.js?v=5"></script>
 <noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>
 <link rel="stylesheet" href="/assets/css/zl-aurora.css?v=111">
 <link rel="alternate" hreflang="id" href="https://zuralogic.com/products/">
@@ -168,6 +168,7 @@
 </footer>
 
 <script>
+document.addEventListener('DOMContentLoaded', () => {
 /* ===== CONFIG (halaman Product) ===== */
 const CONFIG = {
   whatsappUrl: "https://wa.me/6282177755114",   // samakan dengan CONFIG.whatsappUrl di index.html
@@ -637,6 +638,7 @@ async function loadCatalog(){
   if(p){openDetail(p,false);if(params.get('checkout')==='1'){const product=ALL.find(x=>x.id===p||x.slug===p);if(product){history.replaceState(null,'',href(product));openCheckoutModal(product,document.querySelector('#detailBody [data-checkout-product]'));}}}
 }
 applyStatic();loadCatalog();
+});
 </script>
 </body>
 </html>

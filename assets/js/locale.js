@@ -60,6 +60,7 @@ function variant(html,path,lang,meta={},paths=core,paired=true){
  if(html.includes('class="zl-site-header"')&&!html.includes('#nav #mobileMenu{display:block!important;max-height:none}'))html=html.replace('</head>','<noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>\n</head>');
  html=html.replace(/<main\b[^>]*\bid="main"[^>]*>/i,tag=>tag.includes('tabindex=')?tag:tag.replace('<main ','<main tabindex="-1" '));
 
+ if(paired && /^\/(?:en\/)?products\//.test(path))html=html.replace('<script src="/assets/js/locale.js','<script defer src="/assets/js/locale.js');
  if(!html.includes('/assets/js/locale.js')&&!html.includes('/assets/dist/home.js'))html=html.replace('</head>','<script src="/assets/js/locale.js?v=5"></script>\n</head>');
  return themeHTML(html,path);
 }

@@ -26,11 +26,16 @@
 
 <link rel="stylesheet" href="/assets/dist/utilities.css?v=111">
 <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
-<script src="/assets/dist/icons.js?v=111"></script>
+<script defer src="/assets/dist/icons.js?v=111"></script>
 
 
 
 <style>
+  #ln,#le {min-height:1rem}
+  #lc {min-height:2rem}
+  #h {min-height:2.5em}
+  #d {min-height:4.875em}
+  @media(max-width:420px){#d {min-height:6.5em}}
   .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
 
   .field-input {
@@ -268,7 +273,7 @@ $("form").addEventListener("submit", async ev => {
 });
 
 setLang(detectLang());
-lucide.createIcons();
+document.addEventListener('DOMContentLoaded',()=>window.lucide?.createIcons());
 </script>
 </body>
 </html>
