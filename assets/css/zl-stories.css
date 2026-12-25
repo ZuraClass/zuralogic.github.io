@@ -1,0 +1,10 @@
+#client-stories {max-width:1200px;margin:0 auto;padding:56px clamp(20px,4vw,52px);background:radial-gradient(ellipse at 85% 0,#393778,transparent 65%),#0d1b39;border-radius:28px;color:#fff}
+#client-stories .studio-section-label {color:#bdccff}
+#client-stories h2 {color:#fff;font:700 clamp(28px,3vw,42px)/1.2 Sora,sans-serif;max-width:720px;letter-spacing:-.04em;margin:14px 0 32px}
+.rv-stories {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}
+.rv-stories article {min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;border:1px solid var(--ag-border);border-radius:20px;padding:26px;background:linear-gradient(135deg,#ffffff1a,#ffffff08)}
+.rv-stories article div {color:#ffce75;letter-spacing:4px;font:22px/1.3 sans-serif}
+.rv-stories blockquote {white-space:pre-wrap;margin:20px 0 auto;padding-bottom:28px;line-height:1.65}
+.rv-stories article:only-child blockquote {font:500 clamp(20px,2.4vw,30px)/1.45 Sora,sans-serif;max-width:930px}
+.rv-stories span {color:#d4def5;font-size:14px}
+.rv-stories small {color:#c2d2ff;margin-top:8px}
