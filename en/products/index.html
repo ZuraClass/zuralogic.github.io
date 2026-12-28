@@ -65,9 +65,6 @@
     #q { padding-left:2.5rem }
     #catChips { min-height:46px }
     #list[aria-busy="true"] { min-height:65vh }
-    #productCompare[hidden]:has(+ #catalogStatus + #list[aria-busy="true"]) {
-      display:block; visibility:hidden;
-    }
   </style>
 <link rel="alternate" hreflang="id" href="https://zuralogic.com/products/">
 <link rel="alternate" hreflang="en" href="https://zuralogic.com/en/products/">
@@ -113,7 +110,7 @@
     </div>
     <div id="activeTag" class="mt-3"></div>
 
-    <details id="productCompare" class="mt-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5" hidden><summary class="font-bold text-zura-navy cursor-pointer" data-i="Bandingkan produk sebelum membeli|Compare products before buying">Compare products before buying</summary><div id="compareBody" class="mt-4 grid sm:grid-cols-2 gap-3"></div></details>
+    <details id="productCompare" class="mt-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"><summary class="font-bold text-zura-navy cursor-pointer" data-i="Bandingkan produk sebelum membeli|Compare products before buying">Compare products before buying</summary><div id="compareBody" class="mt-4 grid sm:grid-cols-2 gap-3"></div></details>
     <p id="catalogStatus" role="status" class="sr-only"></p><div id="list" class="mt-6" aria-busy="true"></div><noscript><p><span data-en="Enable JavaScript to browse the interactive catalog, or read our">Enable JavaScript to browse the interactive catalog, or read our</span> <a href="/en/insights/pos-vs-store-management/" data-en="product buying guide">product buying guide</a>.</p></noscript>
     <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h2 class="font-display text-xl font-bold text-zura-navy" data-i="Butuh sistem yang lebih sesuai kebutuhan?|Need a system tailored to your needs?">Need a system tailored to your needs?</h2><p class="mt-2 text-sm text-slate-600" data-i="Jika aplikasi standar belum cocok, diskusikan setup, customization, atau pengembangan sistem bisnis.|If a standard app does not fit, discuss setup, customization, or custom business systems.">If a standard app does not fit, discuss setup, customization, or custom business systems.</p><div class="mt-4 flex flex-wrap gap-4"><a href="/en/?service=business-systems#contact" class="text-sm font-bold text-blue-700 underline" data-i="Diskusikan kebutuhan|Discuss your needs">Discuss your needs</a><a href="/en/services/business-systems/" class="text-sm font-bold text-blue-700 underline" data-i="Lihat layanan sistem bisnis|Explore business systems">Explore business systems</a></div></div>
   <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h2 class="font-display text-xl font-bold text-zura-navy" data-i="Aplikasi kasir atau sistem manajemen toko?|POS or store management system?">POS or store management system?</h2><p class="mt-2 text-sm text-slate-600" data-i="Pahami kebutuhan transaksi, closing kasir dan persediaan sebelum memilih aplikasi.|Understand transaction, cash closing and inventory needs before choosing an app.">Understand transaction, cash closing and inventory needs before choosing an app.</p><a class="inline-flex mt-4 text-sm font-bold text-blue-700 underline" href="/en/insights/pos-vs-store-management/" data-i="Baca panduan memilih aplikasi|Read the app buying guide">Read the app buying guide</a></section>
@@ -197,7 +194,7 @@ const TG_BRAND_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" class="w-5 h-
 /* i18n untuk teks antarmuka */
 function applyStatic() {
   document.documentElement.lang = LANG; $('#langLabel').textContent = LANG.toUpperCase();
-  $$('[data-i]').forEach(el => { const [a, b] = el.dataset.i.split('|'); el.textContent = LANG === 'id' ? a : b; });
+  $$('[data-i]').forEach(el => { const [a, b] = el.dataset.i.split('|'); const label=LANG === 'id' ? a : b; if (el.textContent!==label) el.textContent=label; });
   $$('[data-ph]').forEach(el => { const [a, b] = el.dataset.ph.split('|'); el.placeholder = LANG === 'id' ? a : b; });
 }
 $('#langBtn').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;ZLLocale.switchPage(e);});
@@ -257,7 +254,12 @@ function renderList() {
 function refreshProductIcons(){try{if(window.lucide&&typeof window.lucide.createIcons==='function')window.lucide.createIcons();}catch(e){}if(window.zlFallbackIcons)window.zlFallbackIcons();}
 function renderComparison(){
   const list=ALL.filter(matches),box=$('#productCompare');
-  box.hidden=!loaded||list.length<2;
+  if (!loaded) {
+    box.hidden=false;
+    $('#compareBody').textContent=t('Memuat produk…','Loading products…');
+    return;
+  }
+  box.hidden=loadError||list.length<2;
   $('#compareBody').innerHTML=box.hidden?'':list.slice(0,6).map(p=>`<article class="border border-slate-200 rounded-xl p-4 min-w-0"><p class="text-xs font-bold text-blue-700">${esc(catLabel(p.category))}</p><h3 class="font-display font-bold mt-2 text-zura-navy">${esc(p.title)}</h3><p class="text-xs mt-2 text-slate-600">${esc(p.tags.join(' · '))}</p><div class="mt-3">${priceMarkup(p)}</div><a class="inline-flex mt-3 text-sm font-bold text-blue-700 underline" href="${esc(detailHref(p))}">${t('Lihat detail','View details')} ↗</a></article>`).join('');
 }
 function render() { renderChips(); renderList(); renderComparison(); refreshProductIcons(); }
