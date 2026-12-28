@@ -85,7 +85,7 @@ export function helpPages(outputs,L,routes) {
   return ['id','en'].map(lang=>{
     const en=lang==='en', t=(a,b)=>en?b:a, prefix=en?'en/':'';
     const shell=outputs.get(prefix+'about/index.html');
-    const header=shell.match(/<header id="nav"[\s\S]*?<\/header>/)[0];
+    const header=shell.match(/<header id="nav"[\s\S]*?<\/header>/)[0].replace('Main navigation',t('Navigasi utama','Main navigation'));
     const footer=shell.match(/<footer class="zl-site-footer"[\s\S]*?<\/footer>/)[0];
     const title=t('Pusat Bantuan','Help Center')+' | Zuralogic';
     const description=t('Temukan solusi, jawaban, dan bantuan yang sesuai dengan kebutuhan Anda.','Discover solutions, find answers, and get the assistance you need.');
