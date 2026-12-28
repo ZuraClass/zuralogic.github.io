@@ -118,6 +118,11 @@ try {
       for (const [region,link] of [['indonesia',product.checkoutUrl],['international',product.lemonCheckoutUrl]]) {
         await click('[data-region="'+region+'"]');
         assert.equal(destinations.at(-1),link);
+        const events = await page.evaluate(()=>window.dataLayer
+          .filter(x=>['select_payment_region','begin_checkout'].includes(x.event))
+          .slice(-2).map(x=>[x.event,x.payment_provider]));
+        const provider = region==='international' ? 'gumroad' : 'mayar';
+        assert.deepEqual(events,[['select_payment_region',provider],['begin_checkout',provider]]);
       }
     }
     console.log(width,'catalog retry, filter, galleries, intercepted Mayar and Gumroad navigation');

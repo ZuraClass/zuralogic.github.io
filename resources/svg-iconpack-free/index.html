@@ -23,9 +23,9 @@
   <meta name="twitter:image" content="https://zuralogic.com/assets/og-image.png" />
 
     <!-- Tailwind CSS -->
-    <link rel="stylesheet" href="/assets/dist/utilities.css?v=111">
+    <link rel="stylesheet" href="/assets/dist/utilities.css?v=e44cf8cc6437">
     <!-- FontAwesome -->
-    <link rel="stylesheet" href="/assets/dist/resource-icons.css?v=111">
+    <link rel="stylesheet" href="/assets/dist/resource-icons.css?v=6b997a1d8e24">
     <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
 
     <style>
@@ -121,15 +121,21 @@
                 <i class="fa-solid fa-filter text-blue-600"></i>
                 <span id="uiFilterLabel">Filter Kategori:</span>
             </div>
-            <select id="catFilter" onchange="filterCategory(this.value)" class="w-full sm:w-72 bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block p-2.5 outline-none cursor-pointer shadow-inner">
+            <input id="iconSearch" type="search" aria-label="Search icons" class="w-full sm:w-72 border rounded-xl px-4 py-2">
+            <select aria-labelledby="uiFilterLabel" id="catFilter" onchange="filterCategory(this.value)" class="w-full sm:w-72 bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block p-2.5 outline-none cursor-pointer shadow-inner">
                 <option value="all">Semua Kategori</option>
                 <!-- Populated via JS -->
             </select>
         </div>
 
+        <nav class="flex justify-center items-center gap-4 mb-6" aria-label="Icon pages">
+            <button class="px-4 py-2 rounded-xl bg-white border" id="previousIcons" aria-label="Previous" aria-controls="icon-table-body">←</button>
+            <span id="iconPage" role="status"></span>
+            <button class="px-4 py-2 rounded-xl bg-white border" id="nextIcons" aria-label="Next" aria-controls="icon-table-body">→</button>
+        </nav>
         <!-- Table Container -->
         <div class="bg-white shadow-xl shadow-blue-900/5 border border-slate-200 rounded-2xl overflow-hidden mb-10">
-            <div class="overflow-x-auto">
+            <div tabindex="0" role="region" aria-labelledby="uiTitle" class="overflow-x-auto">
                 <table class="w-full text-left border-collapse min-w-[800px]">
                     <thead class="bg-slate-50 border-b border-slate-200">
                         <tr>
@@ -326,7 +332,15 @@
         };
 
         let currentLang = 'id';
+        const pageSize = 10;
+        let pageIndex = 0;
+        const previous = document.getElementById('previousIcons');
+        const next = document.getElementById('nextIcons');
+        previous.onclick = () => { pageIndex--; renderTable(); if (previous.disabled) next.focus(); };
+        next.onclick = () => { pageIndex++; renderTable(); if (next.disabled) previous.focus(); };
         let currentFilter = 'all';
+        const search = document.getElementById('iconSearch');
+        search.oninput = () => filterCategory(currentFilter);
 
         // Library of standard UI paths
         const uiPaths = {
@@ -772,7 +786,6 @@
         document.addEventListener('DOMContentLoaded', () => {
             populateFilter();
             renderTable();
-            updateLanguageUI();
         });
 
         function populateFilter() {
@@ -787,6 +800,7 @@
 
         function filterCategory(catName) {
             currentFilter = catName;
+            pageIndex = 0;
             renderTable();
         }
 
@@ -800,11 +814,17 @@
 
             let htmlContent = "";
 
+            let total = 0;
+            const start = pageIndex * pageSize;
+            const query = search.value.trim().toLowerCase();
             businessCategories.forEach((cat) => {
                 // Skip if a specific category is selected and this isn't it
                 if (currentFilter !== 'all' && currentFilter !== cat.name) return;
 
                 cat.items.forEach((item) => {
+                    if (query && ![cat.name,item.id,item.desc].join(' ').toLowerCase().includes(query)) return;
+                    const position = total++;
+                    if (position < start || position >= start + pageSize) return;
                     const pathData = uiPaths[item.id];
 
                     // Generate Raw SVG string
@@ -827,7 +847,7 @@
                             <td class="py-4 px-6 align-top">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center border border-slate-200 shrink-0 shadow-sm">
-                                        <img src="${previewUri}" class="w-6 h-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all" alt="${item.desc}">
+                                        <a download="${item.id}.svg" href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(rawSvg)}" aria-label="Download ${item.desc}"><img src="${previewUri}" class="w-6 h-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all" alt="${item.desc}"></a>
                                     </div>
                                     <span class="text-[13px] text-slate-800 font-bold">${item.desc}</span>
                                 </div>
@@ -844,7 +864,7 @@
                                                 <span class="copy-text">Copy Data URI</span>
                                             </button>
                                         </div>
-                                        <div class="bg-slate-900 p-3 rounded-lg text-xs text-blue-300 break-all font-mono code-scroll max-h-16 overflow-y-auto border border-slate-800 shadow-inner">
+                                        <div tabindex="0" class="bg-slate-900 p-3 rounded-lg text-xs text-blue-300 break-all font-mono code-scroll max-h-16 overflow-y-auto border border-slate-800 shadow-inner">
                                             ${dataUri}
                                         </div>
                                     </div>
@@ -858,7 +878,7 @@
                                                 <span class="copy-text">Copy Raw SVG</span>
                                             </button>
                                         </div>
-                                        <div class="bg-slate-900 p-3 rounded-lg text-xs text-emerald-300 break-all font-mono code-scroll max-h-16 overflow-y-auto border border-slate-800 shadow-inner">
+                                        <div tabindex="0" class="bg-slate-900 p-3 rounded-lg text-xs text-emerald-300 break-all font-mono code-scroll max-h-16 overflow-y-auto border border-slate-800 shadow-inner">
                                             ${rawSvg.replace(/</g, '&lt;').replace(/>/g, '&gt;')}
                                         </div>
                                     </div>
@@ -871,6 +891,11 @@
             });
 
             tbody.innerHTML = htmlContent;
+            previous.disabled = pageIndex === 0;
+            next.disabled = start + pageSize >= total;
+            document.getElementById('iconPage').textContent =
+                (total ? start + 1 : 0) + '–' + Math.min(start + pageSize, total) + ' / ' + total;
+            updateLanguageUI();
         }
 
         // Language Switcher Logic
@@ -882,6 +907,8 @@
 
         function updateLanguageUI() {
             document.documentElement.lang = currentLang;
+            search.placeholder = currentLang === 'id' ? 'Cari ikon' : 'Search icons';
+            search.setAttribute('aria-label', search.placeholder);
             const t = uiTranslations[currentLang] || uiTranslations.id;
 
             document.getElementById('uiTutorialBtn').innerText = t.tutorialBtn;

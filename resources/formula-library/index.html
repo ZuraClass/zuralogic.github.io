@@ -22,9 +22,9 @@
   <meta name="twitter:description" content="Explore the AppSheet and Google Sheets formula cheat sheet from ZuraClass, with syntax, explanations and practical examples." />
   <meta name="twitter:image" content="https://zuralogic.com/assets/og-image.png" />
 
-    <link rel="stylesheet" href="/assets/dist/utilities.css?v=111">
+    <link rel="stylesheet" href="/assets/dist/utilities.css?v=e44cf8cc6437">
     <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="/assets/dist/resource-icons.css?v=111">
+    <link rel="stylesheet" href="/assets/dist/resource-icons.css?v=6b997a1d8e24">
     <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
 
     <style>
@@ -50,7 +50,7 @@
             <!-- Brand Logo Header -->
             <a href="https://zuralogic.com" class="flex items-center gap-3 group">
                     <img src="/contents/imgheader.png" width="1330" height="264" decoding="async" alt="Zuralogic" class="h-6 w-auto"  /><br>
-                    <span id="uiHeaderSub" class="text-[10px] font-semibold text-slate-500 mt-0.5 tracking-wide uppercase">
+                    <span id="uiHeaderSub" class="text-[10px] font-semibold text-slate-600 mt-0.5 tracking-wide uppercase">
                         Formula Library & Documentation
                     </span>
             </a>
@@ -122,18 +122,18 @@
                     <button onclick="setPlatformFilter('all')" id="tab-all" class="platform-tab px-4 py-2 rounded-lg text-xs font-bold transition-all bg-zura-navy text-white shadow-sm">
                         <i class="fa-solid fa-layer-group mr-1.5"></i> <span id="uiTabAll">All Formulas</span>
                     </button>
-                    <button onclick="setPlatformFilter('appsheet')" id="tab-appsheet" class="platform-tab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-zura-navy transition-all">
+                    <button onclick="setPlatformFilter('appsheet')" id="tab-appsheet" class="platform-tab px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-zura-navy transition-all">
                         <i class="fa-solid fa-mobile-screen mr-1.5 text-blue-600"></i> AppSheet
                     </button>
-                    <button onclick="setPlatformFilter('sheets')" id="tab-sheets" class="platform-tab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-zura-navy transition-all">
+                    <button onclick="setPlatformFilter('sheets')" id="tab-sheets" class="platform-tab px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-zura-navy transition-all">
                         <i class="fa-solid fa-table mr-1.5 text-emerald-500"></i> Spreadsheets
                     </button>
                 </div>
 
                 <!-- Search Input Bar -->
                 <div class="relative flex-grow max-w-md">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                    <input type="text" id="searchInput" oninput="handleSearch()" 
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-sm"></i>
+                    <input type="text" aria-label="Search formulas" id="searchInput" oninput="handleSearch()"
                            placeholder="Search formula name, keyword, or function..." 
                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition-all shadow-sm">
                 </div>
@@ -152,16 +152,16 @@
 
         <!-- Empty State Message -->
         <div id="emptyState" class="hidden text-center py-16 bg-white border border-slate-200/90 rounded-2xl shadow-sm">
-            <div class="w-16 h-16 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto mb-4 text-slate-400 text-2xl">
+            <div class="w-16 h-16 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto mb-4 text-slate-600 text-2xl">
                 <i class="fa-solid fa-code-compare"></i>
             </div>
             <h3 id="uiEmptyTitle" class="text-xl font-black text-zura-navy">No Formulas Found</h3>
-            <p id="uiEmptyDesc" class="text-sm text-slate-500 max-w-md mx-auto mt-2">Try adjusting your search query or selecting a different category filter.</p>
+            <p id="uiEmptyDesc" class="text-sm text-slate-600 max-w-md mx-auto mt-2">Try adjusting your search query or selecting a different category filter.</p>
         </div>
     </main>
 
     <!-- Modal Detail View -->
-    <div id="detailModal" class="fixed inset-0 z-50 bg-zura-navy/60 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
+    <div id="detailModal" inert role="dialog" aria-modal="true" aria-labelledby="modalName" class="fixed inset-0 z-50 bg-zura-navy/60 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
         <div class="bg-white border border-blue-100 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative">
 
             <!-- Modal Header -->
@@ -169,11 +169,11 @@
                 <div>
                     <div class="flex items-center space-x-2.5 mb-2">
                         <span id="modalPlatform" class="px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wide uppercase border"></span>
-                        <span id="modalCategory" class="text-xs text-slate-500 font-semibold"></span>
+                        <span id="modalCategory" class="text-xs text-slate-600 font-semibold"></span>
                     </div>
                     <h3 id="modalName" class="text-2xl font-black text-zura-navy font-mono tracking-tight"></h3>
                 </div>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-200 p-2 rounded-xl transition-colors">
+                <button aria-label="Close" id="closeFormula" onclick="closeModal()" class="text-slate-600 hover:text-slate-700 hover:bg-slate-200 p-2 rounded-xl transition-colors">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -196,7 +196,7 @@
                 <div>
                     <div class="flex justify-between items-center mb-1.5">
                         <h4 id="uiModalExampleLabel" class="text-[11px] font-extrabold text-blue-600 uppercase tracking-wider">Practical Real-World Example</h4>
-                        <button onclick="copyModalCode()" class="text-xs font-semibold text-slate-500 hover:text-blue-600 flex items-center space-x-1.5 bg-slate-100 hover:bg-blue-50 px-2.5 py-1 rounded-md transition-colors">
+                        <button onclick="copyModalCode()" class="text-xs font-semibold text-slate-600 hover:text-blue-600 flex items-center space-x-1.5 bg-slate-100 hover:bg-blue-50 px-2.5 py-1 rounded-md transition-colors">
                             <i class="fa-regular fa-copy"></i>
                             <span id="modalCopyBtnText">Copy Code</span>
                         </button>
@@ -444,13 +444,15 @@
             // Highlight Tab Buttons
             document.querySelectorAll('.platform-tab').forEach(tab => {
                 tab.classList.remove('bg-zura-navy', 'text-white', 'shadow-sm');
-                tab.classList.add('text-slate-500', 'bg-transparent');
+                tab.setAttribute('aria-pressed','false');
+                tab.classList.add('text-slate-600', 'bg-transparent');
             });
 
             const activeBtn = document.getElementById(`tab-${platform}`);
             if (activeBtn) {
                 activeBtn.classList.add('bg-zura-navy', 'text-white', 'shadow-sm');
-                activeBtn.classList.remove('text-slate-500', 'bg-transparent');
+                activeBtn.setAttribute('aria-pressed','true');
+                activeBtn.classList.remove('text-slate-600', 'bg-transparent');
             }
 
             currentCategory = 'all';
@@ -524,12 +526,21 @@
 
             filtered.forEach(item => {
                 const isAppSheet = item.platform === 'appsheet';
-                const badgeBg = isAppSheet ? 'bg-blue-50 text-blue-600 border-blue-200' : 'bg-emerald-50 text-emerald-600 border-emerald-200';
+                const badgeBg = isAppSheet ? 'bg-blue-50 text-blue-600 border-blue-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200';
                 const platformLabel = isAppSheet ? 'AppSheet' : 'Spreadsheet';
 
                 const card = document.createElement('div');
                 card.className = "bg-white border border-slate-200/90 rounded-2xl p-5 hover:border-blue-400 transition-all duration-300 flex flex-col justify-between group hover:shadow-xl hover:-translate-y-0.5 cursor-pointer";
-                card.onclick = () => openModal(item);
+                card.setAttribute('role','button');
+                card.setAttribute('aria-haspopup','dialog');
+                card.tabIndex = 0;
+                card.onclick = () => openModal(item, card);
+                card.onkeydown = event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        card.click();
+                    }
+                };
 
                 card.innerHTML = `
                     <div>
@@ -537,19 +548,19 @@
                             <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold tracking-wide uppercase border ${badgeBg}">
                                 ${platformLabel}
                             </span>
-                            <span class="text-[11px] font-semibold text-slate-400">${item.category}</span>
+                            <span class="text-[11px] font-semibold text-slate-600">${item.category}</span>
                         </div>
                         <h3 class="text-base font-bold text-zura-navy font-mono mb-2 group-hover:text-blue-600 transition-colors">
                             ${item.name}
                         </h3>
-                        <p class="text-slate-500 text-xs leading-relaxed line-clamp-2 mb-4">
+                        <p class="text-slate-600 text-xs leading-relaxed line-clamp-2 mb-4">
                             ${item.desc}
                         </p>
                     </div>
 
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono text-[11px] text-slate-700 truncate flex justify-between items-center">
                         <span class="truncate pr-2">${item.syntax}</span>
-                        <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all"></i>
+                        <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all"></i>
                     </div>
                 `;
 
@@ -558,11 +569,26 @@
         }
 
         // Modal Handlers
-        function openModal(item) {
+        let opener;
+        const dialog = document.getElementById('detailModal');
+        dialog.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeModal();
+            if (event.key !== 'Tab') return;
+            const buttons = dialog.querySelectorAll('button');
+            const first = buttons[0], last = buttons[buttons.length-1];
+            if (event.target === (event.shiftKey ? first : last)) {
+                event.preventDefault();
+                (event.shiftKey ? last : first).focus();
+            }
+        });
+
+        function openModal(item, card) {
+            opener = card;
+            dialog.inert = false;
             activeModalFormula = item;
 
             const isAppSheet = item.platform === 'appsheet';
-            const badgeBg = isAppSheet ? 'bg-blue-50 text-blue-600 border-blue-200' : 'bg-emerald-50 text-emerald-600 border-emerald-200';
+            const badgeBg = isAppSheet ? 'bg-blue-50 text-blue-600 border-blue-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200';
 
             const pBadge = document.getElementById('modalPlatform');
             pBadge.className = `px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wide uppercase border ${badgeBg}`;
@@ -578,12 +604,15 @@
             const modal = document.getElementById('detailModal');
             modal.classList.remove('opacity-0', 'pointer-events-none');
             document.body.style.overflow = 'hidden';
+            document.getElementById('closeFormula').focus();
         }
 
         function closeModal() {
             const modal = document.getElementById('detailModal');
             modal.classList.add('opacity-0', 'pointer-events-none');
             document.body.style.overflow = 'auto';
+            dialog.inert = true;
+            opener?.focus();
         }
 
         // Copy Code Functionality
@@ -595,10 +624,11 @@
             // Fallback execCommand for iframe compatibility
             const tempInput = document.createElement('textarea');
             tempInput.value = codeToCopy;
-            document.body.appendChild(tempInput);
+            dialog.appendChild(tempInput);
             tempInput.select();
             document.execCommand('copy');
-            document.body.removeChild(tempInput);
+            tempInput.remove();
+            dialog.querySelector('[onclick="copyModalCode()"]').focus();
 
             showToast(uiTranslations[currentLang]?.copiedToast || "Copied to clipboard!");
         }

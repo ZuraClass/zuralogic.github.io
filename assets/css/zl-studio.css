@@ -135,10 +135,11 @@ body.studio-home{margin:0;background:var(--studio-paper);color:var(--studio-ink)
 
 /* Skip offscreen layout. Remember measured heights when sections leave the viewport. */
 @media screen {
-  .studio-home #main > :is(#solutions,#showcase,#resources,#insights,#product-fit,#umkm,#faq){
+  .studio-home #main > :is(#solutions,#showcase,#resources,#insights,#product-fit,#umkm,#faq,#start,#studio-case,#process,#youtube,#channel,#social,#contact){
     content-visibility:auto;
     contain-intrinsic-block-size:auto var(--section-height,420px);
   }
+  #start,#contact{--section-height:850px}
   #solutions{--section-height:680px}
   #showcase{--section-height:1550px}
   #insights{--section-height:300px}

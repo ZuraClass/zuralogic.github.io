@@ -36,7 +36,21 @@ form.addEventListener('input',sync);
 const verification=text('Verifikasi gagal. Coba lagi.','Verification failed. Please try again.');
 function retry() {
   token='';
-  if (widget!==undefined) window.turnstile.reset(widget);
+  if (widget!==undefined) {
+    try { window.turnstile.reset(widget); }
+    catch { unavailable(); }
+  }
+}
+function unavailable() {
+  token='';
+  widget=undefined;
+  button.disabled=true;
+  status.textContent=verification;
+  const again=document.createElement('button');
+  again.type='button';
+  again.textContent=text('Coba lagi','Retry');
+  again.onclick=()=>{again.remove();status.textContent='';setup();};
+  document.querySelector('#challenge').replaceChildren(again);
 }
 function setup() {
   if (!submissionsEnabled || !reviewEndpoint || !ready || !siteKey) {
@@ -45,20 +59,24 @@ function setup() {
   }
   const script=document.createElement('script');
   script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  const timer=setTimeout(()=>script.onerror(),12000);
   script.onerror=()=>{
-    status.textContent=verification;
-    const again=document.createElement('button');
-    again.type='button';
-    again.textContent=text('Coba lagi','Retry');
-    again.onclick=()=>{again.remove();setup();};
-    document.querySelector('#challenge').replaceChildren(again);
+    clearTimeout(timer);
+    script.onload=script.onerror=null;
+    script.remove();
+    unavailable();
   };
   script.onload=()=>{
-    widget=window.turnstile.render('#challenge',{sitekey:siteKey,action:'review',language:en?'en':'id',
+    clearTimeout(timer);
+    try {
+      if (typeof window.turnstile?.reset!=='function') return script.onerror();
+      widget=window.turnstile.render('#challenge',{sitekey:siteKey,action:'review',language:en?'en':'id',
       size:form.clientWidth<310?'compact':'flexible',
       callback:value=>{token=value;if(status.textContent===verification) status.textContent='';},
       'expired-callback':retry,'error-callback':()=>{token='';status.textContent=verification;}});
-    button.disabled=false;
+      if (widget==null) return script.onerror();
+      button.disabled=false;
+    } catch { script.onerror(); }
   };
   document.head.append(script);
 }

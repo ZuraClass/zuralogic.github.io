@@ -13,9 +13,18 @@ export function reviewPages(shell,L,routes) {
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zuralogic">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="https://zuralogic.com/review/">
+<meta property="og:locale" content="id_ID">
+<meta property="og:image" content="https://zuralogic.com/assets/og-image-v1.1.3.png">
 <meta name="referrer" content="strict-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://zuralogic-review.appsheetube-official.workers.dev https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://zuralogic.com/review/">
+<link rel="preload" href="/assets/dist/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin>
 ${['fonts','zl-tokens','zl-header','zl-footer','zl-aurora','zl-reviews'].map(s=>'<link rel="stylesheet" href="/assets/css/'+s+'.css">').join('\n')}
 <script defer src="/assets/js/header.js?v=5"></script><script defer src="/assets/js/footer.js?v=2"></script>
 <script type="module" src="/assets/js/reviews/form.js"></script>

@@ -85,7 +85,7 @@ for (const url of allURLs(read('sitemap.xml'))) {
         throw Error('Missing bundled local font ' + path);
       }
     }
-    if (!html.includes('<link rel="stylesheet" href="/' + sheet + '">') ||
+    if (!/<link rel="stylesheet" href="\/assets\/dist\/website-development\.css\?v=[a-f0-9]{12}">/.test(html) ||
         !html.includes('<script defer src="/assets/js/locale.js')) {
       throw Error('Website Development critical resources changed in ' + url);
     }

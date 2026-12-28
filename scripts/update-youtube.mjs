@@ -43,6 +43,8 @@ if (!ch) throw new Error('Channel tidak ditemukan untuk handle ' + HANDLE);
 
 const uploadsId = ch.contentDetails.relatedPlaylists.uploads;
 const all = await videoDetails(await playlistVideoIds(uploadsId, 500));
+// A transient empty response must never replace a working snapshot.
+if (!all.length) throw new Error('No public uploads returned. Keeping previous snapshot.');
 const latest = [...all].sort((a, b) => new Date(b.published) - new Date(a.published)).slice(0, 8);
 const popular = [...all].sort((a, b) => b.views - a.views).slice(0, 8);
 
@@ -70,6 +72,10 @@ const data = {
 // Tulis hanya kalau isi berubah (supaya tidak ada commit kosong)
 let prev = null;
 try { prev = JSON.parse(await readFile(OUT, 'utf8')); delete prev.updatedAt; } catch {}
+if (!playlist?.items?.length && prev?.playlist?.id === PLAYLIST && prev.playlist.items?.length) {
+  data.playlist = prev.playlist;
+  console.warn('::warning::Playlist unavailable. Retaining last successful playlist.');
+}
 if (prev && JSON.stringify(prev) === JSON.stringify(data)) { console.log('Tidak ada perubahan.'); process.exit(0); }
 await mkdir('data', { recursive: true });
 await writeFile(OUT, JSON.stringify({ updatedAt: new Date().toISOString(), ...data }, null, 2));

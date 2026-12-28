@@ -59,3 +59,19 @@ write('resource-icons.css', '/*! Font Awesome Free 6.4.0 by Fonticons, Inc. CC B
   '.fa-solid,.fa-regular,.fa-brands{display:inline-block;width:1.1em;height:1em;vertical-align:-.12em;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}\n' +
   [...masks.values()].sort().join('\n') + '\n');
 write('fontawesome-LICENSE.txt', read(fa + 'LICENSE.txt'));
+
+// Static Pages URLs keep their paths. Version only tracked entry points, after
+// localization and minification, so a rebuild without changes is a no-op.
+import {createHash} from 'node:crypto';
+const versions = new Map();
+const versioned = /((?:src|href)="\/)(assets\/(?:dist\/[\w-]+\.(?:css|js)|js\/(?:locale|product-detail|reviews\/form)\.js|css\/zl-(?:reviews|product-detail)\.css))(?:\?v=[\w.-]+)?"/g;
+for (const file of fs.globSync('**/*.html', {exclude:['node_modules/**','.git/**']})) {
+  const original = read(file);
+  const html = original.replace(versioned, (_,prefix,path) => {
+    if (!versions.has(path)) {
+      versions.set(path,createHash('sha256').update(read(path)).digest('hex').slice(0,12));
+    }
+    return prefix + path + '?v=' + versions.get(path) + '"';
+  });
+  if (html !== original) fs.writeFileSync(file,html);
+}

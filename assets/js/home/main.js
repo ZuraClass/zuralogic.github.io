@@ -220,7 +220,6 @@ function renderDynamic() {
   const opts = { appsheet: ['Aplikasi operasional (AppSheet)', 'Operational app (AppSheet)'], script: ['Otomasi (Apps Script)', 'Automation (Apps Script)'], webapp: ['Web App custom', 'Custom Web App'], website: ['Pembuatan website', 'Website development'], redesign: ['Redesign website', 'Website redesign'], learn: ['Belajar / pelatihan', 'Learning / training'], training: ['Pelatihan UMKM / kerja sama institusi', 'MSME training / institutional collaboration'], setup: ['Setup / customization template', 'Template setup / customization'], other: ['Belum yakin, mau diskusi', 'Not sure yet, let\'s talk'] };
   [...sel.options].forEach(o => o.textContent = LANG === 'id' ? opts[o.value][0] : opts[o.value][1]); sel.value = cur;
 
-  renderChannel();
 }
 
 /* ======================= Jalur: build / learn ======================= */
@@ -711,7 +710,9 @@ window.addEventListener('DOMContentLoaded', () => {
   if(leadType && location.hash === "#contact") requestAnimationFrame(() => $("#contact").scrollIntoView({behavior:"auto",block:"start"}));
   whenNear($('#showcase'), initHeroDemo);
   whenNear($('#channel'), loadChannel);
-  loadHomeProducts();
+  // The product grid itself is hidden until its data arrives.
+  if (location.hash === '#products') loadHomeProducts();
+  else whenNear($('#services'), loadHomeProducts);
   activatePath('shop', false);
   const hash = location.hash, intent = new URLSearchParams(location.search).get('intent');
   if (intent === 'build' || hash === '#build') activatePath('build', false); else if (hash === '#learn' || intent === 'learn') activatePath('learn', false);
