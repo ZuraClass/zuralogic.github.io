@@ -103,3 +103,32 @@ details[open] svg:last-child {transform:rotate(180deg)}
 .hc-outcome h3 {margin:20px 0 8px}
 #assistant :is([data-action=next],.hc-outcome a:first-of-type,[data-journey]:not(:has(.hc-outcome a,fieldset)) .hc-controls a) {background:var(--zl-primary);color:white}
 @media(min-width:720px){[data-journey] fieldset {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Local discovery, scoped to the Help hero and native topic disclosures. */
+#discovery {max-width:660px;margin:auto;text-align:left}
+#discovery .hc-search {max-width:none;padding:4px 8px 4px 16px;gap:8px}
+#discovery input {min-height:46px;width:100%;color:white;appearance:none}
+#discovery input::-webkit-search-cancel-button {display:none}
+#discovery button {border:none;border-radius:10px;min-width:44px;min-height:44px}
+#clear-search {background:transparent;color:white;display:grid;place-items:center}
+#clear-search:hover {background:#334976}
+#discovery .hc-search:focus-within {outline:2px solid white;outline-offset:3px}
+#discovery input:focus-visible {outline:none;box-shadow:none}
+#matches {margin-top:12px;border-radius:16px;padding:14px;background:white;color:var(--zl-navy);overflow-wrap:anywhere}
+.hc-filter {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hc-filter select {font-size:16px;min-height:44px;max-width:100%;padding:6px;border:1px solid #64748b;border-radius:10px;background:white}
+#match-list a {display:grid;gap:4px;padding:14px 6px;border-top:1px solid var(--zl-border);margin-top:8px}
+#match-list a:hover {background:var(--zl-soft-blue);text-decoration:none}
+#match-list :is(small,span),#no-match p {color:var(--zl-muted);font-weight:450}
+#match-list small {font-weight:650}
+#more-search {width:100%;background:var(--zl-soft-blue);color:var(--zl-primary)}
+#no-match a {display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
+.hc-hero noscript a[href] {color:white}
+#knowledge .hc-faq>details[open] {grid-column:1/-1}
+#knowledge details details {border:0;border-radius:0;padding:0;border-top:1px solid var(--zl-border)}
+#knowledge details:not([open])>summary svg:last-child {transform:none}
+#knowledge summary {line-height:1.4;padding-block:12px}
+#knowledge p {margin:0 0 8px;max-width:70ch}
+#knowledge a {margin-right:16px}
+#knowledge details:last-child a {margin-bottom:16px}
+#knowledge a[target],#resources a[target],#match-list a[target] strong {text-decoration:underline;text-underline-offset:3px}

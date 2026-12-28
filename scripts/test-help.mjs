@@ -30,7 +30,7 @@ try {
     assert.equal(await attr('#consultation a','href'),destination().href);
     assert.deepEqual(await p.locator('#resources a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
       ['insights/','#channel','products/'].map(s=>(lang==='id'?'/':'/en/')+s));
-    assert.equal(await p.locator('form,main input:enabled,main textarea:enabled,main select:enabled,#support button:enabled').count(),0);
+    assert.equal(await p.locator('form,main input:enabled:not(#help-query),main textarea:enabled,main select:enabled:not(#discovery select),#support button:enabled').count(),0);
     assert.equal(await p.locator('footer.zl-site-footer').count(),1);
     const intents=p.locator('[data-intent]');
     assert.equal(await intents.count(),6);
@@ -83,8 +83,8 @@ try {
       await p.locator('[data-action=reset]').press('Enter');
       assert.ok(await intents.nth(i).evaluate(x=>x===document.activeElement));
     }
-    assert.equal(await p.locator('#knowledge summary').count(),6);
-    for(const item of await p.locator('#knowledge summary').all()){
+    assert.equal(await p.locator('#knowledge summary').count(),30);
+    for(const item of await p.locator('#knowledge .hc-faq>details>summary').all()){
       await item.press('Enter');
       assert.ok(await item.evaluate(x=>x.parentElement.open));
       await item.press('Space');

@@ -1,3 +1,5 @@
+import {categories} from './help-content.mjs';
+import {buildIndex} from './help-index.mjs';
 import {icons} from 'lucide';
 import {destination} from '../assets/js/website-studio/whatsapp.js';
 
@@ -17,7 +19,7 @@ function assistant(t) {
     ['learn','GraduationCap','Pelajari teknologi','Learn technology','Panduan dan video','Guides and videos'],
     ['talk','MessagesSquare','Bicara dengan tim','Talk to our team','Diskusikan kebutuhan Anda','Discuss your needs']
   ];
-  return `<section id="assistant" class="hc-panel" aria-labelledby="assistant-title">
+  return `<section tabindex="-1" id="assistant" class="hc-panel" aria-labelledby="assistant-title">
     <div data-entry>
     <div class="hc-kicker">${icon('Sparkles')} ${t('Asisten Pintar','Smart Assistance')}</div>
     <h2 id="assistant-title">${t('Apa yang ingin Anda lakukan?','What would you like to do?')}</h2>
@@ -32,19 +34,48 @@ function assistant(t) {
   </section>`;
 }
 
-function knowledge(t) {
-  const topics=[
-    ['start','Flag','Mulai di sini','Getting started','Di mana saya bisa melihat layanan?','Where can I see all services?','/services/','Lihat semua layanan','View all services'],
-    ['web','Globe','Website &amp; layanan','Websites &amp; services','Di mana saya bisa merancang website?','Where can I plan a website?','/services/website-development/#website-studio','Buka Website Studio','Open Website Studio'],
-    ['digital','Boxes','Produk digital','Digital products','Di mana daftar produk?','Where are the products listed?','/products/','Buka katalog','Open the catalog'],
-    ['business','Briefcase','Solusi bisnis','Business solutions','Bagaimana memulai otomasi?','Where can I start with automation?','/insights/business-automation-first-workflow/','Baca panduan alur kerja pertama','Read the first workflow guide'],
-    ['billing','CreditCard','Tagihan &amp; pembayaran','Billing &amp; payments'],
-    ['technical','Wrench','Dukungan teknis','Technical support']
-  ];
-  return `<section id="knowledge"><h2>${t('Pertanyaan umum','Frequently asked questions')}</h2>
-    <div class="hc-faq">${topics.map(([id,g,a,b,q,r,url,l,m])=>`<details id="faq-${id}">
-      <summary>${icon(g)}${t(a,b)}${icon('ChevronDown')}</summary>
-      ${url?`<h3>${t(q,r)}</h3><a href="${url}">${t(l,m)} →</a>`:`<p>${t('Belum ada artikel dalam kategori ini.','No articles in this category yet.')}</p>`}
+const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+function searchBox(t) {
+  const name=t('Cari di pusat bantuan','Search the help center');
+  return `<div id="discovery" role="search" aria-label="${name}" hidden>
+  <div class="hc-search">${icon('Search')}
+    <input type="search" id="help-query" maxlength="120" autocomplete="off" spellcheck="false"
+      placeholder="${t('Cari layanan, panduan, FAQ','Search services, guides, FAQs')}" aria-label="${name}" aria-controls="matches">
+    <button type="button" id="clear-search" aria-label="${t('Hapus pencarian','Clear search')}">${icon('X')}</button>
+  </div>
+  <div id="matches" hidden>
+    <div class="hc-filter"><strong role="status" aria-atomic="true"></strong>
+    <select aria-label="${t('Filter kategori','Filter by category')}">
+      <option value="">${t('Semua kategori','All categories')}</option>
+      ${Object.entries(categories).map(([id,[,a,b]])=>`<option value="${id}">${escape(t(a,b))}</option>`).join('')}
+    </select></div>
+    <div id="match-list"></div>
+    <button type="button" id="more-search" hidden>${t('Tampilkan lebih banyak','Show more')}</button>
+    <div id="no-match" hidden>
+      <p>${t('Coba “website”, “otomasi”, atau “kasir”, atau hapus filter kategori.','Try “website”, “automation” or “POS”, or clear the category filter.')}</p>
+      <a href="#knowledge">${t('Lihat topik','Browse topics')}</a>
+      <a href="#assistant">${t('Asisten Pintar','Smart Assistance')}</a>
+      <a href="#consultation">${t('Hubungi tim','Contact the team')}</a>
+    </div>
+  </div></div>
+  <noscript><a href="#knowledge">${t('Lihat topik bantuan','Browse help topics')}</a></noscript>`;
+}
+
+function knowledge(t,records) {
+  const byId=new Map(records.map(x=>[x.id,x]));
+  function answer(item){
+    const links=item.related.map(key=>{
+      const ref=byId.get(key);
+      return `<a href="${ref.href}">${escape(ref.title)} →</a>`;
+    });
+    return `<details id="answer-${item.id}"><summary>${escape(item.title)}${icon('ChevronDown')}</summary>
+      <p>${escape(item.summary)}</p>${links.join(' ')}</details>`;
+  }
+  return `<section id="knowledge" tabindex="-1"><h2>${t('Topik bantuan &amp; pertanyaan umum','Help topics &amp; frequently asked questions')}</h2>
+    <div class="hc-faq">${Object.entries(categories).map(([key,[g,a,b]])=>`<details id="faq-${key}">
+      <summary>${icon(g)}${escape(t(a,b))}${icon('ChevronDown')}</summary>
+      ${records.filter(x=>x.type==='faq'&&x.category===key).map(answer).join('\n')}
     </details>`).join('\n')}</div></section>`;
 }
 
@@ -77,7 +108,7 @@ function support(t) {
   </section>`;
 }
 
-export function helpPages(outputs,L,routes) {
+export function helpPages(outputs,L,routes,articles) {
   return ['id','en'].map(lang=>{
     const en=lang==='en', t=(a,b)=>en?b:a, prefix=en?'en/':'';
     const shell=outputs.get(prefix+'about/index.html');
@@ -85,7 +116,7 @@ export function helpPages(outputs,L,routes) {
     const footer=shell.match(/<footer class="zl-site-footer"[\s\S]*?<\/footer>/)[0];
     const title=t('Pusat Bantuan','Help Center')+' | Zuralogic';
     const description=t('Temukan solusi, jawaban, dan bantuan yang sesuai dengan kebutuhan Anda.','Discover solutions, find answers, and get the assistance you need.');
-    const search=t('Pencarian belum aktif','Search is not available yet');
+    const records=buildIndex(lang,articles,routes);
     const html=`<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -109,14 +140,14 @@ ${header}
 <div class="hc-kicker">${t('Partner bantuan digital Anda','Your digital assistance partner')}</div>
 <h1>${t('Temukan solusi yang tepat.','Find the right solution.')} <span>${t('Kembangkan bisnis Anda.','Move your business forward.')}</span></h1>
 <p>${description}</p>
-<label class="hc-search">${icon('Search')}<input type="search" disabled aria-label="${search}" placeholder="${search}">${icon('Lock')}</label>
+${searchBox(t)}
 </div>
 <div class="hc-wrap">
 ${assistant(t)}
-${knowledge(t)}
+${knowledge(t,records)}
 ${resources(t)}
 ${support(t)}
-<section id="consultation" data-zl-aurora="consultation">
+<section tabindex="-1" id="consultation" data-zl-aurora="consultation">
 <h2>${t('Diskusikan kebutuhan Anda','Talk to our team')}</h2>
 <a href="${destination().href}" rel="noreferrer">${icon('MessageCircle')}${t('Buka WhatsApp','Open WhatsApp')}${icon('ArrowUpRight')}</a>
 </section>
@@ -125,6 +156,9 @@ ${support(t)}
     // About already has a localized switch link. Retarget that single link after variant().
     const page=L.variant(html,'/gethelp/',lang,{},[...routes,'/gethelp/'])
       .replace(/(<a id="langBtn"[^>]*href=")[^"]+"/, '$1'+t('/en/gethelp/','/gethelp/')+'"');
-    return [prefix+'gethelp/index.html',page];
+    const data=JSON.stringify(records).replaceAll('<','\\u003c');
+    const index=`<script type="application/json" id="help-index">${data}</script>
+<script type="module" src="/assets/js/help/search.js"></script>`;
+    return [prefix+'gethelp/index.html',page.replace('</body>',()=>index+'</body>')];
   });
 }

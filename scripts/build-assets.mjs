@@ -20,7 +20,11 @@ for (const font of ['inter', 'sora', 'jetbrains-mono']) {
 // Match static names as well as strings in data-driven components.
 const names = new Set();
 for (const file of fs.globSync(config.content)) {
-  for (const [, name] of read(file).matchAll(/["'`]([a-z][a-z0-9-]*)["'`]/g)) names.add(name);
+  // Search records contain plain words such as "watch" that are not icon requests.
+  const source = file === 'gethelp/index.html'
+    ? read(file).replace(/<script type="application\/json" id="help-index">[\s\S]*?<\/script>/g, '')
+    : read(file);
+  for (const [, name] of source.matchAll(/["'`]([a-z][a-z0-9-]*)["'`]/g)) names.add(name);
 }
 const subset = {};
 for (const name of [...names].sort()) {
@@ -64,7 +68,7 @@ write('fontawesome-LICENSE.txt', read(fa + 'LICENSE.txt'));
 // localization and minification, so a rebuild without changes is a no-op.
 import {createHash} from 'node:crypto';
 const versions = new Map();
-const versioned = /((?:src|href)="\/)(assets\/(?:dist\/[\w-]+\.(?:css|js)|js\/(?:locale|help\/boot|product-detail|reviews\/form)\.js|css\/zl-(?:help|reviews|product-detail)\.css))(?:\?v=[\w.-]+)?"/g;
+const versioned = /((?:src|href)="\/)(assets\/(?:dist\/[\w-]+\.(?:css|js)|js\/(?:locale|help\/(?:boot|search)|product-detail|reviews\/form)\.js|css\/zl-(?:help|reviews|product-detail)\.css))(?:\?v=[\w.-]+)?"/g;
 for (const file of fs.globSync('**/*.html', {exclude:['node_modules/**','.git/**']})) {
   const original = read(file);
   const html = original.replace(versioned, (_,prefix,path) => {

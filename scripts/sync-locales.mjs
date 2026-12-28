@@ -43,7 +43,7 @@ for(const route of L.core){
  const english=L.variant(source,route,'en',meta[route],routes);
  outputs.set('en/'+file,route==='/' ? englishHomeCards(english) : english);
 }
-for (const [file,page] of helpPages(outputs,L,routes)) outputs.set(file,page);
+for (const [file,page] of helpPages(outputs,L,routes,insights.articles)) outputs.set(file,page);
 for (const [file,page] of reviewPages(outputs.get('about/index.html'),L,routes)) outputs.set(file,page);
 const shell=G.shellFrom(outputs.get('index.html'));
 for(const page of next.pages)outputs.set(page.path,G.build(data.products.find(p=>String(p.id)===page.id),data.products,shell,page.lang));
