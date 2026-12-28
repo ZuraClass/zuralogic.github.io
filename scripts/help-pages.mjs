@@ -18,21 +18,17 @@ function assistant(t) {
     ['talk','MessagesSquare','Bicara dengan tim','Talk to our team','Diskusikan kebutuhan Anda','Discuss your needs']
   ];
   return `<section id="assistant" class="hc-panel" aria-labelledby="assistant-title">
+    <div data-entry>
     <div class="hc-kicker">${icon('Sparkles')} ${t('Asisten Pintar','Smart Assistance')}</div>
     <h2 id="assistant-title">${t('Apa yang ingin Anda lakukan?','What would you like to do?')}</h2>
-    <p id="demo">${t('Demo pengembangan. Coba pilih tujuan. Rekomendasi belum tersedia.','Development demo. Try selecting a goal. Recommendations are not available yet.')}</p>
-    <div data-step="intent" class="hc-grid" role="group" aria-labelledby="assistant-title" aria-describedby="demo">
-    ${choices.map(([key,g,a,b,c,d])=>`<button disabled type="button" data-intent="${key}" aria-pressed="false"><span class="hc-icon">${icon(g)}</span>
+    <p id="intent-note">${t('Pilih tujuan untuk memulai. Tidak perlu data pribadi.','Choose a goal to get started. No personal details needed.')}</p>
+    <div data-step="intent" class="hc-grid" role="group" aria-labelledby="assistant-title" aria-describedby="intent-note">
+    ${choices.map(([key,g,a,b,c,d])=>`<button disabled type="button" data-intent="${key}"><span class="hc-icon">${icon(g)}</span>
       <span><strong>${t(a,b)}</strong><small>${t(c,d)}</small></span><span class="hc-check">${icon('Check')}</span></button>`).join('\n')}
     </div>
-    <div class="hc-actions" hidden>
-      <progress value="0" max="1" aria-label="${t('Pemilihan tujuan','Goal selection')}"></progress>
-      <span role="status" data-result data-empty="${t('Belum ada pilihan','No selection')}" data-label="${t('Tujuan','Goal')}"></span>
-      <button type="button" data-reset disabled>${icon('RotateCcw')}${t('Atur ulang','Reset')}</button>
     </div>
-    <div data-step-error role="alert" hidden></div>
-    <template id="step-navigation"><button type="button" disabled>${t('Kembali','Back')}</button><button type="button" disabled>${t('Lanjut','Next')}</button></template>
-    <section data-recommendation hidden></section>
+    <div data-journey hidden></div>
+    <template id="solution-icons">${['Globe','PanelsTopLeft','Boxes','Workflow','Package','LifeBuoy','BookOpen','MessageCircle'].map(g=>icon(g)).join('')}</template>
   </section>`;
 }
 

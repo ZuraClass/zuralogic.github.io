@@ -79,14 +79,10 @@ try {
     }
     for(let i=0;i<6;i++){
       await intents.nth(i).press('Space');
-      assert.equal(await p.locator('[aria-pressed=true]').count(),1);
-      assert.equal(await intents.nth(i).getAttribute('aria-pressed'),'true');
+      assert.ok(await p.locator('[data-journey]').isVisible());
+      await p.locator('[data-action=reset]').press('Enter');
+      assert.ok(await intents.nth(i).evaluate(x=>x===document.activeElement));
     }
-    await p.keyboard.press('Shift+Tab');
-    if(shots)await p.locator('#assistant').screenshot({path:shots+'/'+lang+'-demo-focus-selected.png'});
-    await p.locator('[data-reset]').press('Enter');
-    assert.equal(await p.locator('[aria-pressed=true]').count(),0);
-    assert.ok(await intents.first().evaluate(x=>x===document.activeElement));
     assert.equal(await p.locator('#knowledge summary').count(),6);
     for(const item of await p.locator('#knowledge summary').all()){
       await item.press('Enter');
