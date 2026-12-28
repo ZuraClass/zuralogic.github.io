@@ -53,7 +53,7 @@ id|punct|  WEBSITE—PERUSAHAAN!! |development
 en|unicode|ＷＥＢＳＩＴＥ   STUDIO|studio
 id|repeat|kasir kasir kasir|catalog
 en|empty||-
-id|empty|   |-
+id|empty|<spaces>|-
 id|short|ap|-
 en|short|x|-
 id|unsupported|jadwal kereta antar kota|-
