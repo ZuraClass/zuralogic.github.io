@@ -64,7 +64,7 @@ write('fontawesome-LICENSE.txt', read(fa + 'LICENSE.txt'));
 // localization and minification, so a rebuild without changes is a no-op.
 import {createHash} from 'node:crypto';
 const versions = new Map();
-const versioned = /((?:src|href)="\/)(assets\/(?:dist\/[\w-]+\.(?:css|js)|js\/(?:locale|product-detail|reviews\/form)\.js|css\/zl-reviews\.css))(?:\?v=[\w.-]+)?"/g;
+const versioned = /((?:src|href)="\/)(assets\/(?:dist\/[\w-]+\.(?:css|js)|js\/(?:locale|product-detail|reviews\/form)\.js|css\/zl-(?:reviews|product-detail)\.css))(?:\?v=[\w.-]+)?"/g;
 for (const file of fs.globSync('**/*.html', {exclude:['node_modules/**','.git/**']})) {
   const original = read(file);
   const html = original.replace(versioned, (_,prefix,path) => {

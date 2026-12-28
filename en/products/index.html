@@ -61,6 +61,13 @@
 <script defer src="/assets/js/locale.js?v=ee40ed7c738c"></script>
 <noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>
 <link rel="stylesheet" href="/assets/css/zl-aurora.css?v=111">
+<style>
+    #catChips { min-height:46px }
+    #list[aria-busy="true"] { min-height:65vh }
+    #productCompare[hidden]:has(+ #catalogStatus + #list[aria-busy="true"]) {
+      display:block; visibility:hidden;
+    }
+  </style>
 <link rel="alternate" hreflang="id" href="https://zuralogic.com/products/">
 <link rel="alternate" hreflang="en" href="https://zuralogic.com/en/products/">
 <link rel="alternate" hreflang="x-default" href="https://zuralogic.com/products/">
