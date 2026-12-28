@@ -34,7 +34,7 @@ function englishHomeCards(html) {
 const data=JSON.parse(read('data/products.json')),insights=JSON.parse(read('data/insights.json')),old=JSON.parse(read('data/product-pages.json')),next=G.manifest(data.products);
 const productRoutes=data.products.filter(p=>G.published(p)&&L.complete(p)).map(G.href);
 const insightRoutes=['/insights/',...insights.articles.map(I.route)];
-const routes=[...L.core,...insightRoutes,...productRoutes];
+const routes=[...L.core,'/gethelp/',...insightRoutes,...productRoutes];
 const outputs=new Map();
 for(const route of L.core){
  const file=route==='/'?'index.html':route.slice(1)+'index.html';

@@ -56,10 +56,6 @@ details[open] svg:last-child {transform:rotate(180deg)}
 .hc-faq a,#support a {display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px}
 #resources a {padding:22px;background:linear-gradient(120deg,#fff,#eef3ff)}
 #support {display:grid;gap:16px}
-#support fieldset {display:grid;min-width:0;gap:14px;border:none;padding:0;margin:0;font-weight:600;font-size:14px}
-#support legend {padding:0;font-size:18px;margin-bottom:14px}
-#support :is(input,select,textarea,button) {display:block;width:100%;min-height:46px;margin-top:5px;background:#f3f6fb;border:1px solid #c4d0e2;border-radius:12px;padding:10px;color:#475569;font-size:16px}
-#support button {background:#dae4f6;color:#344765}
 #consultation {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-radius:20px;padding:clamp(24px,4vw,52px)}
 #consultation a {display:flex;align-items:center;gap:10px;border-radius:12px;background:white;color:var(--zl-navy);padding:14px}
 #consultation a:focus-visible {outline-color:white;box-shadow:0 0 0 4px #12264a}
@@ -134,13 +130,5 @@ details[open] svg:last-child {transform:rotate(180deg)}
 #knowledge a[target],#resources a[target],#match-list a[target] strong {text-decoration:underline;text-underline-offset:3px}
 
 #support>* {min-width:0;overflow-wrap:anywhere}
-#support [hidden] {display:none}
-#support .hc-ack {display:flex;gap:12px;align-items:center;min-height:46px;cursor:pointer}
-#support .hc-ack input {flex:none;width:24px;min-height:24px;margin:0}
-#support form button {background:var(--zl-primary);color:white;font-weight:650}
-#support form button:disabled {cursor:wait}
-#support [aria-invalid=true] {border-color:#a11b36}
-#support .hc-problem {display:block;color:#921832;margin-top:6px}
-#support [role=status]:not(:empty),#support #availability[data-test] {background:#edf3ff;padding:12px;border-radius:10px;color:#173472}
-#support :focus-visible {outline:3px solid var(--zl-primary);outline-offset:3px}
-#support form :is(label,input,select,textarea,button,p) {scroll-margin-top:110px}
+.hc-handover summary {display:list-item;cursor:pointer;padding:14px 0;font-weight:650;color:var(--zl-primary)}
+.hc-handover [role=status] {padding:14px;background:#edf3ff;border-radius:12px;color:#173472}

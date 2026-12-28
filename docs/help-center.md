@@ -1,6 +1,6 @@
-# Help Center · Phase 03.4
+# Help Center · Phase 03.5
 
-Development foundation only. Do not deploy this preview. Search is local. Public support submission remains disabled. See support-lab.md for the loopback simulation. Six intents use local deterministic guidance. See assistance-matrix.md for scope. Localized native disclosures use existing destinations. Direct consultation resolves the Studio allowlisted URL during generation.
+Development candidate for independent review. Production requires separate authorization. Search and six deterministic journeys run locally. Native disclosures use existing destinations. Direct WhatsApp consultation resolves the Website Studio allowlist at build time. The old email flow and 12-language interface are retired on the same public path. ID and EN only.
 
 Run npm ci, npm run build and npm test. Serve the checkout with python3 -m http.server 4311 --bind 127.0.0.1 and run node scripts/test-help.mjs in another shell. Set HELP_SHOTS to an existing directory for screenshots.
 
@@ -23,3 +23,12 @@ assets/js/help/search.js prepares weights on first query. NFKC, lowercase, punct
 Search waits 220 ms after input and shows five more records at a time. Enter moves to the first match. Escape clears. Navigation clears the query on pagehide. The assistant language control stays local to the assistant. A site language navigation loads a new document. While the journey is visible discovery routes to other pages open in a separate tab. FAQ links focus the disclosure in place. No search analytics, URL parameters or browser storage.
 
 After rebuilding, run node scripts/test-search.mjs and node scripts/test-discovery.mjs (local server above). SEARCH_REPORT sets the benchmark CSV path. Freeze expected IDs before evaluation. Check titles, anchors, copy, category filters and both languages before publishing. Require business, editorial and manual accessibility review under DEC-OPT-034.
+## Optional WhatsApp handover
+
+After a result, open Prepare a WhatsApp message. The browser loads handover.js on demand. Its six paired purposes receive only intent, outcome key and language from boot.js. The default text is generic. Only the five family keys can add a localized title, after explicit opt-in. Editing, switching language or resetting rebuilds the view without consent. The preview uses textContent, and personalized() encodes that same string. The direct empty WhatsApp link works independently. An outbound URL may appear in browser history and at WhatsApp. A click does not establish delivery. Never log the text or destination query.
+
+Run node _qa/test-handover.mjs and the suites above. The underscore directory keeps this development test outside standard Pages rendering. Do not publish a raw checkout as a new hosting strategy. Confirm English homepage, service, Insights and product links keep /en/gethelp/. Keep search presentation pluralization separate from ranking.
+
+## Archived support contract
+
+DEC-OPT-041 through 050 defer structured support. Recover the full simulator, tests, markup and threat model together in a separate private directory with git archive fb09edba5031e3274f14e080f95183d6568a1291 and read docs/support-lab.md there. Never copy the lab into the Pages branch. A simulation receipt proves no provider capability. Require verified ownership, authorized staging, durable atomic deduplication, server validation, shared throttling, real abuse verification, truthful acknowledgements and notification failure handling, retention and operational policy, security and performance review, and fresh Founder authorization before activation.

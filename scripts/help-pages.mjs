@@ -53,7 +53,7 @@ function searchBox(t) {
     <div id="match-list"></div>
     <button type="button" id="more-search" hidden>${t('Tampilkan lebih banyak','Show more')}</button>
     <div id="no-match" hidden>
-      <p>${t('Coba “website”, “otomasi”, atau “kasir”, atau hapus filter kategori.','Try “website”, “automation” or “POS”, or clear the category filter.')}</p>
+      <p>${t('Gunakan kata kunci seperti “stok”, “struk”, atau “website”, atau hapus filter kategori.','Try keywords like “inventory”, “receipt” or “website”, or clear the category filter.')}</p>
       <a href="#knowledge">${t('Lihat topik','Browse topics')}</a>
       <a href="#assistant">${t('Asisten Pintar','Smart Assistance')}</a>
       <a href="#consultation">${t('Hubungi tim','Contact the team')}</a>
@@ -91,11 +91,6 @@ function resources(t) {
 }
 
 function support(t) {
-  const topics=[
-    ['general','Pertanyaan umum','General inquiries'],['service','Layanan dan solusi','Services and solutions'],
-    ['product','Produk digital','Digital products'],['customer','Bantuan pelanggan','Existing customer support'],
-    ['technical','Kendala teknis','Technical issues'],['learning','Materi belajar','Learning resources']
-  ];
   return `<section id="support" class="hc-panel" tabindex="-1">
     <div><div class="hc-kicker">${icon('LifeBuoy')}${t('Pusat dukungan','Support center')}</div>
     <h2>${t('Butuh bantuan?','Need support?')}</h2>
@@ -103,24 +98,8 @@ function support(t) {
     <a href="#consultation">${t('Lihat opsi WhatsApp','See WhatsApp option')} →</a>
     <p>${t('Mencari panduan atau bantuan teknis?','Looking for tutorials or technical help?')}</p>
     <a href="#knowledge">${t('Jelajahi topik bantuan','Browse help topics')} →</a></div>
-    <div id="request-panel"><h3>${t('Permintaan bantuan','Support request')}</h3>
-    <p id="availability">${t('Formulir belum tersedia. Jangan bagikan kata sandi, kode akses, nomor identitas, atau data pembayaran.','The form is unavailable. Never share passwords, access codes, ID numbers or payment details.')}</p>
-    <a href="/privacy.html" target="_blank" rel="noopener noreferrer">${t('Kebijakan privasi','Privacy policy')} →</a>
-    <template id="request-fields">
-      <form autocomplete="off" novalidate>
-      <fieldset><legend>${t('Semua kolom wajib kecuali konteks','All fields required except context')}</legend>
-      <label>${t('Kategori','Category')}<select required name="category"><option value="">${t('Pilih kategori','Choose a category')}</option>
-      ${topics.map(([id,a,b])=>`<option value="${id}">${t(a,b)}</option>`).join('')}</select></label>
-      <label>${t('Email untuk balasan','Reply email')}<input type="email" required maxlength="254" name="email"></label>
-      <label>${t('Pesan (maks. 2.000 karakter)','Message (up to 2,000 characters)')}<textarea required rows="4" maxlength="2000" name="message"></textarea></label>
-      <label class="hc-ack"><input type="checkbox" name="include">${t('Tambahkan konteks opsional','Add optional context')}</label>
-      <label hidden>${t('Tinjau atau ubah ringkasan (maks. 240 karakter)','Review or edit summary (up to 240 characters)')}<textarea disabled rows="2" maxlength="240" name="context"></textarea></label>
-      <label class="hc-ack"><input type="checkbox" required name="ack">${t('Saya memahami data ini hanya untuk simulasi lokal. Saya menggunakan data rekaan.','I understand this is a local simulation and I am using synthetic data.')}</label>
-      <button type="submit">${t('Kirim simulasi','Submit simulation')}</button>
-      </fieldset>
-      <p role="status" tabindex="-1" aria-atomic="true"></p>
-      </form>
-    </template></div>
+    <div><h3>${t('Jaga privasi Anda','Protect your privacy')}</h3>
+    <p>${t('Jelaskan kendala tanpa membagikan kata sandi, kode akses, nomor identitas, atau data pembayaran.','Describe the issue without sharing passwords, access codes, ID numbers or payment details.')}</p></div>
   </section>`;
 }
 

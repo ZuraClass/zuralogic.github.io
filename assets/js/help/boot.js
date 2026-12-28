@@ -123,6 +123,18 @@ function result(kind,reasons=[],alternatives=[]){
   }
   if(families.includes(kind)) card.append(node('small',t('disclaimer')));
   view.append(card);
+  const preview=node('details',null,'hc-handover');
+  preview.append(node('summary',english?'Prepare a WhatsApp message':'Siapkan pesan WhatsApp'));
+  const language=english;
+  preview.addEventListener('toggle',async()=>{
+    try{
+      const {handover}=await import('./handover.js');
+      handover(preview,intent,kind,language,node);
+    }catch{
+      preview.replaceWith(node('p',language?'Use the direct WhatsApp link below.':'Gunakan tautan WhatsApp langsung di bawah.'));
+    }
+  },{once:true});
+  view.append(preview);
 }
 function linkTitle(alt){
   const a=link('open',alt);
@@ -152,6 +164,7 @@ function render(){
     const actions=node('div',null,'hc-controls');
     if(!id && steps.length) actions.append(button('edit',()=>{index=0;render()}));
     actions.append(button('reset',restart),link(!id&&!view.querySelector('.hc-outcome a')?'chat':'human','chat'));
+    if(!id) actions.querySelector('a').textContent=english?'Open WhatsApp without a message':'Buka WhatsApp tanpa pesan';
     view.append(actions);
   }catch{
     view.replaceChildren();

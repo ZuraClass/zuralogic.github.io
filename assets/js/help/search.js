@@ -96,7 +96,7 @@ function init(){
     results=search(index,input.value,category.value);
     panel.hidden=false;
     empty.hidden=results.length>0;
-    status.textContent=results.length?results.length+t(' hasil',' results'):
+    status.textContent=results.length?results.length+t(' hasil',results.length===1?' result':' results'):
       t('Tidak ada hasil yang cocok','No matching results');
     append();
   }

@@ -17,7 +17,7 @@ function card(a,lang){return '<article class="insights-card"><a class="insights-
 function build(data,shell,lang,a=null,productRoutes=[]){
  const i=lang==='en'?1:0,base=a?route(a):'/insights/',path=(i?'/en':'')+base,url=origin+path;
  const title=a?a.title[i]+' | Zuralogic':i?hubMeta.en.title:hubMeta.title,desc=a?a.summary[i]:i?hubMeta.en.description:hubMeta.description;
- const paths=[...root.ZLLocale.core,...data.articles.map(route),...productRoutes,'/insights/'];
+ const paths=[...root.ZLLocale.core,'/gethelp/',...data.articles.map(route),...productRoutes,'/insights/'];
  const crumbs=[{'@type':'ListItem',position:1,name:'Zuralogic',item:origin+(i?'/en/':'/')},{'@type':'ListItem',position:2,name:i?'Insights':'Panduan',item:origin+(i?'/en':'')+'/insights/'}];
  if(a)crumbs.push({'@type':'ListItem',position:3,name:a.title[i],item:url});
  const graph={'@context':'https://schema.org','@graph':[{'@type':a?'WebPage':'CollectionPage','@id':url+'#webpage',url,name:title,description:desc,inLanguage:lang,...(a?{mainEntity:{'@id':url+'#article'}}:{})},{'@type':'BreadcrumbList',itemListElement:crumbs},...(a?[{'@type':'Article','@id':url+'#article',headline:a.title[i],description:desc,inLanguage:lang,mainEntityOfPage:{'@id':url+'#webpage'},author:{'@type':'Organization',name:'Zuralogic',url:origin+'/'},publisher:{'@type':'Organization',name:'Zuralogic',url:origin+'/'},image:origin+cover(a)}]:[])]};
