@@ -68,7 +68,14 @@ try {
     assert.equal(await el('#chGrid').getAttribute('aria-labelledby'),'ch-popular');
     await el('#ch-popular').press('End');
     assert.equal(await el('#ch-playlist').getAttribute('aria-selected'),'true');
-    assert.match(await el('#chGrid a').getAttribute('href'), /playlist/);
+    // The scheduled channel sync may have populated the playlist since checkout.
+    const playlist = JSON.parse(fs.readFileSync('data/youtube.json')).playlist.items;
+    if (playlist.length) {
+      await el('#chGrid [data-vid]').waitFor();
+      assert.deepEqual(await page.locator('#chGrid [data-vid]').evaluateAll(nodes => nodes.map(n=>n.dataset.vid)), playlist.map(v=>v.id));
+    } else {
+      assert.match(await el('#chGrid a').getAttribute('href'), /playlist/);
+    }
     await el('#ch-playlist').press('Home');
     assert.equal(await el('#ch-latest').getAttribute('tabindex'),'0');
     await click('[data-path=build]');

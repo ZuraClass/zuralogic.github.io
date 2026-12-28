@@ -1,0 +1,69 @@
+id|exact|Pembuatan website|development
+en|exact|Website development|development
+id|exact|Desain ulang website|redesign
+en|exact|Website redesign|redesign
+id|exact|Otomasi bisnis|automation
+en|exact|Business automation|automation
+id|exact|Sistem bisnis khusus|systems
+en|exact|Custom business systems|systems
+id|exact|Katalog produk|catalog
+en|exact|Product catalog|catalog
+id|exact|ZuraClass|channel
+en|exact|Insights|insights
+id|exact|Bagaimana cara membuka Website Studio?|studio-open
+en|exact|How can I contact the team?|reach
+id|partial|website perusahaan|development
+en|partial|company website|development
+en|cross|desain ulang website|redesign
+id|cross|website redesign|redesign
+id|variant|otomatisasi bisnis|automation
+en|cross|otomatisasi bisnis|automation
+id|cross|business automation|automation
+en|cross|sistem bisnis|systems
+id|cross|custom business system|systems
+en|cross|katalog produk|catalog
+id|cross|product catalog|catalog
+en|variant|product catalogue|catalog
+id|mixed|website development perusahaan|development
+en|mixed|business otomasi|automation
+id|keyword|kasir|catalog
+en|keyword|POS|compare
+id|keyword|stok toko|compare
+en|phrase|store management|compare
+id|keyword|aplikasi custom|systems
+en|keyword|AppSheet or Apps Script|platform
+id|keyword|rumus spreadsheet|formula
+en|keyword|SVG icons|icons
+id|keyword|tutorial video|channel
+en|keyword|technology videos|channel
+id|phrase|persiapan brief website|brief
+en|phrase|website audit checklist|audit
+id|phrase|laporan mingguan|workflow
+en|phrase|weekly report|workflow
+id|keyword|bantuan pembayaran|payment
+en|keyword|billing support|payment
+en|keyword|WhatsApp|contact
+id|keyword|kontak tim|contact
+en|keyword|smart assistance|assistant
+id|keyword|asisten pintar|assistant
+en|typo|automtion|automation
+id|typo|otmatisasi|automation
+en|typo|redeisgn|redesign
+id|punct|  WEBSITE—PERUSAHAAN!! |development
+en|unicode|ＷＥＢＳＩＴＥ   STUDIO|studio
+id|repeat|kasir kasir kasir|catalog
+en|empty||-
+id|empty|<spaces>|-
+id|short|ap|-
+en|short|x|-
+id|unsupported|jadwal kereta antar kota|-
+en|unsupported|flight booking and airfare|-
+en|unsupported|website refund warranty|-
+id|unsupported|harga bitcoin|-
+id|none|zzzzzzzz|-
+en|none|🎈!!!|-
+id|unsafe|<script>alert(1)</script>|-
+en|unsafe|<img src=x onerror=alert(1)>|-
+en|unsafe|javascript:alert(1)|-
+id|long|otomasi bisnis|automation
+en|long|quantumflorist|-

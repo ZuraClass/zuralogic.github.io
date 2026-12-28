@@ -1,3 +1,5 @@
+import {helpNavigation} from './help-navigation.mjs';
+import {helpPages} from "./help-pages.mjs";
 // Run from repository root: node scripts/sync-locales.mjs
 // Canonical ID HTML remains the source; EN metadata is maintained in this map.
 import {reviewPages} from './review-pages.mjs';
@@ -33,20 +35,21 @@ function englishHomeCards(html) {
 const data=JSON.parse(read('data/products.json')),insights=JSON.parse(read('data/insights.json')),old=JSON.parse(read('data/product-pages.json')),next=G.manifest(data.products);
 const productRoutes=data.products.filter(p=>G.published(p)&&L.complete(p)).map(G.href);
 const insightRoutes=['/insights/',...insights.articles.map(I.route)];
-const routes=[...L.core,...insightRoutes,...productRoutes];
+const routes=[...L.core,'/gethelp/',...insightRoutes,...productRoutes];
 const outputs=new Map();
 for(const route of L.core){
  const file=route==='/'?'index.html':route.slice(1)+'index.html';
- const source=read(file);
+ const source=helpNavigation(read(file));
  outputs.set(file,L.variant(source,route,'id',{},routes));
  const english=L.variant(source,route,'en',meta[route],routes);
  outputs.set('en/'+file,route==='/' ? englishHomeCards(english) : english);
 }
+for (const [file,page] of helpPages(outputs,L,routes,insights.articles)) outputs.set(file,page);
 for (const [file,page] of reviewPages(outputs.get('about/index.html'),L,routes)) outputs.set(file,page);
 const shell=G.shellFrom(outputs.get('index.html'));
 for(const page of next.pages)outputs.set(page.path,G.build(data.products.find(p=>String(p.id)===page.id),data.products,shell,page.lang));
 let xml=G.sitemap(read('sitemap.xml'),old,next);
-const origin='https://zuralogic.com',coreUrls=L.core.map(p=>origin+'/en'+p);
+const origin='https://zuralogic.com',coreUrls=[...L.core,'/gethelp/'].map(p=>origin+'/en'+p);
 xml=xml.replace('</urlset>',coreUrls.filter(u=>!xml.includes('<loc>'+u+'</loc>')).map(u=>'  <url><loc>'+u+'</loc></url>\n').join('')+'</urlset>');
 for(const f of I.publication(insights,outputs.get('index.html'),xml,productRoutes))outputs.set(f.path,f.text);
 outputs.set('data/product-pages.json',JSON.stringify(next,null,2)+'\n');

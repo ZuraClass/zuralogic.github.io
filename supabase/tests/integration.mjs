@@ -19,7 +19,7 @@ export async function integration({db,sql,call,post,stories,actor}){
         return r.continue();
       }
       if(url.hostname==='challenges.cloudflare.com')return r.fulfill({contentType:'text/javascript',
-        body:"window.turnstile={render:(s,o)=>{o.callback('fixture');return 1}}"});
+        body:"window.turnstile={render:(s,o)=>{window.renew=()=>o.callback('fixture');window.renew();return 1},reset:id=>{if(id!==1)throw Error('widget');window.renew()}}"});
       if(url.pathname.endsWith('/submit-review'))assert.equal(url.href,'https://zuralogic-review.appsheetube-official.workers.dev/api/submit-review');
       if(!['fixture.supabase.co','zuralogic-review.appsheetube-official.workers.dev'].includes(url.hostname))return r.fulfill({status:204});
       const headers={'Access-Control-Allow-Origin':base,'Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'POST'};
