@@ -38,11 +38,11 @@ const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 
 function searchBox(t) {
   const name=t('Cari di pusat bantuan','Search the help center');
-  return `<div id="discovery" role="search" aria-label="${name}" hidden>
+  return `<div id="discovery" role="search" aria-label="${name}">
   <div class="hc-search">${icon('Search')}
-    <input type="search" id="help-query" maxlength="120" autocomplete="off" spellcheck="false"
+    <input type="search" id="help-query" disabled maxlength="120" autocomplete="off" spellcheck="false"
       placeholder="${t('Cari layanan, panduan, FAQ','Search services, guides, FAQs')}" aria-label="${name}" aria-controls="matches">
-    <button type="button" id="clear-search" aria-label="${t('Hapus pencarian','Clear search')}">${icon('X')}</button>
+    <button type="button" id="clear-search" disabled aria-label="${t('Hapus pencarian','Clear search')}">${icon('X')}</button>
   </div>
   <div id="matches" hidden>
     <div class="hc-filter"><strong role="status" aria-atomic="true"></strong>

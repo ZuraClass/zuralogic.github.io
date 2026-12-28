@@ -153,6 +153,7 @@ function init(){
     if(region===root)observer.observe(list,{childList:true});
   }
   window.addEventListener("pagehide",()=>{input.value="";show()});
-  root.hidden=false;
+  input.disabled=false;
+  root.querySelector('#clear-search').disabled=false;
 }
 if(typeof document!=='undefined')init();
