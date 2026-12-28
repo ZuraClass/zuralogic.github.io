@@ -1,0 +1,12 @@
+exclude:
+  - scripts
+  - docs
+  - supabase
+  - src
+  - package.json
+  - package-lock.json
+  - tailwind.config.cjs
+  - node_modules
+  - vendor
+  - Gemfile
+  - Gemfile.lock
