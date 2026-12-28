@@ -10,7 +10,14 @@ for(const lang of ['id','en']){
  const p=await b.newPage({viewport:{width:390,height:900},reducedMotion:'reduce'});
  const path=(lang==='id'?'':'/en')+'/gethelp/';
  const shot=async(name,scope='#support')=>{
-   if(process.env.HELP_SHOTS)await p.locator(scope).screenshot({path:process.env.HELP_SHOTS+'/'+lang+'-'+name+'.png'});
+   if(!process.env.HELP_SHOTS)return;
+   // Capture the document region with the floating header at the top of the page.
+   const clip=await p.locator(scope).evaluate(el=>{
+     window.scrollTo({top:0,behavior:'instant'});
+     const {x,y,width,height}=el.getBoundingClientRect();
+     return {x,y,width,height};
+   });
+   await p.screenshot({fullPage:true,clip,path:process.env.HELP_SHOTS+'/'+lang+'-'+name+'.png'});
  };
  const scan=async name=>{
    const results=await p.evaluate(async()=>{
