@@ -1,13 +1,162 @@
 {
+  "updatedAt": "2026-12-28T13:02:53.758Z",
   "channel": {
     "title": "ZuraClass",
     "handle": "@zuraclass",
+    "thumbnail": "https://yt3.ggpht.com/qQ61_evXmGFhlyaRkz5hMXAnvUp5gcNEcte1ZYuDnHNycVcLsJj1zEboBn46yvq_je4JzPMkeQ=s800-c-k-c0x00ffffff-no-rj",
+    "subscribers": 8140,
+    "subscribersHidden": false,
+    "videos": 55,
+    "views": 313083,
     "url": "https://youtube.com/@zuraclass"
   },
-  "latest": [],
-  "popular": [],
+  "latest": [
+    {
+      "id": "ML_pBG8xQyo",
+      "title": "Ubah Tampilan Aplikasi Appsheet Jadi PRO dalam 3 Menit! (Gratis Web Tools)",
+      "published": "2026-10-08T12:00:37Z",
+      "views": 1706
+    },
+    {
+      "id": "KHRPD4BSsUM",
+      "title": "Bikin Sistem Chat WA Otomatis Pakai AppSheet? Wajib Tonton Ini Dulu!",
+      "published": "2026-09-28T04:02:53Z",
+      "views": 733
+    },
+    {
+      "id": "jKcQrDVOGWE",
+      "title": "Bikin Tampilan AppSheet Jadi Responsif: Otomatis Beda di HP & Laptop!",
+      "published": "2026-09-25T20:11:02Z",
+      "views": 646
+    },
+    {
+      "id": "WeKtWpzSikE",
+      "title": "Cara Bikin Menu & Sub-Menu Kustom di AppSheet yang selama ini Kamu Cari! | Formula MarAppthon #8",
+      "published": "2026-09-22T12:00:32Z",
+      "views": 2683
+    },
+    {
+      "id": "7xeg_TLBx1g",
+      "title": "Trik Bikin Dashboard Filter Otomatis di AppSheet. Ganti Tanggal, Data Langsung Update!",
+      "published": "2026-09-18T00:00:11Z",
+      "views": 1442
+    },
+    {
+      "id": "vhpZTJrK3ac",
+      "title": "Cara Bikin Beda Tampilan Admin vs Staf di AppSheet Cuma Pakai 1 Rumus!",
+      "published": "2026-09-15T00:36:27Z",
+      "views": 490
+    },
+    {
+      "id": "u1qagvmnUMo",
+      "title": "Trik Rahasia Bikin Sistem Scanner Gudang Otomatis Tanpa Scanner Mahal!",
+      "published": "2026-09-10T23:00:27Z",
+      "views": 577
+    },
+    {
+      "id": "hwNY_HzinXU",
+      "title": "Auto-Send WhatsApp Receipts in AppSheet! (NO API / NO CODE) 🚀",
+      "published": "2026-09-10T03:11:46Z",
+      "views": 1985
+    }
+  ],
+  "popular": [
+    {
+      "id": "QayWXEwkQ2Q",
+      "title": "Cara Bikin Aplikasi Tanpa Koding dari NOL! | Tutorial AppSheet Pemula #1",
+      "published": "2024-06-02T23:00:20Z",
+      "views": 65113
+    },
+    {
+      "id": "qAf0sVgjcEQ",
+      "title": "Cara Mengelola Data Aplikasi dengan Benar | Tutorial AppSheet Pemula #2",
+      "published": "2024-06-05T12:16:00Z",
+      "views": 50155
+    },
+    {
+      "id": "bwaHFc2-EBY",
+      "title": "Bikin Toko Online GRATIS Part 1: Merancang Database Toko Online dari Nol",
+      "published": "2024-08-16T04:19:54Z",
+      "views": 32072
+    },
+    {
+      "id": "f97MArxeeQg",
+      "title": "Desain Tampilan (View) Aplikasi Appsheet Yang Efektif | Tutorial AppSheet Pemula #3",
+      "published": "2024-06-08T23:09:57Z",
+      "views": 27955
+    },
+    {
+      "id": "6S7I6rQkSiY",
+      "title": "Bikin Tombol Action Otomatis di AppSheet | Tutorial Appsheet Pemula #4",
+      "published": "2024-06-17T11:11:06Z",
+      "views": 15756
+    },
+    {
+      "id": "BY93xq9ISBA",
+      "title": "Cara Bikin Bot Automation di AppSheet Tanpa Koding | Tutorial Appsheet Pemula #5",
+      "published": "2024-06-18T23:23:49Z",
+      "views": 11681
+    },
+    {
+      "id": "4mYXpliczos",
+      "title": "Rahasia Membuat Dropdown di AppSheet: Panduan Lengkap Tipe Kolom ENUM Anti-Error",
+      "published": "2024-08-01T22:00:04Z",
+      "views": 10378
+    },
+    {
+      "id": "AT4mKhUfYxk",
+      "title": "Amankan Data Aplikasi! Trik Atur Role & Hak Akses User | Tutorial Appsheet Pemula #7",
+      "published": "2024-07-27T23:00:03Z",
+      "views": 10187
+    }
+  ],
   "playlist": {
     "id": "PLNyPPzVOkZw6YwMI-eUnNZ_QVghISrTZC",
-    "items": []
+    "title": "Kursus AppSheet: Zero to PRO - Panduan Lengkap Bikin Aplikasi Sendiri dari NOL",
+    "count": 7,
+    "items": [
+      {
+        "id": "QayWXEwkQ2Q",
+        "title": "Cara Bikin Aplikasi Tanpa Koding dari NOL! | Tutorial AppSheet Pemula #1",
+        "published": "2024-06-02T23:00:20Z",
+        "views": 65113
+      },
+      {
+        "id": "qAf0sVgjcEQ",
+        "title": "Cara Mengelola Data Aplikasi dengan Benar | Tutorial AppSheet Pemula #2",
+        "published": "2024-06-05T12:16:00Z",
+        "views": 50155
+      },
+      {
+        "id": "f97MArxeeQg",
+        "title": "Desain Tampilan (View) Aplikasi Appsheet Yang Efektif | Tutorial AppSheet Pemula #3",
+        "published": "2024-06-08T23:09:57Z",
+        "views": 27955
+      },
+      {
+        "id": "6S7I6rQkSiY",
+        "title": "Bikin Tombol Action Otomatis di AppSheet | Tutorial Appsheet Pemula #4",
+        "published": "2024-06-17T11:11:06Z",
+        "views": 15756
+      },
+      {
+        "id": "BY93xq9ISBA",
+        "title": "Cara Bikin Bot Automation di AppSheet Tanpa Koding | Tutorial Appsheet Pemula #5",
+        "published": "2024-06-18T23:23:49Z",
+        "views": 11681
+      },
+      {
+        "id": "AT4mKhUfYxk",
+        "title": "Amankan Data Aplikasi! Trik Atur Role & Hak Akses User | Tutorial Appsheet Pemula #7",
+        "published": "2024-07-27T23:00:03Z",
+        "views": 10187
+      },
+      {
+        "id": "TYNR9jujYrY",
+        "title": "Cara Ubah Pengaturan & Branding AppSheet Jadi Lebih Professional! | Tutorial Pemula #6",
+        "published": "2024-06-23T14:11:27Z",
+        "views": 7881
+      }
+    ]
   }
 }
