@@ -31,7 +31,9 @@ async function validate(page, locale, width) {
   const events = () => page.evaluate(() => dataLayer.filter(e => e.event?.startsWith('studio_lab_')));
   assert.equal(await lab.locator('[data-studio-auto]').isVisible(), false);
   assert.equal(await page.locator('.studio-actions a[href="#services"]').count(), 1);
-  assert.equal(await page.locator('.studio-actions [data-wa]').count(), 1);
+  assert.equal(await page.locator('.studio-actions [data-wa]').count(), 0);
+  assert.equal(await page.locator('.studio-actions .studio-btn-outline').getAttribute('href'), prefix+'gethelp/');
+  assert.equal(await page.locator('#contact #ctaWa').count(), 1);
   await page.evaluate(() => document.addEventListener('click', e => {
     if (e.target.closest('.lab-link')) e.preventDefault();
   }));

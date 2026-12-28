@@ -1,3 +1,4 @@
+import {helpNavigation} from './help-navigation.mjs';
 import {helpPages} from "./help-pages.mjs";
 // Run from repository root: node scripts/sync-locales.mjs
 // Canonical ID HTML remains the source; EN metadata is maintained in this map.
@@ -38,7 +39,7 @@ const routes=[...L.core,'/gethelp/',...insightRoutes,...productRoutes];
 const outputs=new Map();
 for(const route of L.core){
  const file=route==='/'?'index.html':route.slice(1)+'index.html';
- const source=read(file);
+ const source=helpNavigation(read(file));
  outputs.set(file,L.variant(source,route,'id',{},routes));
  const english=L.variant(source,route,'en',meta[route],routes);
  outputs.set('en/'+file,route==='/' ? englishHomeCards(english) : english);
