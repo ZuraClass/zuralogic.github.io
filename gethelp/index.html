@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/assets/css/zl-header.css">
 <link rel="stylesheet" href="/assets/css/zl-footer.css">
 <link rel="stylesheet" href="/assets/css/zl-aurora.css">
-<link rel="stylesheet" href="/assets/css/zl-help.css?v=6c9e6d7f3bac">
+<link rel="stylesheet" href="/assets/css/zl-help.css?v=63a1ed4e0b57">
 <script defer src="/assets/js/header.js?v=5"></script><script defer src="/assets/js/footer.js?v=2"></script>
 <script type="module" src="/assets/js/help/boot.js?v=94465bb2883c"></script><link rel="alternate" hreflang="id" href="https://zuralogic.com/gethelp/">
 <link rel="alternate" hreflang="en" href="https://zuralogic.com/en/gethelp/">
@@ -148,19 +148,31 @@
 <section id="resources"><h2>Sumber informasi</h2><div class="hc-grid">
     <a href="/insights/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span><strong>Insights</strong><small>Baca panduan praktis</small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="/#channel"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg><span><strong>ZuraClass</strong><small>Tonton video teknologi</small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="/products/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span><strong>Katalog produk</strong><small>Jelajahi aplikasi</small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
   </div></section>
-<section id="support" class="hc-panel">
+<section id="support" class="hc-panel" tabindex="-1">
     <div><div class="hc-kicker"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></svg>Pusat dukungan</div>
     <h2>Butuh bantuan?</h2>
-    <p id="preview">Pratinjau formulir. Pengisian dan pengiriman belum tersedia.</p>
-    <a href="/privacy.html">Kebijakan privasi →</a></div>
-    <fieldset disabled aria-describedby="preview"><legend>Permintaan bantuan</legend>
-    <label>Kategori<select><option>Pilih kategori</option>
-    <option value="web">Website dan layanan</option><option value="product">Dukungan produk digital</option><option value="billing">Tagihan dan pembayaran</option><option value="general">Pertanyaan umum</option></select></label>
-    <label>Email<input type="email" autocomplete="off" aria-describedby="email-error"></label><span id="email-error" hidden></span>
-    <label>Uraian masalah<textarea rows="3" autocomplete="off" aria-describedby="case-error"></textarea></label><span hidden id="case-error"></span>
-    <button type="button" disabled>Kirim permintaan</button>
-    </fieldset>
-    <div role="status" data-state="loading" hidden></div><div role="alert" data-state="error" hidden></div><div role="status" data-state="success" hidden></div>
+    <p>Untuk pertanyaan umum, layanan, produk, atau kendala pelanggan, hubungi tim melalui WhatsApp. Periksa dan kirim sendiri pesan Anda di WhatsApp.</p>
+    <a href="#consultation">Lihat opsi WhatsApp →</a>
+    <p>Mencari panduan atau bantuan teknis?</p>
+    <a href="#knowledge">Jelajahi topik bantuan →</a></div>
+    <div id="request-panel"><h3>Permintaan bantuan</h3>
+    <p id="availability">Formulir belum tersedia. Jangan bagikan kata sandi, kode akses, nomor identitas, atau data pembayaran.</p>
+    <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Kebijakan privasi →</a>
+    <template id="request-fields">
+      <form autocomplete="off" novalidate>
+      <fieldset><legend>Semua kolom wajib kecuali konteks</legend>
+      <label>Kategori<select required name="category"><option value="">Pilih kategori</option>
+      <option value="general">Pertanyaan umum</option><option value="service">Layanan dan solusi</option><option value="product">Produk digital</option><option value="customer">Bantuan pelanggan</option><option value="technical">Kendala teknis</option><option value="learning">Materi belajar</option></select></label>
+      <label>Email untuk balasan<input type="email" required maxlength="254" name="email"></label>
+      <label>Pesan (maks. 2.000 karakter)<textarea required rows="4" maxlength="2000" name="message"></textarea></label>
+      <label class="hc-ack"><input type="checkbox" name="include">Tambahkan konteks opsional</label>
+      <label hidden>Tinjau atau ubah ringkasan (maks. 240 karakter)<textarea disabled rows="2" maxlength="240" name="context"></textarea></label>
+      <label class="hc-ack"><input type="checkbox" required name="ack">Saya memahami data ini hanya untuk simulasi lokal. Saya menggunakan data rekaan.</label>
+      <button type="submit">Kirim simulasi</button>
+      </fieldset>
+      <p role="status" tabindex="-1" aria-atomic="true"></p>
+      </form>
+    </template></div>
   </section>
 <section tabindex="-1" id="consultation" data-zl-aurora="consultation">
 <h2>Diskusikan kebutuhan Anda</h2>

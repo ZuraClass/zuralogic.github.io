@@ -91,20 +91,36 @@ function resources(t) {
 }
 
 function support(t) {
-  // Inert by construction: no form owner, endpoint, named fields or submit button.
-  return `<section id="support" class="hc-panel">
+  const topics=[
+    ['general','Pertanyaan umum','General inquiries'],['service','Layanan dan solusi','Services and solutions'],
+    ['product','Produk digital','Digital products'],['customer','Bantuan pelanggan','Existing customer support'],
+    ['technical','Kendala teknis','Technical issues'],['learning','Materi belajar','Learning resources']
+  ];
+  return `<section id="support" class="hc-panel" tabindex="-1">
     <div><div class="hc-kicker">${icon('LifeBuoy')}${t('Pusat dukungan','Support center')}</div>
     <h2>${t('Butuh bantuan?','Need support?')}</h2>
-    <p id="preview">${t('Pratinjau formulir. Pengisian dan pengiriman belum tersedia.','Form preview. Input and submission are not available yet.')}</p>
-    <a href="/privacy.html">${t('Kebijakan privasi','Privacy policy')} →</a></div>
-    <fieldset disabled aria-describedby="preview"><legend>${t('Permintaan bantuan','Support request')}</legend>
-    <label>${t('Kategori','Category')}<select><option>${t('Pilih kategori','Choose a category')}</option>
-    ${[['web','Website dan layanan','Website and services'],['product','Dukungan produk digital','Digital product support'],['billing','Tagihan dan pembayaran','Billing and payment'],['general','Pertanyaan umum','General inquiry']].map(([id,a,b])=>`<option value="${id}">${t(a,b)}</option>`).join('')}</select></label>
-    <label>Email<input type="email" autocomplete="off" aria-describedby="email-error"></label><span id="email-error" hidden></span>
-    <label>${t('Uraian masalah','Issue description')}<textarea rows="3" autocomplete="off" aria-describedby="case-error"></textarea></label><span hidden id="case-error"></span>
-    <button type="button" disabled>${t('Kirim permintaan','Submit request')}</button>
-    </fieldset>
-    <div role="status" data-state="loading" hidden></div><div role="alert" data-state="error" hidden></div><div role="status" data-state="success" hidden></div>
+    <p>${t('Untuk pertanyaan umum, layanan, produk, atau kendala pelanggan, hubungi tim melalui WhatsApp. Periksa dan kirim sendiri pesan Anda di WhatsApp.','For general, service, product or customer inquiries, contact the team on WhatsApp. Review and send the message yourself in WhatsApp.')}</p>
+    <a href="#consultation">${t('Lihat opsi WhatsApp','See WhatsApp option')} →</a>
+    <p>${t('Mencari panduan atau bantuan teknis?','Looking for tutorials or technical help?')}</p>
+    <a href="#knowledge">${t('Jelajahi topik bantuan','Browse help topics')} →</a></div>
+    <div id="request-panel"><h3>${t('Permintaan bantuan','Support request')}</h3>
+    <p id="availability">${t('Formulir belum tersedia. Jangan bagikan kata sandi, kode akses, nomor identitas, atau data pembayaran.','The form is unavailable. Never share passwords, access codes, ID numbers or payment details.')}</p>
+    <a href="/privacy.html" target="_blank" rel="noopener noreferrer">${t('Kebijakan privasi','Privacy policy')} →</a>
+    <template id="request-fields">
+      <form autocomplete="off" novalidate>
+      <fieldset><legend>${t('Semua kolom wajib kecuali konteks','All fields required except context')}</legend>
+      <label>${t('Kategori','Category')}<select required name="category"><option value="">${t('Pilih kategori','Choose a category')}</option>
+      ${topics.map(([id,a,b])=>`<option value="${id}">${t(a,b)}</option>`).join('')}</select></label>
+      <label>${t('Email untuk balasan','Reply email')}<input type="email" required maxlength="254" name="email"></label>
+      <label>${t('Pesan (maks. 2.000 karakter)','Message (up to 2,000 characters)')}<textarea required rows="4" maxlength="2000" name="message"></textarea></label>
+      <label class="hc-ack"><input type="checkbox" name="include">${t('Tambahkan konteks opsional','Add optional context')}</label>
+      <label hidden>${t('Tinjau atau ubah ringkasan (maks. 240 karakter)','Review or edit summary (up to 240 characters)')}<textarea disabled rows="2" maxlength="240" name="context"></textarea></label>
+      <label class="hc-ack"><input type="checkbox" required name="ack">${t('Saya memahami data ini hanya untuk simulasi lokal. Saya menggunakan data rekaan.','I understand this is a local simulation and I am using synthetic data.')}</label>
+      <button type="submit">${t('Kirim simulasi','Submit simulation')}</button>
+      </fieldset>
+      <p role="status" tabindex="-1" aria-atomic="true"></p>
+      </form>
+    </template></div>
   </section>`;
 }
 

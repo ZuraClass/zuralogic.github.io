@@ -132,3 +132,15 @@ details[open] svg:last-child {transform:rotate(180deg)}
 #knowledge a {margin-right:16px}
 #knowledge details:last-child a {margin-bottom:16px}
 #knowledge a[target],#resources a[target],#match-list a[target] strong {text-decoration:underline;text-underline-offset:3px}
+
+#support>* {min-width:0;overflow-wrap:anywhere}
+#support [hidden] {display:none}
+#support .hc-ack {display:flex;gap:12px;align-items:center;min-height:46px;cursor:pointer}
+#support .hc-ack input {flex:none;width:24px;min-height:24px;margin:0}
+#support form button {background:var(--zl-primary);color:white;font-weight:650}
+#support form button:disabled {cursor:wait}
+#support [aria-invalid=true] {border-color:#a11b36}
+#support .hc-problem {display:block;color:#921832;margin-top:6px}
+#support [role=status]:not(:empty),#support #availability[data-test] {background:#edf3ff;padding:12px;border-radius:10px;color:#173472}
+#support :focus-visible {outline:3px solid var(--zl-primary);outline-offset:3px}
+#support form :is(label,input,select,textarea,button,p) {scroll-margin-top:110px}

@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/assets/css/zl-header.css">
 <link rel="stylesheet" href="/assets/css/zl-footer.css">
 <link rel="stylesheet" href="/assets/css/zl-aurora.css">
-<link rel="stylesheet" href="/assets/css/zl-help.css?v=6c9e6d7f3bac">
+<link rel="stylesheet" href="/assets/css/zl-help.css?v=63a1ed4e0b57">
 <script defer src="/assets/js/header.js?v=5"></script><script defer src="/assets/js/footer.js?v=2"></script>
 <script type="module" src="/assets/js/help/boot.js?v=94465bb2883c"></script><link rel="alternate" hreflang="id" href="https://zuralogic.com/gethelp/">
 <link rel="alternate" hreflang="en" href="https://zuralogic.com/en/gethelp/">
@@ -148,19 +148,31 @@
 <section id="resources"><h2>Resources</h2><div class="hc-grid">
     <a href="/en/insights/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span><strong>Insights</strong><small>Read practical guides</small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="/en/#channel"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg><span><strong>ZuraClass</strong><small>Watch technology videos</small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="/en/products/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span><strong>Product catalog</strong><small>Browse apps</small></span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
   </div></section>
-<section id="support" class="hc-panel">
+<section id="support" class="hc-panel" tabindex="-1">
     <div><div class="hc-kicker"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></svg>Support center</div>
     <h2>Need support?</h2>
-    <p id="preview">Form preview. Input and submission are not available yet.</p>
-    <a href="/privacy.html">Privacy policy →</a></div>
-    <fieldset disabled aria-describedby="preview"><legend>Support request</legend>
-    <label>Category<select><option>Choose a category</option>
-    <option value="web">Website and services</option><option value="product">Digital product support</option><option value="billing">Billing and payment</option><option value="general">General inquiry</option></select></label>
-    <label>Email<input type="email" autocomplete="off" aria-describedby="email-error"></label><span id="email-error" hidden></span>
-    <label>Issue description<textarea rows="3" autocomplete="off" aria-describedby="case-error"></textarea></label><span hidden id="case-error"></span>
-    <button type="button" disabled>Submit request</button>
-    </fieldset>
-    <div role="status" data-state="loading" hidden></div><div role="alert" data-state="error" hidden></div><div role="status" data-state="success" hidden></div>
+    <p>For general, service, product or customer inquiries, contact the team on WhatsApp. Review and send the message yourself in WhatsApp.</p>
+    <a href="#consultation">See WhatsApp option →</a>
+    <p>Looking for tutorials or technical help?</p>
+    <a href="#knowledge">Browse help topics →</a></div>
+    <div id="request-panel"><h3>Support request</h3>
+    <p id="availability">The form is unavailable. Never share passwords, access codes, ID numbers or payment details.</p>
+    <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy →</a>
+    <template id="request-fields">
+      <form autocomplete="off" novalidate>
+      <fieldset><legend>All fields required except context</legend>
+      <label>Category<select required name="category"><option value="">Choose a category</option>
+      <option value="general">General inquiries</option><option value="service">Services and solutions</option><option value="product">Digital products</option><option value="customer">Existing customer support</option><option value="technical">Technical issues</option><option value="learning">Learning resources</option></select></label>
+      <label>Reply email<input type="email" required maxlength="254" name="email"></label>
+      <label>Message (up to 2,000 characters)<textarea required rows="4" maxlength="2000" name="message"></textarea></label>
+      <label class="hc-ack"><input type="checkbox" name="include">Add optional context</label>
+      <label hidden>Review or edit summary (up to 240 characters)<textarea disabled rows="2" maxlength="240" name="context"></textarea></label>
+      <label class="hc-ack"><input type="checkbox" required name="ack">I understand this is a local simulation and I am using synthetic data.</label>
+      <button type="submit">Submit simulation</button>
+      </fieldset>
+      <p role="status" tabindex="-1" aria-atomic="true"></p>
+      </form>
+    </template></div>
   </section>
 <section tabindex="-1" id="consultation" data-zl-aurora="consultation">
 <h2>Talk to our team</h2>
