@@ -21,6 +21,7 @@ export function path(intent, a={}) {
   if (stop>=0) return route.slice(0,stop+1);
   if (a.pain && a.objective && (list(a.pain).includes('unsure')||a.objective==='unsure'))
     return route.slice(0,2);
+  if (a.maturity && typeof eligibility({...a,readiness:undefined})==='string') return route.slice(0,3);
   if (a.objective==='ready') return route.filter(k=>k!=='urgency');
   return [...route];
 }
@@ -95,7 +96,7 @@ export function resolve(intent,a={}) {
   const allowed=eligibility(a);
   if(typeof allowed==='string') return {kind:allowed};
   const rows=allowed.map(f=>score(f,a)).filter(x=>x.total>=limits.minimum &&
-    Math.max(x.fit.pain,x.fit.objective)===2);
+    (x.fit.objective===2 || list(a.pain).some(key=>matrix[key][families.indexOf(x.family)]===2)));
   // Readiness and deadlines may temper confidence but cannot promote a weak core fit.
   const core=select(rows.map(x=>score(x.family,{pain:a.pain,objective:a.objective,maturity:a.maturity})));
   const result=select(rows);
