@@ -13,7 +13,7 @@
     setup:['Nama produk dan penyesuaian yang dibutuhkan.','Product name and required customization.'],
     other:['Ceritakan masalah utama dan hasil yang ingin dicapai.','Describe the main problem and desired outcome.']
   };
-  const sources={'website-development':'website','website-redesign':'redesign','business-systems':'webapp','automation':'script','services':'other'};
+  const sources={'website-development':'website','website-redesign':'redesign','business-systems':'business-systems','automation':'automation','services':'other'};
   function prefill(search){const p=new URLSearchParams(search);const source=p.get('service');return Object.prototype.hasOwnProperty.call(sources,source)?sources[source]:null;}
   function hint(type,lang){return (hints[types.includes(type)?type:'other'])[lang==='en'?1:0];}
   function compose(v,lang){

@@ -127,12 +127,12 @@ function restoreLocaleDraft(){
 const TECH = () => ['Google AppSheet', 'Google Apps Script', 'Google Sheets', 'Google Workspace', 'Web App', 'HTML · CSS · JavaScript', t('Integrasi API', 'API Integration'), t('Laporan PDF Otomatis', 'Automatic PDF Reports'), t('Otomasi Email', 'Email Automation')];
 
 const SOLUTIONS = [
-  { k: 'stok', icon: 'package-check', id: ['Gudang & Stok', 'Pemetaan barang masuk-keluar, lokasi penyimpanan, serta kontrol dan pelaporan stok.'], en: ['Warehouse & Stock', 'Track stock movements, storage locations and inventory reporting.'], tags: ['AppSheet', 'Sheets'] },
-  { k: 'hse', icon: 'shield-check', id: ['Inspeksi & HSE', 'Checklist inspeksi, laporan temuan lapangan, dan jadwal pemeriksaan otomatis.'], en: ['Inspection & HSE', 'Inspection checklists, field findings reports and automated schedules.'], tags: ['AppSheet', 'Apps Script'] },
-  { k: 'absen', icon: 'map-pin', id: ['Absensi & Tim Lapangan', 'Proses absensi dan tim lapangan, sesuai kebutuhan lokasi dan izin pengguna.'], en: ['Attendance & Field Teams', 'Attendance and field workflows designed around access and location needs.'], tags: ['AppSheet'] },
-  { k: 'pos', icon: 'shopping-bag', id: ['Penjualan & Kasir', 'Pencatatan transaksi, rekonsiliasi kasir, dan ringkasan penjualan.'], en: ['Sales & POS', 'Transaction records, cashier reconciliation and sales summaries.'], tags: ['Web App', 'Apps Script'] },
-  { k: 'invoice', icon: 'receipt', id: ['Invoice & CRM', 'Pantau prospek sampai pembayaran, invoice PDF otomatis, dan pengingat tagihan.'], en: ['Invoice & CRM', 'Track leads through payment, auto PDF invoices and payment reminders.'], tags: ['Apps Script', 'Web App'] },
-  { k: 'dash', icon: 'bar-chart-3', id: ['Dashboard & Laporan Otomatis', 'Rancang dashboard dari sumber data yang benar-benar tersedia dan relevan.'], en: ['Dashboards & Auto Reports', 'Build reporting views around the data sources your business actually uses.'], tags: ['Web App', 'Sheets'] }
+  { k: 'stok', icon: 'package-check', id: ['Gudang & Stok', 'Pemetaan barang masuk-keluar, lokasi penyimpanan, serta kontrol dan pelaporan stok.'], en: ['Warehouse & Stock', 'Track stock movements, storage locations and inventory reporting.'] },
+  { k: 'hse', icon: 'shield-check', id: ['Inspeksi & HSE', 'Checklist inspeksi, laporan temuan lapangan, dan jadwal pemeriksaan otomatis.'], en: ['Inspection & HSE', 'Inspection checklists, field findings reports and automated schedules.'] },
+  { k: 'absen', icon: 'map-pin', id: ['Absensi & Tim Lapangan', 'Proses absensi dan tim lapangan, sesuai kebutuhan lokasi dan izin pengguna.'], en: ['Attendance & Field Teams', 'Attendance and field workflows designed around access and location needs.'] },
+  { k: 'pos', icon: 'shopping-bag', id: ['Penjualan & Kasir', 'Pencatatan transaksi, rekonsiliasi kasir, dan ringkasan penjualan.'], en: ['Sales & POS', 'Transaction records, cashier reconciliation and sales summaries.'] },
+  { k: 'invoice', icon: 'receipt', id: ['Invoice & CRM', 'Pantau prospek sampai pembayaran, invoice PDF otomatis, dan pengingat tagihan.'], en: ['Invoice & CRM', 'Track leads through payment, auto PDF invoices and payment reminders.'] },
+  { k: 'dash', icon: 'bar-chart-3', id: ['Dashboard & Laporan Otomatis', 'Rancang dashboard dari sumber data yang benar-benar tersedia dan relevan.'], en: ['Dashboards & Auto Reports', 'Build reporting views around the data sources your business actually uses.'] }
 ];
 
 const ROADMAP = [
@@ -171,7 +171,7 @@ function renderDynamic() {
       </div>
       <h3 class="font-display mt-4 text-lg font-extrabold text-zura-navy">${t(...[s.id[0], s.en[0]])}</h3>
       <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">${LANG === 'id' ? s.id[1] : s.en[1]}</p>
-      <div class="mt-4 flex flex-wrap gap-1.5">${s.tags.map(x => `<span class="text-[11px] font-bold text-blue-700 bg-blue-50 rounded-md px-2 py-0.5">${x}</span>`).join('')}</div>
+      <span class="mt-4 block text-sm font-bold text-blue-700">${t('Susun pesan','Draft inquiry')}</span>
     </button>`).join('');
   $$('[data-sol]').forEach(b => b.addEventListener('click', () => pickSolution(b.dataset.sol)));
 
@@ -217,7 +217,7 @@ function renderDynamic() {
   // wizard + select options
   renderWizard();
   const sel = $('#cfType'), cur = sel.value;
-  const opts = { appsheet: ['Aplikasi operasional (AppSheet)', 'Operational app (AppSheet)'], script: ['Otomasi (Apps Script)', 'Automation (Apps Script)'], webapp: ['Web App custom', 'Custom Web App'], website: ['Pembuatan website', 'Website development'], redesign: ['Redesign website', 'Website redesign'], learn: ['Belajar / pelatihan', 'Learning / training'], training: ['Pelatihan UMKM / kerja sama institusi', 'MSME training / institutional collaboration'], setup: ['Setup / customization template', 'Template setup / customization'], other: ['Belum yakin, mau diskusi', 'Not sure yet, let\'s talk'] };
+  const opts = { 'business-systems':['Proses dan sistem bisnis','Business processes and systems'], automation:['Otomasi tugas berulang','Automating recurring tasks'], appsheet: ['Aplikasi operasional (AppSheet)', 'Operational app (AppSheet)'], script: ['Otomasi (Apps Script)', 'Automation (Apps Script)'], webapp: ['Web App custom', 'Custom Web App'], website: ['Pembuatan website', 'Website development'], redesign: ['Redesign website', 'Website redesign'], learn: ['Belajar / pelatihan', 'Learning / training'], training: ['Pelatihan UMKM / kerja sama institusi', 'MSME training / institutional collaboration'], setup: ['Setup / customization template', 'Template setup / customization'], other: ['Belum yakin, mau diskusi', 'Not sure yet, let\'s talk'] };
   [...sel.options].forEach(o => o.textContent = LANG === 'id' ? opts[o.value][0] : opts[o.value][1]); sel.value = cur;
 
 }
@@ -375,12 +375,14 @@ $$('#showcase [data-skill]').forEach(b => {
 /* ======================= Solusi -> kontak ======================= */
 function pickSolution(k) {
   const s = SOLUTIONS.find(x => x.k === k);
-  const map = { stok: 'appsheet', hse: 'appsheet', absen: 'appsheet', pos: 'webapp', invoice: 'script', dash: 'webapp' };
-  $('#cfType').value = map[k] || 'other'; updateLeadHint();
-  $('#cfMsg').value = t(`Saya tertarik dengan solusi "${s.id[0]}". Kondisi saat ini: `, `I'm interested in the "${s.en[0]}" solution. Current situation: `);
+  if (!s) return;
+  const type = $('#cfType');
+  if (!['script','webapp','appsheet'].includes(type.value)) type.value = 'other';
+  updateLeadHint();
+  $('#cfMsg').value = t(`Saya ingin membahas ${s.id[0]}. ${s.id[1]}\nKendala saat ini (opsional): `, `I'd like to discuss ${s.en[0]}. ${s.en[1]}\nCurrent challenge (optional): `);
   track('solution_pick', { solution: k });
   $('#contact').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
-  setTimeout(() => $('#cfMsg').focus({ preventScroll: true }), 700);
+  setTimeout(() => $('#cfMsg').focus(), 700);
 }
 
 /* Inquiry shortcuts for setup and Indonesian MSME programs. */
@@ -394,7 +396,7 @@ $$('[data-contact-topic]').forEach(a => a.addEventListener('click', () => {
   setTimeout(() => field.focus({preventScroll:true}), 400);
 }));
 
-$$('[data-service-inquiry]').forEach(a => a.addEventListener('click', () => { $('#cfType').value = a.dataset.serviceInquiry; updateLeadHint(); setTimeout(() => $('#cfMsg').focus({preventScroll:true}), 400); }));
+$$('[data-service-inquiry]').forEach(a => a.addEventListener('click', () => { if (a.dataset.serviceInquiry !== 'business-systems' || !['script','webapp','appsheet'].includes($('#cfType').value)) $('#cfType').value = a.dataset.serviceInquiry; updateLeadHint(); setTimeout(() => $('#cfMsg').focus({preventScroll:true}), 400); }));
 /* ======================= Form kontak ======================= */
 function updateLeadHint() {
   if(window.zlLead) $('#cfHint').textContent=window.zlLead.hint($('#cfType').value,LANG);
