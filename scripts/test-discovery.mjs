@@ -19,6 +19,7 @@ try{
   });
   await p.goto(url);
   await p.evaluate(async()=>{await document.fonts.ready;for(const img of document.images){img.loading='eager';await img.decode()}});
+  await p.waitForLoadState('networkidle'); // Finish page assets, including the browser favicon.
   traffic.length=0;
   const input=p.locator('#help-query');
   const items=p.locator('#match-list a');
@@ -47,6 +48,7 @@ try{
     await input.focus();
     await snap('focus','#discovery');
     await act('website');
+    if(width===320)assert.deepEqual(traffic,[]);
     assert.equal(await items.count(),5);
     assert.ok(await items.first().evaluate(x=>x===document.activeElement));
     await snap('results','#discovery');
@@ -83,6 +85,14 @@ try{
   assert.equal(await input.inputValue(),'company website');
   assert.ok(await p.locator('[value=presence]').isChecked());
   if(process.env.HELP_SHOTS)await p.screenshot({path:process.env.HELP_SHOTS+'/'+lang+'-coexist.png',fullPage:true});
+  await act(lang==='id'?'sistem absensi pegawai':'employee time tracking');
+  assert.equal(await items.first().getAttribute('href'),'#answer-attendance');
+  assert.ok(await p.locator('#no-match').isVisible());
+  assert.match(await p.locator('#matches [role=status]').innerText(),/Topik terkait|Related topic/);
+  await p.selectOption('#matches select','web');
+  await act('employee time tracking');
+  assert.equal(await items.count(),0);
+  await clear();
   await act('unknownphrasexyz');
   await key('#no-match a[href="#assistant"]');
   assert.ok(await p.locator('[value=presence]').isChecked());
@@ -98,10 +108,10 @@ try{
   await items.first().waitFor();
   assert.equal(await items.first().getAttribute('href'),(lang==='id'?'/':'/en/')+'#channel');
   await clear();
-  assert.deepEqual(traffic,[]);
+  assert.deepEqual(traffic,['/assets/js/help/related.js']);
   assert.deepEqual(await p.evaluate(()=>[Object.keys(localStorage),sessionStorage.length,document.cookie]),[['zl_lang'],0,'']);
   assert.equal(p.url(),url);
-  console.log('PASS',lang,'independence, keyboard, privacy, zero runtime requests');
+  console.log('PASS',lang,'independence, keyboard, privacy, only static related-topic module loaded');
   await p.close();
  }
  assert.deepEqual(errors,[]);
