@@ -76,13 +76,13 @@ for(const sector of ['retail','factory','people','transport','online','mixed']){
  for(const work of Object.keys(steps({...small,sector})[2].options)){
    const draft=proposal({goal:'blind',sector,work:[work]})
    if(work==='?'){assert.equal(draft,null);continue}
-   assert.equal(draft.flow.length,3)
+   assert.equal(draft.flow.length,work==="yield"?4:3)
    for(const text of [draft.title,draft.benefit,...draft.flow])assert.equal(text.split('|').filter(Boolean).length,2)
    titles.add(draft.title)
    console.log(sector,work,draft.title,...draft.flow)
  }
 }
-assert.equal(titles.size,12)
+assert.equal(titles.size,16)
 const stock={sector:'retail',work:['stock']}
 assert.notEqual(proposal({...stock,goal:'errors'}).benefit,proposal({...stock,goal:'blind'}).benefit)
 assert.equal(proposal({...stock,goal:'outside'}),null)
@@ -97,3 +97,62 @@ for(const volume of [false,true])for(const net of [false,true]){
  }
  console.log('PASS volume',volume,'connectivity',net,r.conflicts)
 }
+
+// Enumerate every active choice including unknown and every ordered two-process path.
+const servicePaths=new Set()
+let singles=0,pairs=0
+function verifyOffer(a){
+ const p=proposal(a)
+ if(a.work[0]==='?'){assert.equal(p,null);return}
+ assert.ok(p.path&&!p.path.includes('?'))
+ servicePaths.add(p.path)
+ for(const field of [p.title,p.benefit,p.label,p.why,...p.flow,p.tech,p.source,p.alternative].filter(Boolean)){
+   if(field===p.tech&&['AppSheet + Google Sheets','Google Apps Script','ZURA POS Lite','ZURA SM'].includes(field))continue
+   const parts=field.split('|')
+   assert.equal(parts.length,2,field)
+   assert(parts.every(Boolean))
+ }
+ assert.equal(p.flow.length,a.work[0]==='yield'?4:3)
+ assert.deepEqual(proposal(structuredClone(a)),p)
+ if(a.goal==='?'||a.sector==='?'||a.work.includes('other'))assert.equal(p.tech,'')
+ if(p.path.startsWith('products/'))assert(a.sector==='retail'&&a.work.every(x=>['sale','stock'].includes(x)))
+ if(p.path.endsWith('/automation'))assert(['bill','report'].includes(a.work[0])&&['repeat','slow'].includes(a.goal)&&a.work.length===1)
+ if(a.sector==='factory'&&a.work[0]==='stock')assert.match(p.title,/Factory inventory/)
+ if(a.work[0]==='yield')assert.match(p.flow[2],/zero divisors/)
+}
+for(const goal of Object.keys(steps({})[0].options)){
+ if(goal==='outside'||goal==='website')continue
+ for(const sector of Object.keys(steps({goal})[1].options)){
+   const ids=Object.keys(steps({goal,sector})[2].options)
+   for(const id of ids){
+     const a={goal,sector,work:[id]}
+     verifyOffer(a);singles++
+     console.log('MAP',goal,sector,id,proposal(a)?.path||'clarify',proposal(a)?.tech||'consult')
+     if(id==='?')continue
+     for(const next of ids.filter(k=>k!==id&&k!=='?')){
+       verifyOffer({...a,work:[id,next]});pairs++
+     }
+   }
+ }
+}
+for(const siteType of ['new','existing','?']){
+ const p=proposal({goal:'website',siteType})
+ assert.equal(p.path,{new:'services/website-development',existing:'services/website-redesign','?':'services'}[siteType])
+ servicePaths.add(p.path)
+}
+const {existsSync}=await import('node:fs')
+for(const path of servicePaths)for(const locale of ['','en/'])assert(existsSync(locale+path+'/index.html'),path)
+const manager={...small,goal:'blind',sector:'factory',work:['yield'],tools:['excel'],data:['product','production','material','shift','usage','output','reject']}
+assert.equal(proposal(manager).tech,'AppSheet + Google Sheets')
+assert.match(proposal(manager).source,/Excel copy/)
+for(const patch of [{link:'sap'},{link:'oracle'},{peak:'3'},{access:['offline']},{roles:['partner']},{limits:['secret']},{users:'3'},{sites:'2'}]){
+ const p=proposal({...manager,...patch})
+ assert(p.provisional&&!p.tech.includes('AppSheet'))
+}
+assert.equal(proposal({...manager,daily:'2'}).tech,'')
+assert.equal(proposal({...manager,users:undefined}).tech,'')
+assert.equal(proposal({...manager,work:['report'],goal:'repeat'}).tech,'AppSheet + Google Sheets')
+assert.equal(proposal({...manager,work:['report'],goal:'repeat',tools:['sheet']}).tech,'Google Apps Script')
+assert.equal(proposal({...small,work:['stock']}).tech,'ZURA SM')
+assert.equal(proposal(small).tech,'ZURA POS Lite')
+console.log('PASS mappings',singles,'ordered pairs',pairs,'destinations',servicePaths.size*2)
