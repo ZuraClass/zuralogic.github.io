@@ -25,6 +25,7 @@ function assistant(t) {
     <div class="hc-kicker">${icon('Sparkles')} ${t('Asisten Pintar','Smart Assistance')}</div>
     <h2 id="assistant-title">${t('Apa yang ingin Anda lakukan?','What would you like to do?')}</h2>
     <p id="intent-note">${t('Pilih tujuan untuk memulai. Tidak perlu data pribadi.','Choose a goal to get started. No personal details needed.')}</p>
+    <a class="plan-link" href="#advisor">${t('Ingin memetakan proses bisnis? Susun rencana awal','Mapping a business process? Build a first plan')} →</a>
     <div data-step="intent" class="hc-grid" role="group" aria-labelledby="assistant-title" aria-describedby="intent-note">
     ${choices.map(([key,g,a,b,c,d])=>`<button disabled type="button" data-intent="${key}"><span class="hc-icon">${icon(g)}</span>
       <span><strong>${t(a,b)}</strong><small>${t(c,d)}</small></span><span class="hc-check">${icon('Check')}</span></button>`).join('\n')}
@@ -145,6 +146,14 @@ ${searchBox(t)}
 </div>
 <div class="hc-wrap">
 ${assistant(t)}
+<section class="hc-panel" id="advisor" tabindex="-1" aria-labelledby="plan-title">
+<div class="hc-kicker">${icon('Workflow')} ${t('Perencana solusi bisnis','Business Solution Advisor')}</div>
+<h2 id="plan-title">${t('Apa yang perlu didigitalisasi dulu?','What should you digitize first?')}</h2>
+<p>${t('Jawab tiga pertanyaan untuk melihat prioritas, data, dan contoh alur kerja. Tambahkan detail jika ingin membandingkan pilihan. Hasilnya panduan awal, bukan spesifikasi final.','Answer three questions for priorities, data and a sample workflow. Add detail to compare options. This is a starting point, not a final specification.')}</p>
+<p>${t('Jawaban tetap di halaman ini hingga dimuat ulang atau dihapus. Jangan masukkan data pribadi atau rahasia.','Answers stay on this page until reload or reset. Leave out personal or confidential details.')}</p>
+<div id="plan"><button disabled type="button" class="primary">${t('Mulai dari masalah saya','Start with my problem')} →</button></div>
+<div class="plan-row"><a href="#assistant">${t('Asisten cepat','Quick assistance')}</a><a href="#consultation">${t('Bicara dengan tim','Talk to the team')}</a></div>
+</section>
 ${knowledge(t,records)}
 ${resources(t)}
 ${support(t)}

@@ -195,3 +195,11 @@ for(const button of buttons){
   button.disabled=false;
   button.addEventListener('click',()=>{intent=button.dataset.intent;render()});
 }
+
+const start=document.querySelector('#plan button');
+start.disabled=false;
+start.onclick=async()=>{
+  start.disabled=true;
+  try{(await import('./advisor.js')).openPlan(start.parentNode,pageEnglish)}
+  catch{start.disabled=false;start.textContent=pageEnglish?'Retry planner':'Coba lagi'}
+};
