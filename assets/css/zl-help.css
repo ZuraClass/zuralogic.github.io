@@ -158,3 +158,12 @@ details[open] svg:last-child {transform:rotate(180deg)}
 #plan .plan-tag {color:#2342bd;font-weight:700}
 #plan [role=status] {white-space:pre-wrap;padding:14px;background:#eff4ff;border-radius:12px;color:#102449}
 #plan summary {cursor:pointer;font-weight:700;min-height:44px}
+#plan[data-route] {scroll-margin-top:0}
+#plan .solution h4 {font-size:1.2rem;margin:10px 0 4px}
+#plan .solution p {margin:0}
+#plan .consult-box {margin:12px 0 16px}
+#plan .consult {width:fit-content;max-width:100%;padding:11px 14px;text-align:center;line-height:1.35}
+#plan .consult:focus-visible {outline:3px solid #132c91;outline-offset:3px}
+#plan .digital {margin:6px 0 12px;line-height:1.5}
+#plan .digital li::marker {color:#2342bd;font-weight:700}
+#plan .warning {border-left:4px solid #9a4600;padding-left:12px}

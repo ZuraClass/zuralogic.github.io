@@ -1,5 +1,5 @@
 // Each process owns its unit, data relationship and handoff. No throughput estimates.
-export const version='advisor-1.1.0'
+export const version='advisor-1.1.1'
 const processes={
  stock:['Cocokkan stok|Reconcile stock','perpindahan stok|stock movements','Barang + lokasi → mutasi → saldo per lokasi|Item + location → movement → balance by site','Petugas gudang mencatat barang masuk dan keluar. Pengawas memeriksa selisih fisik.|Warehouse staff log receipts and issues. A supervisor checks physical discrepancies.'],
  sale:['Catat penjualan kasir|Record checkout sales','struk|receipts','Nomor struk → baris produk → pembayaran|Receipt header → product line → payment','Kasir mencatat rincian penjualan. Penanggung jawab mencocokkan total dengan pembayaran.|The cashier records sale lines. A lead reconciles totals with payments.'],
@@ -71,14 +71,18 @@ export function assess(a){
  const checks=base.checks
  const has=(field,key)=>a[field]?.includes(key)
  const integration=known(a.link)&&a.link!=='none'
- const conflict=known(a.daily)&&known(a.peak)&&+a.daily>+a.peak||has('access','net')&&has('access','offline')
+ const volume=known(a.daily)&&known(a.peak)&&+a.daily>+a.peak
+ const connectivity=has('access','net')&&has('access','offline')
+ const conflicts=[]
+ if(volume)conflicts.push(['peak','Jumlah pada hari tersibuk lebih kecil dari hari biasa. Periksa kedua jumlah.|Peak volume is below typical volume. Check both counts.'])
+ if(connectivity)conflicts.push(['access','Anda memilih selalu terhubung dan perlu bekerja tanpa internet. Periksa kebutuhan koneksi.|You selected both always online and offline work. Check connectivity needs.'])
+ const conflict=conflicts.length>0
  const guarded=work.includes('time')||has('roles','partner')||has('limits','secret')||has('limits','law')
  const scale=[a.daily,a.peak,a.lines,a.users].includes('3')||a.sites==='2'
  const offline=has('access','offline')
  if(work.length>3)checks.push('Batasi uji pertama pada satu proses dan petakan ketergantungannya.|Limit the first trial to one process and map dependencies.')
  if(+a.users>1)checks.push('Uji pembagian akses bersama perwakilan tiap peran.|Test access with representatives of each role.')
  if(+a.lines>1)checks.push('Uji koreksi pada transaksi dengan banyak baris.|Test corrections on events with many lines.')
- if(conflict)checks.push('Periksa jawaban. Puncak tidak boleh di bawah hari biasa. Bedakan kebutuhan daring dan luring.|Check answers. Peak cannot be below typical volume. Distinguish online from offline needs.')
  if(integration)checks.push(({file:'Sepakati format dan periksa berkas ganda.|Agree on formats and check duplicate files.',read:'Minta izin baca minimum dan uji data yang kedaluwarsa.|Confirm minimum read permissions and test stale records.',sync:'Tentukan pihak yang boleh menulis dan cara menangani pembaruan ganda.|Define write ownership and resolve duplicate updates.'})[a.exchange]||'Tentukan arah pertukaran data.|Confirm exchange direction.',
  'Minta pemilik sistem memverifikasi antarmuka, izin dan biaya. Dukungan integrasi belum dipastikan.|Have the system owner verify interfaces, permissions and cost. Integration support is unconfirmed.')
  if(guarded)checks.push('Pisahkan hak lihat, ubah dan setujui. Tinjau aturan penyimpanan dan jejak audit sebelum memakai data nyata.|Separate view, edit and approval access. Review retention and audit trails before using real data.')
@@ -97,7 +101,7 @@ export function assess(a){
  const missing=active.filter(q=>!['tools','data'].includes(q.id)&&!known(q.multi?a[q.id]?.[0]:a[q.id])).map(q=>q.title)
  const simple=work.length===1&&+a.users<=1&&a.sites==='0'&&+a.peak<=1&&!(+a.lines>1)&&!has('roles','approve')&&!has('limits','keep')
  const route=conflict?'check':integration||guarded||scale||offline||work.length>3?'review':missing.length||uncertain?'clarify':simple?'existing':'pilot'
- return {...base,route,missing,custom:!conflict&&(integration||scale||offline)}
+ return {...base,route,missing,conflicts,custom:!conflict&&(integration||scale||offline)}
 }
 
 // Catalog keys are shared across processes. Required records are planning assumptions.
@@ -174,3 +178,66 @@ export function design(a){
  return {plans,selected,shared,links:links.filter(([x,y])=>ids.includes(x)&&ids.includes(y)).map(x=>x[2])}
 }
 export const recordName=k=>records[k]
+
+// Proposed workflows describe a possible pilot, independent of vendor selection.
+export const solutions={
+ stock:['Sistem stok digital|Digital stock tracking','Pantau stok per lokasi untuk tahu kapan perlu memesan lagi.|See stock by site to decide when to reorder.',
+ 'Catat barang masuk dan keluar di formulir digital.|Log incoming and outgoing goods in a digital form.',
+ 'Perbarui saldo tiap barang di setiap lokasi.|Update each item’s balance by site.',
+ 'Lihat stok menipis di dasbor. Cek selisih dengan hitung fisik.|See low stock on a dashboard. Check discrepancies with a physical count.'],
+ sale:['Kasir digital|Digital checkout','Lihat penjualan dan selisih kas saat tutup giliran.|See sales and cash differences at shift close.',
+ 'Pilih produk dan jumlah di layar kasir.|Select products and quantities at checkout.',
+ 'Simpan rincian struk dan cara bayar.|Save receipt lines and payment method.',
+ 'Bandingkan rekap per giliran dengan uang yang diterima.|Compare shift totals with money received.'],
+ batch:['Pelacakan produksi per batch|Batch production tracking','Temukan tahap yang memakai bahan melebihi rencana.|Spot stages using more material than planned.',
+ 'Pilih resep digital untuk perintah produksi.|Choose a digital recipe for the production order.',
+ 'Catat pemakaian bahan dan hasil dengan nomor batch.|Log materials and output under the batch number.',
+ 'Bandingkan hasil dengan target di laporan selisih.|Compare output with targets in a variance report.'],
+ quality:['Inspeksi mutu digital|Digital quality checks','Ketahui batch mana yang perlu diperiksa ulang.|See which batches need reinspection.',
+ 'Buka daftar uji sesuai nomor batch.|Open the test checklist for the batch.',
+ 'Masukkan hasil tiap uji dan tandai yang di luar batas.|Record each result and flag outliers.',
+ 'Kirim daftar temuan ke pemeriksa untuk keputusan rilis.|Route findings to a reviewer for release decisions.'],
+ ship:['Papan status pengiriman|Delivery status board','Temukan kiriman yang belum sampai tanpa mencari riwayat chat.|Spot outstanding deliveries without searching chats.',
+ 'Kelompokkan pesanan per rute di papan digital.|Group orders by route on the board.',
+ 'Kurir memperbarui status dan mencatat bukti terima.|Couriers update status and log delivery evidence.',
+ 'Tinjau daftar terlambat untuk menentukan tindak lanjut.|Review delays to decide which deliveries to follow up.'],
+ time:['Absensi dan izin digital|Digital attendance and leave','Lihat kekosongan jadwal tanpa membuka data seluruh tim.|Spot gaps without exposing everyone’s records.',
+ 'Staf mencatat kehadiran atau izin di formulir.|Staff record attendance or leave in a form.',
+ 'Bandingkan dengan jadwal dan teruskan pengecualian ke atasan.|Compare entries with shifts and route exceptions to managers.',
+ 'Tampilkan rekap hanya untuk pihak berwenang.|Show a summary only to authorized viewers.'],
+ job:['Kalender layanan bersama|Shared service calendar','Lihat tim yang tersedia dan pekerjaan yang masih tertunda.|Find available teams and outstanding jobs.',
+ 'Masukkan permintaan di kalender digital.|Add the request to a digital calendar.',
+ 'Pilih slot kosong dan tetapkan pelaksana.|Choose a free slot and assign an operator.',
+ 'Perbarui hasil agar sisa pekerjaan terlihat di antrean.|Update outcomes to show remaining work in a queue.'],
+ order:['Papan pesanan online|Online order board','Pisahkan pesanan yang perlu dikemas dari yang siap dikirim.|See which orders need packing and which can ship.',
+ 'Masukkan nomor pesanan dan kanal penjualan.|Enter order numbers and sales channels.',
+ 'Cek duplikat sebelum membuat daftar kemas digital.|Check for duplicates before creating a digital packing list.',
+ 'Tandai paket selesai agar muncul di daftar siap kirim.|Mark packed orders for the dispatch list.'],
+ returns:['Pelacakan retur digital|Digital returns tracking','Bedakan barang yang bisa dijual kembali dari barang rusak.|Separate resalable items from damaged goods.',
+ 'Cari transaksi asal lewat nomor struk.|Look up the original receipt number.',
+ 'Catat kondisi barang pada formulir retur.|Log item condition in the return form.',
+ 'Tampilkan daftar yang disetujui untuk kembali ke stok.|List approved items for restocking.'],
+ bill:['Pemantauan tagihan digital|Digital invoice tracking','Ketahui tagihan yang perlu ditindaklanjuti hari ini.|See which invoices need follow-up today.',
+ 'Catat nomor tagihan, nilai dan jatuh tempo.|Record invoice numbers, amounts and due dates.',
+ 'Cocokkan pembayaran dengan nomor tagihan.|Match payments to invoices.',
+ 'Urutkan sisa tagihan di dasbor berdasarkan keterlambatan.|Sort outstanding balances by days overdue on the dashboard.'],
+ report:['Dasbor laporan berkala|Periodic reporting dashboard','Lihat perubahan angka antarperiode dari satu tampilan.|Compare periods in one view.',
+ 'Tentukan ukuran dan sumber angka di tabel bersama.|Define metrics and sources in a shared table.',
+ 'Kelompokkan catatan menurut periode yang sama.|Group entries into comparable periods.',
+ 'Sorot perubahan pada grafik lalu periksa sumbernya.|Highlight changes on a chart and check their sources.'],
+ other:['Contoh papan kerja digital|Example digital task board','Coba satu pekerjaan untuk mencari titik tunggu.|Try one task to locate delays.',
+ 'Buat kartu digital untuk satu contoh anonim.|Create a digital card for one anonymous example.',
+ 'Tandai penanggung jawab dan status tiap tahap.|Mark the owner and status at each stage.',
+ 'Tinjau antrean yang tertahan sebelum memilih solusi.|Review stalled items before choosing a solution.']
+}
+export function proposal(a){
+ const id=design(a).plans[0]?.id
+ if(!id)return null
+ const [title,benefit,...flow]=solutions[id]
+ const emphasis={
+  errors:id==='stock'?'Telusuri selisih stok ke catatan keluar masuk sebelum mengoreksi saldo.|Trace stock mismatches to movement records before correcting balances.':'Cocokkan hasil dengan sumber untuk menemukan selisih.|Match outcomes to source records to spot mismatches.',
+  slow:'Tampilkan siapa yang perlu meninjau agar keputusan tidak tertahan.|Show who needs to review each item to avoid approval delays.',
+  repeat:'Gunakan kembali catatan awal agar tim tidak mengetik ulang.|Reuse the original entry to avoid retyping.'
+ }
+ return {title,flow,benefit:emphasis[a.goal]||benefit}
+}
