@@ -38,8 +38,9 @@ function match(word,weights){
   for(const [term,w] of weights)if(w>=6&&near(word,term))return 2;
   return 0;
 }
+export const unsafe=raw=>typeof raw!=='string'||/[<>=;]|--|javascript\s*:|:\/\//i.test(raw.normalize('NFKC'));
 export function search(index,raw,category=''){
-  if(typeof raw!=='string'||/[<>]|javascript\s*:/i.test(raw))return [];
+  if(unsafe(raw))return [];
   const text=normalize(raw.slice(0,120)), words=terms(text).slice(0,10);
   if(!words.length)return [];
   const hits=[];
@@ -83,7 +84,9 @@ function init(){
     more.hidden=list.childElementCount>=results.length;
     if(from)list.children[from]?.focus();
   }
-  function show(){
+  let revision=0;
+  async function show(){
+    const current=++revision;
     clearTimeout(timer);
     list.replaceChildren();
     if(!input.value.trim()){
@@ -99,6 +102,14 @@ function init(){
     status.textContent=results.length?results.length+t(' hasil',results.length===1?' result':' results'):
       t('Tidak ada hasil yang cocok','No matching results');
     append();
+    if(results.length||unsafe(input.value))return;
+    const module=await import('./related.js').catch(()=>null);
+    if(!module||current!==revision)return;
+    results=module.related(index,input.value,category.value,normalize,unsafe);
+    if(results.length){
+      status.textContent=t('Tidak ada hasil persis. Topik terkait, kecocokan perlu dicek:','No exact match. Related topic only, fit unconfirmed:');
+      append();
+    }
   }
   function clear(){
     input.value='';
@@ -107,11 +118,12 @@ function init(){
   }
   input.addEventListener('input',()=>{
     clearTimeout(timer);
+    revision++;
     timer=setTimeout(show,220);
   });
-  input.addEventListener('keydown',event=>{
+  input.addEventListener('keydown',async event=>{
     if(event.key==='Escape'){event.preventDefault();clear()}
-    if(event.key==='Enter'&&!event.isComposing){event.preventDefault();show();list.firstElementChild?.focus()}
+    if(event.key==='Enter'&&!event.isComposing){event.preventDefault();await show();if(document.activeElement===input)list.firstElementChild?.focus()}
   });
   root.querySelector('#clear-search').addEventListener('click',clear);
   category.addEventListener('change',show);

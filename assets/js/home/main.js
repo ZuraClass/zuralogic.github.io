@@ -373,13 +373,24 @@ $$('#showcase [data-skill]').forEach(b => {
 });
 
 /* ======================= Solusi -> kontak ======================= */
+let suggestedDraft='', explicitType=false;
+function canReplaceDraft(){
+  const value=$('#cfMsg').value;
+  return !value.trim() || value===suggestedDraft;
+}
 function pickSolution(k) {
   const s = SOLUTIONS.find(x => x.k === k);
   if (!s) return;
+  if (!canReplaceDraft()) {
+    $('#cfMsg').focus();
+    toast(t('Pesan Anda tidak diubah.','Your existing message is still in the draft field.'));
+    return;
+  }
   const type = $('#cfType');
-  if (!['script','webapp','appsheet'].includes(type.value)) type.value = 'other';
+  if (!explicitType && !['script','webapp','appsheet'].includes(type.value)) type.value = 'other';
   updateLeadHint();
-  $('#cfMsg').value = t(`Saya ingin membahas ${s.id[0]}. ${s.id[1]}\nKendala saat ini (opsional): `, `I'd like to discuss ${s.en[0]}. ${s.en[1]}\nCurrent challenge (optional): `);
+  suggestedDraft = t(`Saya ingin membahas ${s.id[0]}. ${s.id[1]}\nKendala saat ini (opsional): `, `I'd like to discuss ${s.en[0]}. ${s.en[1]}\nCurrent challenge (optional): `);
+  $('#cfMsg').value = suggestedDraft;
   track('solution_pick', { solution: k });
   $('#contact').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
   setTimeout(() => $('#cfMsg').focus(), 700);
@@ -387,21 +398,31 @@ function pickSolution(k) {
 
 /* Inquiry shortcuts for setup and Indonesian MSME programs. */
 $$('[data-contact-topic]').forEach(a => a.addEventListener('click', () => {
+  if (!canReplaceDraft()) return;
   const topic = a.dataset.contactTopic;
   const select = $('#cfType'), field = $('#cfMsg');
+  explicitType=false;
   select.value = topic === 'umkm' ? 'training' : 'setup'; updateLeadHint();
   field.value = topic === 'umkm'
     ? t('Kami ingin berdiskusi tentang webinar/pelatihan digitalisasi UMKM atau kerja sama institusi. Organisasi dan sasaran peserta: ', 'We would like to discuss MSME digital training or an institutional collaboration. Organization and audience: ')
     : t('Kami ingin mendiskusikan bantuan instalasi atau penyesuaian template. Produk dan kebutuhan: ', 'We would like help with template setup or customization. Product and requirements: ');
+  suggestedDraft = field.value;
   setTimeout(() => field.focus({preventScroll:true}), 400);
 }));
 
-$$('[data-service-inquiry]').forEach(a => a.addEventListener('click', () => { if (a.dataset.serviceInquiry !== 'business-systems' || !['script','webapp','appsheet'].includes($('#cfType').value)) $('#cfType').value = a.dataset.serviceInquiry; updateLeadHint(); setTimeout(() => $('#cfMsg').focus({preventScroll:true}), 400); }));
-/* ======================= Form kontak ======================= */
+$$('[data-service-inquiry]').forEach(a => a.addEventListener('click', () => {
+  const type = $('#cfType');
+  if (canReplaceDraft() && !explicitType && !['script','webapp','appsheet'].includes(type.value)) {
+    type.value = a.dataset.serviceInquiry;
+    updateLeadHint();
+  }
+  setTimeout(() => $('#cfMsg').focus({preventScroll:true}), 400);
+}));
+
 function updateLeadHint() {
   if(window.zlLead) $('#cfHint').textContent=window.zlLead.hint($('#cfType').value,LANG);
 }
-$('#cfType').addEventListener('change',updateLeadHint);
+$('#cfType').addEventListener('change',()=>{ explicitType=true; updateLeadHint(); });
 $('#contactForm').addEventListener('submit', e => {
   e.preventDefault();
   const sel=$('#cfType'),name=$('#cfName').value.trim(),message=$('#cfMsg').value.trim();
