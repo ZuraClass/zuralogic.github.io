@@ -167,3 +167,6 @@ details[open] svg:last-child {transform:rotate(180deg)}
 #plan .digital {margin:6px 0 12px;line-height:1.5}
 #plan .digital li::marker {color:#2342bd;font-weight:700}
 #plan .warning {border-left:4px solid #9a4600;padding-left:12px}
+#plan .offer {display:flex;width:fit-content;max-width:100%;color:#2342bd;margin-bottom:6px}
+#plan .solution strong {display:block;margin-top:10px}
+#plan .plan-row button {overflow-wrap:anywhere;max-width:100%}

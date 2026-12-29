@@ -1,6 +1,9 @@
 // Each process owns its unit, data relationship and handoff. No throughput estimates.
-export const version='advisor-1.1.1'
+export const version='advisor-1.2.2'
 const processes={
+ yield:['Pemakaian bahan per unit jadi (yield)|Material use per finished unit (yield)','perintah produksi|work orders','Perintah produksi → pemakaian bahan → hasil baik dan cacat → rasio|Work order → material usage → good and rejected output → ratio','Operator mencatat bahan dan hasil per shift. Pengawas memeriksa satuan dan memisahkan hasil nol sebelum menghitung rasio.|Operators log inputs and output by shift. Supervisors check units and separate zero output before calculating ratios.'],
+ output:['Hasil produksi per shift atau perintah kerja|Output by shift or work order','perintah produksi|work orders','Produk → perintah kerja → shift → hasil baik|Product → work order → shift → good output','Ketua tim mencatat target. Operator melaporkan hasil baik. Pengawas meninjau selisih per shift.|Team leads enter targets. Operators report good units. Supervisors check shift variances.'],
+ scrap:['Barang cacat dan sisa bahan|Rejects and scrap','kejadian cacat atau sisa|reject or scrap events','Batch → jenis kerugian → jumlah dan satuan → tindakan|Batch → loss type → quantity and unit → action','Operator memisahkan barang cacat dari sisa bahan. Pemeriksa memverifikasi alasan dan penanggung jawab perbaikan.|Operators separate rejects from scrap. Inspectors verify reasons and corrective owners.'],
  stock:['Cocokkan stok|Reconcile stock','perpindahan stok|stock movements','Barang + lokasi → mutasi → saldo per lokasi|Item + location → movement → balance by site','Petugas gudang mencatat barang masuk dan keluar. Pengawas memeriksa selisih fisik.|Warehouse staff log receipts and issues. A supervisor checks physical discrepancies.'],
  sale:['Catat penjualan kasir|Record checkout sales','struk|receipts','Nomor struk → baris produk → pembayaran|Receipt header → product line → payment','Kasir mencatat rincian penjualan. Penanggung jawab mencocokkan total dengan pembayaran.|The cashier records sale lines. A lead reconciles totals with payments.'],
  batch:['Produksi per batch dan resep bahan (BOM)|Production batches and bills of materials','batch|batches','Kode produk → baris bahan resep → perintah produksi → pemakaian per batch → hasil|Product ID → BOM rows → production order → batch usage → output','Perencana menetapkan resep. Operator mencatat pemakaian dan hasil tiap tahap. Pengawas meninjau susut.|The planner sets a recipe. Operators log inputs and outputs per stage. A supervisor reviews losses.'],
@@ -16,13 +19,14 @@ const processes={
 }
 const sectors={
  retail:['Toko atau kasir|Retail or POS','stock sale returns'],
- factory:['Manufaktur|Manufacturing','batch quality stock'],
+ factory:['Manufaktur|Manufacturing','output yield scrap batch quality stock'],
  transport:['Distribusi dan logistik|Distribution and logistics','ship stock order'],
  people:['SDM atau jasa|HR or services','time job'],
  online:['Toko online|E-commerce','order returns ship stock'],
- mixed:['Lainnya atau lintas bidang|Other or cross-industry','stock sale batch quality ship time job order returns']
+ mixed:['Lainnya atau lintas bidang|Other or cross-industry','stock sale output yield scrap batch quality ship time job order returns']
 }
 const goals={
+ website:['Website untuk menarik calon pelanggan|Website for new inquiries','Tentukan tindakan pengunjung.|Choose the visitor action.'],
  errors:['Angka sering berbeda|Records disagree','Cocokkan satu transaksi dengan sumbernya sebelum mengubah saldo.|Match one event to its source before adjusting balances.'],
  repeat:['Pekerjaan berulang|Repetitive work','Cari satu data yang diketik dua kali dan tentukan sumber utamanya.|Find one value entered twice and choose its source of truth.'],
  slow:['Persetujuan lambat|Slow approvals','Tetapkan siapa yang memutuskan dan kapan pekerjaan bisa lanjut.|Name the decision maker and define when work can proceed.'],
@@ -38,6 +42,10 @@ export function steps(a){
  const list=[]
  const add=(id,title,options,multi=false)=>list.push({id,title,options:{...options,'?':'Belum yakin|Not sure'},multi})
  add('goal','Apa kendala utama Anda?|What gets in the way most?',labels(goals))
+ if(a.goal==='website'){
+   add('siteType','Sudah punya website untuk calon pelanggan?|Already have a website for prospective customers?',{new:'Belum, perlu website baru|No, I need a new site',existing:'Sudah, ingin memperbaikinya|Yes, I want to improve it'})
+   return list
+ }
  if(a.goal==='outside')return list
  add('sector','Di bidang apa Anda bekerja?|Which field do you work in?',labels(sectors))
  const ids=keys((sectors[a.sector]||sectors.mixed)[1]+' bill report other')
@@ -52,7 +60,7 @@ export function steps(a){
  add('daily',`Jumlah ${id} per hari biasa di semua lokasi?|Daily ${en} across all sites on a typical day?`,choices(range))
  add('peak',`Jumlah ${id} pada hari tersibuk di semua lokasi?|Daily ${en} across all sites on the busiest day?`,choices(range))
  if(keys('order sale batch ship bill returns').includes(a.work[0]))add('lines',`Berapa baris item per transaksi (${id})?|How many item lines per event (${en})?`,choices(['1','2–10','11–50','51+']))
- add('tools','Dari mana data berasal? Bisa lebih dari satu.|Where do records come from? Select all that apply.',{paper:'Kertas atau chat|Paper or chat',sheet:'Spreadsheet',app:'Aplikasi atau database|Application or database',none:'Mulai dari nol|Starting from scratch'},true)
+ add('tools','Dari mana data berasal? Bisa lebih dari satu.|Where do records come from? Select all that apply.',{paper:'Kertas atau chat|Paper or chat',excel:'Microsoft Excel',sheet:'Spreadsheet lain|Other spreadsheets',app:'Aplikasi atau database|Application or database',none:'Mulai dari nol|Starting from scratch'},true)
  add('access','Bagaimana tim bekerja? Bisa lebih dari satu.|How does the team work? Select all that apply.',{net:'Selalu terhubung|Always online',mobile:'Ponsel|Mobile',offline:'Perlu bekerja tanpa internet|Offline work needed'},true)
  add('link','Perlu terhubung ke sistem lain?|Need to connect another system?',{none:'Tidak|No',sap:'SAP',oracle:'Oracle',other:'Sistem lain|Another system'})
  if(known(a.link)&&a.link!=='none')add('exchange','Bagaimana data perlu berpindah?|How should records move?',{file:'Berkas berkala|Periodic files',read:'Baca saja|Read only',sync:'Dua arah|Two-way sync'})
@@ -94,7 +102,7 @@ export function assess(a){
  if(a.data?.some(k=>groups[0][1].includes(k)))checks.push('Bersihkan daftar acuan dan beri kode unik.|Deduplicate master lists and assign unique codes.')
  if(a.data?.some(k=>groups[1][1].includes(k)))checks.push('Simpan waktu, status dan rujukan transaksi asal.|Keep timestamps, status and original transaction references.')
  if(has('tools','paper'))checks.push('Samakan format catatan sebelum memindahkan data.|Standardize notes before migrating records.')
- if(has('tools','sheet'))checks.push('Periksa rumus dan lindungi kolom acuan.|Check formulas and protect reference columns.')
+ if((has('tools','sheet')||has('tools','excel')))checks.push('Periksa rumus dan lindungi kolom acuan.|Check formulas and protect reference columns.')
  if(has('tools','app')||has('limits','keep'))checks.push('Periksa fitur dan ekspor yang sudah ada sebelum mengganti alat.|Check existing features and exports before replacing tools.')
  if(has('roles','approve'))checks.push('Pisahkan pembuat dan pemeriksa saat memungkinkan.|Separate entry and review where feasible.')
  if(has('roles','view'))checks.push('Berikan akses baca saja untuk laporan.|Use read-only access for reporting.')
@@ -107,7 +115,7 @@ export function assess(a){
 // Catalog keys are shared across processes. Required records are planning assumptions.
 const records={
  product:'Produk dan kode barang|Products and item codes',material:'Bahan dan satuan|Materials and units',vendor:'Pemasok|Suppliers',bom:'Resep dan jumlah bahan per produk|Bill of materials and quantities',site:'Lokasi penyimpanan|Storage sites',standard:'Standar mutu|Quality criteria',customer:'Pelanggan bila diperlukan|Customers if needed',team:'Tim|Teams',staff:'Pegawai|Employees',shift:'Jadwal kerja|Shifts',service:'Jenis layanan|Service types',channel:'Kanal penjualan|Sales channels',route:'Rute|Routes',metric:'Definisi indikator|Metric definitions',kind:'Jenis pekerjaan|Work types',
- move:'Mutasi barang|Stock movements',count:'Hasil hitung fisik|Physical counts',ticket:'Nomor dan tanggal struk|Receipt header',line:'Rincian barang per struk|Receipt lines',payment:'Pembayaran|Payments',refund:'Retur dan kondisi barang|Returns and item condition',production:'Perintah produksi|Production orders',lot:'Batch produksi|Production batches',usage:'Pemakaian bahan|Material usage',output:'Hasil produksi|Production output',inspection:'Hasil inspeksi|Inspection results',order:'Pesanan|Orders',parcel:'Kiriman|Shipments',clock:'Kehadiran|Attendance',leave:'Izin dan cuti|Leave requests',approval:'Persetujuan|Approvals',job:'Penugasan dan hasil|Assignments and outcomes',invoice:'Tagihan dan jatuh tempo|Invoices and due dates',total:'Rekap per periode|Periodic totals',event:'Riwayat pekerjaan|Work history',
+ move:'Mutasi barang|Stock movements',target:'Target per shift|Shift targets',reject:'Barang cacat|Rejected units',waste:'Sisa bahan dan satuan|Scrap and unit',reason:'Alasan dan tindakan|Reason and action',count:'Hasil hitung fisik|Physical counts',ticket:'Nomor dan tanggal struk|Receipt header',line:'Rincian barang per struk|Receipt lines',payment:'Pembayaran|Payments',refund:'Retur dan kondisi barang|Returns and item condition',production:'Perintah produksi|Production orders',lot:'Batch produksi|Production batches',usage:'Pemakaian bahan|Material usage',output:'Hasil produksi|Production output',inspection:'Hasil inspeksi|Inspection results',order:'Pesanan|Orders',parcel:'Kiriman|Shipments',clock:'Kehadiran|Attendance',leave:'Izin dan cuti|Leave requests',approval:'Persetujuan|Approvals',job:'Penugasan dan hasil|Assignments and outcomes',invoice:'Tagihan dan jatuh tempo|Invoices and due dates',total:'Rekap per periode|Periodic totals',event:'Riwayat pekerjaan|Work history',
  proof:'Bukti terima|Proof of delivery',files:'Lampiran pendukung|Supporting attachments',extra:'Catatan lain|Other records'
 }
 export const groups=[
@@ -117,8 +125,11 @@ export const groups=[
 ]
 // minimum, optional, proposed actions, reviewed output
 const specs={
+ yield:['product material production shift usage output reject','bom lot waste','Pisahkan pemakaian menurut bahan dan satuan|Group usage by material and unit','Tandai hasil nol untuk ditinjau|Flag zero output for review','Pemakaian per unit baik per shift|Usage per good unit by shift'],
+ output:['product production shift target output','lot reject','Catat target dan realisasi|Record planned and actual output','Bandingkan shift untuk produk yang sama|Compare shifts for the same product','Selisih terhadap target|Variance from target'],
+ scrap:['product lot reject waste reason','shift material','Pisahkan jumlah cacat dan berat sisa|Separate reject counts from scrap weights','Kelompokkan penyebab per batch|Group causes by batch','Daftar penyebab dan tindakan|Causes and action list'],
  stock:['product site move count','vendor','Catat masuk dan keluar per kode|Log receipts and issues by code','Bandingkan saldo dengan hitung fisik|Compare balances with counts','Daftar selisih per lokasi|Variance list by site'],
- sale:['product ticket line payment','customer','Hubungkan tiap baris ke nomor struk|Link each line to a receipt number','Cocokkan subtotal dan pembayaran|Match subtotals to payments','Rekap kas per giliran|Cash summary per shift'],
+ sale:['product ticket line payment','customer','Hubungkan tiap baris ke nomor struk|Link each line to a receipt number','Cocokkan subtotal dan pembayaran|Match subtotals to payments','Rekap kas per shift|Cash summary per shift'],
  batch:['product material bom production lot usage output','vendor','Turunkan kebutuhan bahan dari resep|Derive material needs from the recipe','Bandingkan pemakaian dan hasil tiap batch|Compare usage and yield per batch','Selisih hasil per perintah produksi|Yield variance per production order'],
  quality:['lot standard inspection','approval','Catat uji per standar|Log tests by criterion','Pisahkan batch yang perlu diperiksa ulang|Flag batches for reinspection','Daftar batch yang ditahan atau dirilis|Held or released batches'],
  ship:['route order parcel proof','customer','Kelompokkan kiriman per rute|Group shipments by route','Tandai bukti terima yang belum ada|Flag missing delivery records','Kiriman yang perlu ditelusuri|Shipments to investigate'],
@@ -135,6 +146,10 @@ function catalog(ids){
  return Object.fromEntries([...unique,'files','extra'].map(k=>[k,records[k]]))
 }
 const links=[
+ ['yield','output','Cocokkan jumlah produk baik pada perintah dan shift yang sama.|Match good units for the same work order and shift.'],
+ ['yield','scrap','Periksa jumlah cacat dan sisa bahan secara terpisah untuk setiap batch.|Check rejects and material waste separately per batch.'],
+ ['yield','stock','Cocokkan bahan yang dipakai dengan mutasi keluar untuk perintah yang sama.|Match usage to stock issues for the same work order.'],
+ ['output','stock','Cocokkan hasil yang diterima gudang dengan hasil baik.|Reconcile warehouse receipts with good output.'],
  ['sale','stock','Cocokkan barang di struk dengan mutasi keluar.|Match receipt items with stock issues.'],
  ['batch','stock','Cocokkan hasil batch dengan mutasi masuk.|Match batch output with stock receipts.'],
  ['batch','quality','Gunakan nomor batch untuk memeriksa status mutu sebelum rilis.|Check quality status by batch number before release.'],
@@ -159,7 +174,7 @@ export function design(a){
    else if(extras.includes('files'))features.push('Batasi akses bukti per transaksi|Restrict evidence access per transaction')
    else if(extras.length)features.push('Tautkan catatan tambahan ke transaksi asal|Link extra records to their source event')
    if(has('roles','approve'))features.push('Pisahkan input dan persetujuan|Separate entry from approval')
-   const start=a.deep&&gaps.length?'Tim mencari sumber untuk catatan yang belum dikonfirmasi|Team locates sources for unconfirmed records':has('tools','sheet')?'Admin memeriksa kode di salinan spreadsheet|Admin checks codes in a spreadsheet copy':
+   const start=a.deep&&gaps.length?'Tim mencari sumber untuk catatan yang belum dikonfirmasi|Team locates sources for unconfirmed records':(has('tools','sheet')||has('tools','excel'))?'Admin memeriksa kode di salinan spreadsheet|Admin checks codes in a spreadsheet copy':
      has('tools','app')?'Admin memeriksa pemetaan kolom aplikasi|Admin checks application field mapping':
      has('tools','paper')?'Admin menyalin satu contoh anonim dari catatan|Admin transcribes one anonymous example':
      'Tim menyiapkan satu contoh tiruan|Team prepares one synthetic example'
@@ -181,14 +196,27 @@ export const recordName=k=>records[k]
 
 // Proposed workflows describe a possible pilot, independent of vendor selection.
 export const solutions={
+ yield:['Sistem pemantauan produksi|Production monitoring system','Lihat berapa bahan yang terpakai untuk setiap unit jadi yang lolos pemeriksaan.|See how much material goes into each accepted unit.',
+ 'Catat bahan per jenis, satuan dan perintah kerja.|Record material by type, unit and work order.',
+ 'Pisahkan hasil baik, barang cacat dan sisa per shift.|Separate good output, rejects and scrap by shift.',
+ 'Hitung bahan per unit baik. Jika belum ada hasil baik, tampilkan peringatan tanpa rasio.|Calculate material per good unit. If there are no good units yet, show a warning instead of a ratio.',
+ 'Bandingkan rasio untuk produk dan satuan yang sama di dasbor shift.|Compare ratios for the same product and units on a shift dashboard.'],
+ output:['Dasbor hasil produksi|Production output dashboard','Temukan shift yang tertinggal dari target produksi.|Find shifts falling behind target.',
+ 'Masukkan target per produk dan perintah kerja.|Enter targets by product and work order.',
+ 'Catat hasil baik dan cacat saat shift selesai.|Log good and rejected units at shift end.',
+ 'Bandingkan realisasi dengan target di dasbor per shift.|Compare actual output against targets on the shift dashboard.'],
+ scrap:['Pelacakan barang cacat dan sisa|Reject and scrap tracking','Temukan penyebab barang cacat dan sisa bahan per tahap produksi.|Find the causes of rejects and scrap at each production stage.',
+ 'Tandai batch dan tahap saat masalah muncul.|Tag the batch and stage where a problem appears.',
+ 'Catat jumlah cacat terpisah dari berat sisa bahan.|Log rejected counts separately from scrap weight.',
+ 'Urutkan penyebab di laporan dan tetapkan tindak lanjut.|Rank causes in a report and assign follow-up.'],
  stock:['Sistem stok digital|Digital stock tracking','Pantau stok per lokasi untuk tahu kapan perlu memesan lagi.|See stock by site to decide when to reorder.',
  'Catat barang masuk dan keluar di formulir digital.|Log incoming and outgoing goods in a digital form.',
  'Perbarui saldo tiap barang di setiap lokasi.|Update each item’s balance by site.',
  'Lihat stok menipis di dasbor. Cek selisih dengan hitung fisik.|See low stock on a dashboard. Check discrepancies with a physical count.'],
- sale:['Kasir digital|Digital checkout','Lihat penjualan dan selisih kas saat tutup giliran.|See sales and cash differences at shift close.',
+ sale:['Kasir digital|Digital checkout','Lihat penjualan dan selisih kas saat tutup shift.|See sales and cash differences at shift close.',
  'Pilih produk dan jumlah di layar kasir.|Select products and quantities at checkout.',
  'Simpan rincian struk dan cara bayar.|Save receipt lines and payment method.',
- 'Bandingkan rekap per giliran dengan uang yang diterima.|Compare shift totals with money received.'],
+ 'Bandingkan rekap per shift dengan uang yang diterima.|Compare shift totals with money received.'],
  batch:['Pelacakan produksi per batch|Batch production tracking','Temukan tahap yang memakai bahan melebihi rencana.|Spot stages using more material than planned.',
  'Pilih resep digital untuk perintah produksi.|Choose a digital recipe for the production order.',
  'Catat pemakaian bahan dan hasil dengan nomor batch.|Log materials and output under the batch number.',
@@ -230,14 +258,204 @@ export const solutions={
  'Tandai penanggung jawab dan status tiap tahap.|Mark the owner and status at each stage.',
  'Tinjau antrean yang tertahan sebelum memilih solusi.|Review stalled items before choosing a solution.']
 }
-export function proposal(a){
- const id=design(a).plans[0]?.id
- if(!id)return null
- const [title,benefit,...flow]=solutions[id]
- const emphasis={
-  errors:id==='stock'?'Telusuri selisih stok ke catatan keluar masuk sebelum mengoreksi saldo.|Trace stock mismatches to movement records before correcting balances.':'Cocokkan hasil dengan sumber untuk menemukan selisih.|Match outcomes to source records to spot mismatches.',
-  slow:'Tampilkan siapa yang perlu meninjau agar keputusan tidak tertahan.|Show who needs to review each item to avoid approval delays.',
-  repeat:'Gunakan kembali catatan awal agar tim tidak mengetik ulang.|Reuse the original entry to avoid retyping.'
+// Named routes mirror published services, product pages and the platform selection guide.
+const systems='services/business-systems', automation='services/automation'
+const productPaths={
+ pos:'products/zura-pos-lite-aplikasi-kasir-siap-pakai-untuk-usaha-kecil',
+ store:'products/zura-sm-aplikasi-manajemen-toko-berbasis-web'
+}
+const production=['yield','output','scrap','batch','quality']
+function website(kind){
+ const redesign=kind==='existing'
+ const unknown=!['existing','new'].includes(kind)
+ return {
+  web:true, provisional:unknown,
+  title:unknown?'Konsultasi website bisnis|Business website consultation':redesign?'Perbaikan website untuk menjaring pelanggan|Website redesign for inquiries':'Halaman penawaran bisnis|Business landing page',
+  benefit:unknown?'Apakah Anda perlu halaman baru atau ingin memperbaiki halaman yang ada?|Do you need a new page or improvements to an existing one?':'Bantu calon pelanggan memahami penawaran dan menghubungi Anda.|Help prospects understand the offer and get in touch.',
+  tech:unknown?'':redesign?'Website responsif|Responsive website':'Landing page',
+  why:redesign?'Periksa navigasi dan tombol kontak di ponsel sebelum mengubah desain.|Check mobile navigation and contact buttons before redesigning.':'Fokuskan satu halaman responsif pada satu penawaran dan satu jalur kontak.|Focus one responsive page on one offer and a single contact path.',
+  path:unknown?'services':redesign?'services/website-redesign':'services/website-development',
+  label:unknown?'Jelajahi layanan website|Explore website services':redesign?'Lihat layanan redesign|Explore redesign':'Lihat pembuatan website|Explore website development',
+  flow:[redesign?'Tinjau halaman yang sulit dipahami.|Review confusing pages.':'Tentukan pelanggan yang dituju.|Identify your audience.','Tampilkan penawaran dan contoh pekerjaan.|Present the offer and work examples.','Uji tombol konsultasi di ponsel.|Test the consultation button on mobile.']
  }
- return {title,flow,benefit:emphasis[a.goal]||benefit}
+}
+function technology(a,ids,state){
+ const main=ids[0]
+ const result={path:systems,label:'Lihat layanan sistem bisnis|Explore business systems'}
+ const has=(key,value)=>a.deep&&a[key]?.includes(value)
+ const integrated=a.deep&&known(a.link)&&a.link!=='none'
+ const restricted=has('roles','partner')||has('limits','secret')||has('limits','law')
+ const offline=has('access','offline')
+ const scaled=a.deep&&([a.users,a.daily,a.peak,a.lines].includes('3')||a.sites==='2'||ids.length>3)
+ const recurring=['bill','report'].includes(main)&&a.goal==='repeat'
+ const review=why=>({...result,provisional:true,tech:'',why})
+ if(state.route==='check')return review('Perbaiki jawaban di bawah sebelum memilih teknologi.|Correct the answers below before choosing technology.')
+ if(!known(a.goal)||!known(a.sector)||ids.includes('other'))return review('Diskusikan satu contoh dengan Zuralogic. Siapa mencatat dan siapa memeriksa hasilnya?|Discuss one example with Zuralogic. Who enters and reviews it?')
+ const keep=has('limits','keep')||has('tools','app')
+ const staff=ids.includes('time')
+ const evaluate=(tech,why,alternative)=>({...result,tech,why,alternative,provisional:true})
+ const web='Aplikasi web + basis data|Web app + database'
+ const access='Gunakan data tiruan dan batasi akses sesuai tugas. Minta pemilik data memeriksa izin sebelum uji nyata.|Use synthetic data and grant only the access each role needs. Require owner review before a live trial.'
+ const sync='Uji penyimpanan aman tanpa internet dan perubahan ganda saat tersambung kembali.|Test secure offline storage and conflicting changes on reconnect.'
+ const load='Uji beban jam sibuk dan akses antarunit dengan data tiruan sebelum menentukan kapasitas.|Test peak load and cross-team access with synthetic data before sizing.'
+ const existing='Periksa izin ekspor dan format sumber. Coba satu tahap tanpa mengubah sistem lama.|Check export rights and source formats. Trial one stage without changing the existing system.'
+ const combine=parts=>[0,1].map(i=>parts.filter(Boolean).map(x=>x.split('|')[i]).join(' ')).join('|')
+ const guard=combine([(restricted||staff)&&access,offline&&sync,scaled&&load,keep&&existing])
+ if(integrated){
+   const file=a.exchange==='file'
+   const tech=file?'Aplikasi web + impor berkas|Web app + file import':'Aplikasi web + penghubung API|Web app + API connector'
+   const why=file?'Uji impor contoh berkas untuk alur ini. Pemilik sistem perlu memastikan format dan izin ekspor.|Trial a sample file import for this workflow. The system owner must confirm format and export rights.':
+     'Kaji pertukaran data untuk alur ini. Pastikan API, izin dan arah data bersama pemilik sistem. Koneksi belum terverifikasi.|Assess data exchange for this workflow. Confirm APIs, permissions and direction with the system owner. Connectivity is unverified.'
+   return evaluate(tech,combine([why,(restricted||staff)&&access]),combine([offline&&sync,scaled&&load,keep&&existing,
+     file?'Untuk berkas yang cocok di Google Workspace, kaji Apps Script untuk impor berkala setelah izin disetujui.|For compatible Google Workspace files, evaluate Apps Script for scheduled imports after authorization.':
+     'Jika API tidak tersedia, periksa apakah pertukaran berkas diizinkan.|If APIs are unavailable, check whether file exchange is permitted.']))
+ }
+ if(a.deep&&state.missing?.length)return review('Konfirmasi skala kerja, akses dan integrasi yang belum diketahui sebelum memilih alat.|Confirm unknown workload, permissions and integration requirements before choosing tools.')
+ if(scaled||keep||restricted||(staff&&main!=='time')){
+   const tech=keep&&!scaled&&!restricted?'Aplikasi web + impor bertahap|Web app + phased import':web
+   return evaluate(tech,combine([main==='report'?'Uji grafik dari salinan tabel sumber.|Trial charts from a copy of the source table.':
+     main==='yield'?'Uji pencatatan bahan dan rekap hasil per shift.|Trial material entry and shift yield reports.':
+     'Uji alur di bawah dengan contoh tiruan.|Trial the workflow below with synthetic examples.',guard]),
+     'Lanjutkan hanya jika uji akses, keamanan dan kebutuhan operasional terpenuhi.|Proceed only if access, security and operational checks pass.')
+ }
+ if(offline)return evaluate('AppSheet + Google Sheets',combine([sync,staff&&access]),
+   'Jika uji gagal, kaji aplikasi khusus dengan penyimpanan lokal yang aman.|If testing fails, assess a custom app with secure local storage.')
+ if(recurring&&has('tools','excel'))return evaluate('Aplikasi web + impor tabel|Web app + table import',
+   main==='report'?'Uji grafik berkala dari salinan Excel. Periksa format dan izin sebelum menjadwalkan pembaruan.|Trial recurring charts from an Excel copy. Check format and permissions before scheduling updates.':
+   'Uji daftar jatuh tempo dari salinan Excel. Periksa izin sebelum memperbarui saldo.|Trial a due list from an Excel copy. Check permissions before updating balances.',
+   'Jika tabel boleh dipindah ke Google Workspace, kaji Google Sheets untuk tampilan dan Apps Script untuk pembaruan berkala.|If migration to Google Workspace is authorized, assess Google Sheets for display and Apps Script for scheduled updates.')
+ if(main==='time')return {...result,provisional:true,tech:'AppSheet + Google Sheets',
+   why:'Uji formulir absensi di AppSheet dan rekap terbatas di Google Sheets dengan data tiruan. Verifikasi akses per peran sebelum memakai data staf.|Pilot attendance forms in AppSheet and a restricted Google Sheets summary with synthetic data. Verify role access before using staff records.',
+   alternative:'Jika izin per tim tidak dapat dibatasi, hentikan uji dan tinjau rancangan akses bersama pemilik data.|If team access cannot be restricted, stop the pilot and review permissions with the data owner.'}
+ if(ids.includes('time'))return review('Pisahkan akses data staf dari proses utama. Uji pembagian peran dengan data tiruan sebelum menghubungkan keduanya.|Separate staff access from the main process. Test roles with synthetic data before linking the two.')
+ if(a.sector==='retail'&&ids.every(k=>['stock','sale'].includes(k))&&a.goal!=='slow'&&(!a.deep||(a.sites==='0'&&+a.users<=1&&!has('roles','approve')))){
+   const simple=main==='sale'&&ids.length===1
+   return {...result,path:simple?productPaths.pos:productPaths.store,tech:simple?'ZURA POS Lite':'ZURA SM',
+    label:simple?'Periksa fitur ZURA POS Lite|Check ZURA POS Lite features':'Periksa fitur ZURA SM|Check ZURA SM features',
+    why:simple?'Uji pencatatan penjualan, pembayaran dan tutup kas untuk satu toko.|Try recording sales, payments and cash closing for one shop.':'Untuk satu toko, cocokkan penerimaan barang dan penjualan dengan stok fisik.|For one store, reconcile receipts and sales against physical stock.',
+    alternative:'Periksa batas lisensi dan kebutuhan per cabang. Jika alur standar tidak cocok, bahas sistem khusus.|Check licensing and branch requirements. Discuss a custom system if standard workflows do not fit.'}
+ }
+ if(recurring&&ids.length===1&&!has('tools','excel')){
+   return {...result,path:automation,label:'Lihat otomasi bisnis|Explore business automation',tech:'Google Sheets + Apps Script',
+    why:main==='bill'?'Jika memakai Google Workspace, tampilkan saldo di Google Sheets. Apps Script memperbarui daftar jatuh tempo sesuai jadwal.|In Google Workspace, show balances in Google Sheets. Apps Script refreshes the due list on schedule.':'Jika memakai Google Workspace, tampilkan tabel dan grafik di Google Sheets. Apps Script memperbarui rekap sesuai jadwal.|In Google Workspace, display tables and charts in Google Sheets. Apps Script refreshes the summary on schedule.',
+    alternative:'Jika sumber di luar Google, periksa akses dan format ekspor sebelum memilih otomasi.|For non-Google sources, check access and export formats before selecting automation.'}
+ }
+ const purpose={
+   sale:'Uji formulir tutup kas di AppSheet dan rekap selisih per shift di Google Sheets.|Test an AppSheet cash closing form and shift variances in Google Sheets.',
+   stock:'Uji formulir mutasi di AppSheet dan rekap selisih di Google Sheets untuk tim kecil.|For a small team, try AppSheet movement forms and Google Sheets variance reports.',
+   ship:'Uji pembaruan status kurir di AppSheet dan rekap rute di Google Sheets.|Try courier status updates in AppSheet and route summaries in Google Sheets.',
+   order:'Uji antrean pesanan di AppSheet dengan rekap per kanal di Google Sheets.|Try an AppSheet order queue with channel summaries in Google Sheets.',
+   job:'Uji jadwal bersama di AppSheet dan daftar tugas tim di Google Sheets.|Try shared scheduling in AppSheet and a team task list in Google Sheets.',
+   bill:'Uji input pembayaran di AppSheet dan rekap jatuh tempo di Google Sheets.|Try AppSheet payment entries and due-date summaries in Google Sheets.',
+   report:'Uji pengumpulan angka di AppSheet dan perbandingan periode di Google Sheets.|Try AppSheet data collection and Google Sheets period comparisons.',
+   returns:'Uji formulir retur di AppSheet dengan riwayat kondisi barang di Google Sheets.|Try AppSheet return forms with condition history in Google Sheets.'
+ }
+ return {...result,tech:'AppSheet + Google Sheets',
+  why:production.includes(main)?'Uji formulir operator di AppSheet dan rekap per shift di Google Sheets untuk tim kecil.|Pilot operator forms in AppSheet and shift summaries in Google Sheets for a small team.':
+  purpose[main]||'Untuk tim kecil, uji input lewat AppSheet dan rekap di Google Sheets.|For a small team, try AppSheet for entry and Google Sheets for summaries.',
+  alternative:a.goal==='repeat'?'Jika rekap harus berjalan terjadwal di Google Workspace, evaluasi Google Apps Script setelah memeriksa izin.|For scheduled Google Workspace summaries, assess Google Apps Script after checking permissions.':'Periksa lisensi dan izin Google. Jika pemisahan akses atau beban serentak tidak terpenuhi, evaluasi aplikasi web dengan basis data.|Check Google licenses and permissions. If access separation or concurrency needs are unmet, evaluate a web app with a database.'}
+}
+// One targeted step per goal. Keep the process outcome and other steps intact.
+const actions={
+ yield:{
+  errors:[1,'Cocokkan unit baik dan cacat dengan catatan shift. Pisahkan sisa bahan.|Check good and rejected counts against shift records. Separate scrap.'],
+  slow:[3,'Tampilkan rasio per shift untuk produk dan satuan yang sama. Minta pengawas menyetujui rekap sebelum terbit.|Show shift ratios for the same product and units. Ask a supervisor to approve the summary before release.'],
+  repeat:[0,'Ambil daftar bahan dari perintah kerja. Isi hanya pemakaian aktual dan satuannya.|Load the material list from the work order. Enter only actual usage and units.']
+ },
+ output:{
+  errors:[1,'Cari laporan ganda untuk shift dan perintah yang sama sebelum menjumlahkan unit baik.|Check duplicate reports for the same shift and order before totaling good units.'],
+  slow:[2,'Tampilkan selisih target per shift agar pengawas dapat menyetujui atau mengembalikan laporan hasil.|Show target gaps by shift so a supervisor can approve or return the output report.'],
+  repeat:[0,'Salin target produk dari perintah kerja ke formulir shift.|Copy product targets from the work order into the shift form.']
+ },
+ scrap:{
+  errors:[1,'Cek ulang jumlah unit cacat per batch dan timbang sisa bahan secara terpisah.|Recheck reject counts by batch and weigh scrap separately.'],
+  slow:[2,'Urutkan penyebab cacat dan minta persetujuan pengawas atas tindakan perbaikan.|Rank reject causes and request supervisor approval for corrective action.'],
+  repeat:[0,'Pilih batch dan gunakan kembali daftar penyebab cacat per tahap.|Select the batch and reuse defect reasons by stage.']
+ },
+ stock:{
+  errors:[2,'Telusuri selisih hitung fisik ke mutasi ganda atau terlewat sebelum koreksi.|Trace physical count mismatches to duplicate or missing movements before correction.'],
+  slow:[2,'Kirim selisih hitung fisik ke kepala gudang untuk persetujuan koreksi saldo.|Send count discrepancies to the warehouse lead for approval of balance adjustments.'],
+  repeat:[0,'Pilih kode barang sekali agar nama dan satuan terisi saat mencatat masuk atau keluar.|Select an item code once to fill its name and unit for receipts or issues.']
+ },
+ sale:{
+  errors:[2,'Cocokkan struk per metode bayar dengan uang masuk dan tandai selisih kas.|Match receipts by payment method to money received and flag cash discrepancies.'],
+  slow:[2,'Tampilkan selisih kas per shift. Minta persetujuan penyelia sebelum menutup kas.|Show cash discrepancies by shift. Request supervisor approval before closing the register.'],
+  repeat:[1,'Gunakan keranjang yang sama untuk membuat struk dan mencatat pembayaran.|Reuse the basket to create the receipt and record payment.']
+ },
+ batch:{
+  errors:[2,'Telusuri selisih pemakaian terhadap resep menurut bahan dan tahap produksi.|Trace usage differences against the recipe by material and production stage.'],
+  slow:[0,'Minta kepala produksi menyetujui versi resep sebelum membuka batch digital.|Ask the production lead to approve the recipe version before opening the digital batch.'],
+  repeat:[0,'Isi daftar bahan batch dari resep yang tersimpan untuk produk tersebut.|Populate the batch material list from the saved product recipe.']
+ },
+ quality:{
+  errors:[1,'Bandingkan hasil uji dengan batas standar dan tandai satuan yang keliru.|Compare test results to standard limits and flag incorrect units.'],
+  slow:[2,'Tampilkan batch yang menunggu persetujuan rilis beserta temuan untuk pemeriksa.|Show batches awaiting release approval with findings for the inspector.'],
+  repeat:[0,'Buka ulang templat inspeksi produk untuk batch berikutnya.|Reuse the product inspection template for the next batch.']
+ },
+ ship:{
+  errors:[1,'Cocokkan nomor kiriman dengan bukti terima dan tandai tujuan yang berbeda.|Match shipment IDs to delivery receipts and flag destination mismatches.'],
+  slow:[0,'Ajukan daftar muatan per rute di papan digital. Tunggu persetujuan koordinator sebelum berangkat.|Submit each route manifest on the board. Wait for dispatcher approval before departure.'],
+  repeat:[0,'Buat daftar kiriman dari pesanan yang sudah dicatat, dikelompokkan per rute.|Build the dispatch list from existing orders grouped by route.']
+ },
+ time:{
+  errors:[1,'Tandai jam masuk ganda atau tidak sesuai shift untuk diperiksa atasan.|Flag duplicate or off-shift clock-ins for manager review.'],
+  slow:[1,'Tampilkan permintaan izin yang menunggu persetujuan atasan bersama jadwal shift.|Show leave requests awaiting manager approval alongside shift schedules.'],
+  repeat:[0,'Isi jadwal dari daftar shift agar staf cukup mengonfirmasi kehadiran atau izin.|Prefill the shift roster so staff only confirm attendance or leave.']
+ },
+ job:{
+  errors:[1,'Tandai jadwal yang bentrok sebelum menugaskan tim.|Flag conflicting appointments before assigning the team.'],
+  slow:[1,'Ajukan slot dan tim untuk persetujuan koordinator sebelum mengunci jadwal.|Submit a slot and team for coordinator approval before booking.'],
+  repeat:[0,'Gunakan templat layanan untuk menjadwalkan pekerjaan rutin.|Use a service template to schedule recurring jobs.']
+ },
+ order:{
+  errors:[1,'Cocokkan produk dan jumlah dengan pesanan asal sebelum mencetak daftar kemas.|Match items and quantities to the original order before printing a packing list.'],
+  slow:[2,'Tampilkan paket yang menunggu persetujuan tim gudang sebelum masuk daftar kirim.|Show parcels awaiting warehouse approval before adding them to dispatch.'],
+  repeat:[1,'Gunakan rincian pesanan untuk membuat daftar kemas tanpa mengetik ulang.|Reuse order lines to generate the packing list without retyping.']
+ },
+ returns:{
+  errors:[1,'Cek jumlah dan kondisi barang retur terhadap baris struk asal.|Check returned quantities and condition against original receipt lines.'],
+  slow:[2,'Minta pengawas menyetujui barang retur yang boleh kembali ke stok.|Ask the supervisor to approve returns eligible for restocking.'],
+  repeat:[0,'Pilih struk untuk menyalin rincian barang ke formulir retur.|Select the receipt to copy items into the return form.']
+ },
+ bill:{
+  errors:[1,'Periksa pembayaran ganda dan selisih nominal per nomor tagihan.|Check duplicate payments and amount mismatches by invoice number.'],
+  slow:[2,'Tampilkan saldo jatuh tempo untuk persetujuan keuangan sebelum pengingat dikirim.|Show overdue balances for finance approval before any reminder is sent.'],
+  repeat:[2,'Perbarui daftar jatuh tempo dari saldo terbuka setiap hari tanpa menyalin ulang.|Refresh the daily due list from outstanding balances without copying entries.']
+ },
+ report:{
+  errors:[2,'Bandingkan total grafik dengan tabel sumber dan tandai periode yang tidak cocok.|Compare chart totals to the source table and flag mismatched periods.'],
+  slow:[2,'Tampilkan grafik untuk persetujuan pemilik data sebelum membagikan laporan.|Present the chart for data-owner approval before sharing the report.'],
+  repeat:[2,'Perbarui grafik berkala dari tabel tanpa menyalin ulang angka.|Refresh recurring charts from the table without copying figures.']
+ },
+ other:{
+  errors:[1,'Di tahap mana catatan pekerjaan mulai berbeda?|Where do work records first diverge?'],
+  slow:[1,'Tahap mana yang perlu persetujuan dan siapa yang memutuskan?|Which step needs approval and who decides?'],
+  repeat:[1,'Di tahap mana informasi yang sama diketik ulang?|Where is the same information retyped?']
+ }
+}
+export function proposal(a){
+ if(a.goal==='website')return website(a.siteType)
+ const ids=design(a).plans.map(p=>p.id)
+ const id=ids[0]
+ if(!id)return null
+ const tech=technology(a,ids,assess(a))
+ let [title,benefit,...flow]=solutions[id]
+ if(id==='stock'&&(a.sector!=='retail'||tech.path===productPaths.store||a.goal==='slow'||ids.length>1)){
+   title=a.sector==='factory'?'Pencocokan stok pabrik|Factory inventory reconciliation':'Pencocokan persediaan|Inventory reconciliation'
+   benefit='Temukan selisih antara catatan dan jumlah fisik per barang.|Spot mismatches between recorded and physical quantities by item.'
+   flow=[a.sector==='factory'?'Catat penerimaan dan pengeluaran bahan atau barang jadi.|Record receipts and issues of materials or finished goods.':'Catat barang masuk dan keluar.|Record stock receipts and issues.',
+    'Bandingkan saldo tercatat dengan hitung fisik.|Compare recorded balances with physical counts.',
+    'Telusuri selisih sebelum menyetujui koreksi.|Trace mismatches before approving adjustments.']
+ }
+ if(id==='stock'&&a.goal==='errors')benefit='Cari penyebab selisih antara catatan barang dan hitung fisik.|Trace mismatches between stock records and physical counts.'
+ const action=actions[id][a.goal]
+ if(action)flow[action[0]]=action[1]
+ const secondary=ids.slice(1).map(key=>({
+   title:key==='stock'?'Pencocokan stok|Stock reconciliation':solutions[key][0],
+   outcome:actions[key][a.goal]?.[1]||(key==='stock'?'Bandingkan mutasi dengan hitung fisik.|Compare movements against physical counts.':solutions[key][1])
+ }))
+ const excel=a.deep&&a.tools?.includes('excel')
+ return {...tech,title,benefit,flow,secondary,production:production.includes(id),
+ source:excel?'Jadikan salinan Excel sebagai titik awal. Periksa kolom, satuan dan izin tanpa mengubah berkas asli.|Start from an Excel copy. Check columns, units and permissions without changing the original.':
+ production.includes(id)?'Sudah memakai Excel? Mulai dari salinan data yang diperiksa.|Already using Excel? Start with a checked copy.':''}
 }
