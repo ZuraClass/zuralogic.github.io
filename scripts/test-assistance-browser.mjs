@@ -41,6 +41,7 @@ try{
     const urls=await view.locator('a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
     assert.ok(urls.includes(destination().href));
     if(routes[kind])assert.ok(urls.includes((en?'/en':'')+routes[kind]));
+    else if(kind==='neutral')assert.deepEqual(urls,['#answer-map',destination().href]);
     else assert.deepEqual(urls,[destination().href]);
     assert.equal(p.url(),home);
     await shot(kind);

@@ -83,7 +83,7 @@ try {
       await p.locator('[data-action=reset]').press('Enter');
       assert.ok(await intents.nth(i).evaluate(x=>x===document.activeElement));
     }
-    assert.equal(await p.locator('#knowledge summary').count(),30);
+    assert.equal(await p.locator('#knowledge summary').count(),35);
     for(const item of await p.locator('#knowledge .hc-faq>details>summary').all()){
       await item.press('Enter');
       assert.ok(await item.evaluate(x=>x.parentElement.open));

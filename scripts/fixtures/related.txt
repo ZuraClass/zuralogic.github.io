@@ -1,0 +1,68 @@
+id|inventory|saya punya toko kelontong
+id|inventory|barang sering hilang
+id|systems|stok dan penjualan beda
+id|scope|catat kas masuk keluar
+id|attendance|karyawan sering telat
+id|attendance|sistem absensi pegawai
+id|invoice|buat faktur penjualan
+id|invoice|pelanggan belum bayar
+id|development|website untuk UMKM
+id|scope|mau jualan online
+id|cost|berapa harga bikin web
+id|contact|saya mau konsultasi
+id|pos|aplikasi kasir buat warung
+id|issues|printer bluetooth error
+id|reach|aplikasi tidak bisa login
+id|scope|usaha laundry kiloan
+id|scope|usaha konveksi
+id|scope|hubungkan ke sistem ERP
+id|automation|tugas administrasi berulang
+id|report|laporan penjualan bulanan
+en|inventory|small grocery shop
+en|systems|stock and sales mismatch
+en|attendance|employee time tracking
+en|invoice|create sales invoices
+en|invoice|customers haven’t paid
+en|development|website for small business
+en|scope|sell online
+en|cost|how much to build a site
+en|contact|talk to someone
+en|pos|cash register app
+en|issues|bluetooth printer error
+en|reach|cannot log in to app
+en|scope|laundry service
+en|scope|garment factory
+en|scope|connect to ERP
+en|report|monthly sales reports
+id|attendance|bagaimana merekap jam kerja staf saya
+en|attendance|our team needs to track clock ins
+id|invoice|sering lupa menagih pelanggan
+en|invoice|overdue client bills
+id|systems|data gudang saya tidak cocok dengan transaksi
+en|systems|sales do not line up with inventory
+id|report|rekap omzet tiap minggu
+en|report|weekly revenue summaries
+id|cost|anggaran untuk situs toko kecil
+en|cost|budget for a business website
+id|issues|mesin cetak struk bermasalah
+en|issues|receipts stopped printing yesterday
+id|scope|sinkronkan Oracle dan kasir kami
+en|scope|inventory for a medical clinic
+id|reach|gagal masuk akun aplikasi
+en|reach|sign in failed on my account
+id|automation|pekerjaan manual berulang setiap hari
+en|automation|repetitive office work
+id|contact|bisa bicara dengan tim
+en|contact|can I speak with a human
+id|-|jadwal kereta besok
+en|-|stock market prices
+en|-|website refund warranty
+id|-|harga bitcoin
+id|-|<script>kasir</script>
+en|-|javascript:alert(website)
+id|-|kasir' OR 1=1 --
+en|-|DROP TABLE invoices
+en|-|website https://example.org
+id|-|tips jualan saham
+id|-|saya perlu bantuan
+en|-|please help

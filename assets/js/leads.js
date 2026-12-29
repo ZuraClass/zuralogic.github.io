@@ -1,8 +1,10 @@
 /* Pure helpers for an inquiry prepared locally, not a server submission. */
 (function(){
   'use strict';
-  const types=['appsheet','script','webapp','website','redesign','learn','training','setup','other'];
+  const types=['business-systems','automation','appsheet','script','webapp','website','redesign','learn','training','setup','other'];
   const hints={
+    'business-systems':['Proses yang ingin diperbaiki, siapa yang terlibat, dan kendala saat ini.','Which process needs improvement, who is involved, and what gets in the way?'],
+    automation:['Tugas yang sering diulang, seberapa sering, dan hasil yang diinginkan.','Which task repeats, how often, and what outcome would help?'],
     website:['Jenis website, tujuan, dan konten yang tersedia.','Website type, goals, and available content.'],
     redesign:['URL website, kendala utama, dan fitur yang perlu dipertahankan.','Website URL, main issues, and features to retain.'],
     webapp:['Alur kerja, pengguna, sumber data, dan hasil yang diinginkan.','Workflow, users, data sources, and desired outcome.'],
@@ -13,7 +15,7 @@
     setup:['Nama produk dan penyesuaian yang dibutuhkan.','Product name and required customization.'],
     other:['Ceritakan masalah utama dan hasil yang ingin dicapai.','Describe the main problem and desired outcome.']
   };
-  const sources={'website-development':'website','website-redesign':'redesign','business-systems':'webapp','automation':'script','services':'other'};
+  const sources={'website-development':'website','website-redesign':'redesign','business-systems':'business-systems','automation':'automation','services':'other'};
   function prefill(search){const p=new URLSearchParams(search);const source=p.get('service');return Object.prototype.hasOwnProperty.call(sources,source)?sources[source]:null;}
   function hint(type,lang){return (hints[types.includes(type)?type:'other'])[lang==='en'?1:0];}
   function compose(v,lang){

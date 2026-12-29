@@ -9,7 +9,7 @@ for(const lang of ['id','en']){
   const data=JSON.parse(html.match(/id="help-index">([\s\S]*?)<\/script>/)[1]);
   const index=prepare(data);
   assert.equal(new Set(data.map(x=>x.id)).size,data.length);
-  assert.equal(data.filter(x=>x.type==='faq').length,24);
+  assert.equal(data.filter(x=>x.type==='faq').length,29);
   for(const x of data){
     assert.ok(x.title.trim()&&x.summary.trim()&&x.aliases[0].trim());
     assert.match(x.href,/^(?:\/[a-z0-9/-]*\/|\/)?(?:#[a-z0-9-]+)?$/);
