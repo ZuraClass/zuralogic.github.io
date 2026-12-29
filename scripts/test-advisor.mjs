@@ -1,0 +1,72 @@
+import {strict as assert} from 'node:assert'
+import {steps,assess,version,design} from '../assets/js/help/advisor-rules.js'
+const small={goal:'repeat',sector:'retail',work:['sale'],deep:true,data:['product','ticket','line','payment'],users:'1',roles:['entry'],sites:'0',daily:'0',peak:'1',lines:'1',tools:['sheet'],access:['net'],link:'none',limits:['none']}
+const fixtures=[
+ ['existing',{}],['outline',{deep:false}],['clarify',{goal:'?'}],['clarify',{goal:'outside'}],
+ ['clarify',{work:['other']}],['clarify',{users:undefined}],['clarify',{link:'?'}],
+ ['pilot',{sites:'1',work:['stock','sale']}],['review',{sector:'factory',work:['batch','quality'],peak:'3'}],
+ ['review',{sector:'transport',work:['ship'],access:['mobile','offline']}],
+ ['review',{sector:'people',work:['time']}],['pilot',{sector:'online',work:['order'],roles:['approve']}],
+ ['review',{sector:'mixed',work:['job'],limits:['secret']}],['review',{link:'sap',exchange:'?'}],
+ ['review',{link:'oracle',exchange:'sync'}],['check',{daily:'2'}],['check',{access:['offline','net']}],
+ ['review',{users:'3'}],['review',{lines:'3'}],['review',{limits:['law']}],['review',{roles:['partner']}]
+]
+for(const [route,patch] of fixtures){
+ const a={...small,...patch}
+ assert.equal(assess(a).route,route)
+ assert.deepEqual(assess(a),assess(structuredClone(a)))
+ console.log(JSON.stringify(patch),route)
+}
+assert.deepEqual(assess(small),assess({...small,exchange:'sync'}))
+assert.equal(steps({...small,work:['stock']}).some(q=>q.id==='lines'),false)
+let count=0
+for(const sector of Object.keys(steps(small)[1].options)){
+ for(const process of Object.keys(steps({...small,sector})[2].options)){
+   for(const peak of ['0','1','2','3','?']){
+     const a={...small,sector,work:[process],peak}
+     const result=assess(a)
+     assert.equal(result.tasks.length,process==='?'?0:1)
+     if(peak==='?'||sector==='?'||process==='other')assert(!['existing','pilot'].includes(result.route))
+     if(peak==='3'&&process!=='?')assert.equal(result.route,'review')
+     count++
+   }
+ }
+}
+console.log(version,fixtures.length,'fixtures and',count,'variations passed')
+
+const manufacturing={...small,sector:'factory',work:['batch','quality','stock'],data:['product','material','bom','production','lot','usage','output','vendor']}
+const retail={...small,work:['sale','stock','returns']}
+const hr={...small,sector:'people',work:['time','job']}
+const options=a=>Object.keys(steps(a).find(q=>q.id==='data').options)
+for(const [a,include,exclude] of [
+ [manufacturing,'material bom lot vendor inspection count','clock ticket'],
+ [retail,'ticket line payment move refund customer','lot shift'],
+ [hr,'staff team clock leave shift approval service','product inspection'],
+ [{...small,sector:'transport',work:['ship']},'order route proof parcel','clock'],
+ [{...small,sector:'online',work:['order']},'channel order product','production']
+]){
+ const ids=options(a)
+ for(const k of include.split(' '))assert.equal(ids.filter(x=>x===k).length,1)
+ for(const k of exclude.split(' '))assert(!ids.includes(k))
+ console.log(a.sector,ids.join(' '))
+}
+const first=a=>design(a).plans[0]
+assert.deepEqual(first(manufacturing).gaps,[])
+const evidence=first({...manufacturing,data:['files']})
+assert.equal(evidence.gaps.length,7)
+for(const key of ['start','features','extras'])assert.notDeepEqual(first(manufacturing)[key],evidence[key])
+assert.deepEqual(design(manufacturing).shared,['product','vendor','lot'])
+assert.equal(design(manufacturing).links.length,2)
+assert.equal(design(retail).links.length,2)
+assert(!design({...hr,data:['lot']}).selected.length)
+assert.equal(design({...retail,sector:'people'}).plans.length,0)
+for(const [patch,key] of [[{roles:['approve']},'finish'],[{sites:'1'},'bySite'],[{tools:['paper']},'start'],[{limits:['secret']},'safeguard'],[{access:['offline']},'safeguard']]){
+ assert.notDeepEqual(first(small)[key],first({...small,...patch})[key])
+}
+for(const patch of [{link:'sap'},{link:'oracle'},{peak:'3'}])assert.equal(assess({...small,...patch}).route,'review')
+assert.equal(assess({...small,data:undefined,tools:undefined}).route,'existing')
+assert.equal(first({...small,data:undefined}).gaps.length,4)
+console.log('PASS catalog separation, deduplication, dependencies, gaps, optional skip, record/source/site/access/role/volume/integration pairs')
+assert.deepEqual(first(manufacturing).references,[['material','vendor']])
+assert.deepEqual(first({...retail,data:['customer']}).references,[['ticket','customer']])
+assert.deepEqual(first({...hr,data:['leave']}).references,[['shift','leave']])
