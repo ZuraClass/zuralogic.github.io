@@ -87,7 +87,7 @@ function knowledge(t,records) {
 
 function resources(t) {
   const cards=[
-    ['BookOpen','Insights','Insights','/insights/','Baca panduan praktis','Read practical guides'],
+    ['BookOpen','Panduan Bisnis','Business Guides','/insights/','Baca panduan praktis','Read practical guides'],
     ['Play','ZuraClass','ZuraClass','/#channel','Tonton video teknologi','Watch technology videos'],
     ['ShoppingBag','Katalog produk','Product catalog','/products/','Jelajahi aplikasi','Browse apps']
   ];

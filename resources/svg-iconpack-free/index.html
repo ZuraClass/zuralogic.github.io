@@ -160,7 +160,7 @@
     </div>
     <div><h2 data-footer-id="Jelajahi" data-footer-en="Explore">Explore</h2>
       <a href="/services/" data-footer-id="Solusi" data-footer-en="Solutions">Solutions</a><a href="/services/website-development/" data-footer-id="Pembuatan website" data-footer-en="Website development">Website development</a><a href="/services/website-redesign/" data-footer-id="Redesign website" data-footer-en="Website redesign">Website redesign</a><a href="/services/business-systems/" data-footer-id="Sistem bisnis" data-footer-en="Business systems">Business systems</a><a href="/services/automation/" data-footer-id="Otomasi bisnis" data-footer-en="Business automation">Business automation</a><a href="/products/" data-footer-id="Produk" data-footer-en="Products">Products</a>
-      <a href="/#start" data-footer-id="Pilih jalur" data-footer-en="Find your path">Find your path</a><a href="/insights/" data-footer-id="Panduan &amp; artikel" data-footer-en="Insights &amp; guides" data-footer-localized-href>Insights &amp; guides</a><a href="/#youtube" data-footer-id="Belajar" data-footer-en="Learn">Learn</a><a href="/#umkm" data-footer-id="Pelatihan UMKM" data-footer-en="MSME training">MSME training</a>
+      <a href="/#start" data-footer-id="Pilih jalur" data-footer-en="Find your path">Find your path</a><a href="/insights/" data-footer-id="Panduan Bisnis" data-footer-en="Business Guides" data-footer-localized-href>Business Guides</a><a href="/#youtube" data-footer-id="Belajar" data-footer-en="Learn">Learn</a><a href="/#umkm" data-footer-id="Pelatihan UMKM" data-footer-en="MSME training">MSME training</a>
     </div>
     <div><h2 data-footer-id="Perusahaan &amp; bantuan" data-footer-en="Company &amp; support">Company &amp; support</h2>
       <a href="/about/" data-footer-id="Tentang" data-footer-en="About">About</a><a href="/gethelp/" data-footer-id="Pusat bantuan" data-footer-en="Help Center">Help Center</a>
@@ -704,7 +704,7 @@
                     { id: 'user-plus', desc: 'Add New Client' },
                     { id: 'edit', desc: 'Edit Case Notes' },
                     { id: 'trash', desc: 'Archive Case' },
-                    { id: 'download', desc: 'Download Brief' },
+                    { id: 'download', desc: 'Download Brief', descId: 'Ringkasan perkara' },
                     { id: 'upload', desc: 'Upload Affidavits' },
                     { id: 'share', desc: 'Share Documents' },
                     { id: 'menu', desc: 'System Menu' }
@@ -822,7 +822,8 @@
                 if (currentFilter !== 'all' && currentFilter !== cat.name) return;
 
                 cat.items.forEach((item) => {
-                    if (query && ![cat.name,item.id,item.desc].join(' ').toLowerCase().includes(query)) return;
+                    const description = currentLang === 'id' && item.descId ? item.descId : item.desc;
+                    if (query && ![cat.name,item.id,item.desc,item.descId].join(' ').toLowerCase().includes(query)) return;
                     const position = total++;
                     if (position < start || position >= start + pageSize) return;
                     const pathData = uiPaths[item.id];
@@ -847,9 +848,9 @@
                             <td class="py-4 px-6 align-top">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center border border-slate-200 shrink-0 shadow-sm">
-                                        <a download="${item.id}.svg" href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(rawSvg)}" aria-label="Download ${item.desc}"><img src="${previewUri}" class="w-6 h-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all" alt="${item.desc}"></a>
+                                        <a download="${item.id}.svg" href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(rawSvg)}" aria-label="${currentLang === 'id' && item.descId ? 'Unduh ' + description : description.startsWith('Download ') ? description : 'Download ' + description}"><img src="${previewUri}" class="w-6 h-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all" alt="${item.desc}"></a>
                                     </div>
-                                    <span class="text-[13px] text-slate-800 font-bold">${item.desc}</span>
+                                    <span class="text-[13px] text-slate-800 font-bold">${description}</span>
                                 </div>
                             </td>
                             <td class="py-4 px-6 align-top">
@@ -902,7 +903,7 @@
         function switchLanguage(langKey) {
             if (!uiTranslations[langKey]) return;
             currentLang = langKey;
-            updateLanguageUI();
+            renderTable();
         }
 
         function updateLanguageUI() {

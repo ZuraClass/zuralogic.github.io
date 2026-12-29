@@ -30,7 +30,7 @@
         [
           "Tentukan struktur dan integrasi",
           "Define structure and integrations",
-          "Mulai dari halaman beranda, layanan, tentang, dan kontak. Tambahkan halaman produk atau artikel jika memang dibutuhkan. Catat apakah form mengarah ke WhatsApp, email, CRM, atau checkout pihak ketiga. Tentukan pemilik domain, hosting, dan akun terkait; jangan sertakan password dalam brief.",
+          "Mulai dari halaman beranda, layanan, tentang, dan kontak. Tambahkan halaman produk atau artikel jika memang dibutuhkan. Catat apakah form mengarah ke WhatsApp, email, CRM, atau checkout pihak ketiga. Tentukan pemilik domain, hosting, dan akun terkait; jangan sertakan kata sandi dalam ringkasan kebutuhan proyek.",
           "Start with home, services, about and contact pages. Add product or editorial pages when needed. Record whether forms lead to WhatsApp, email, CRM or third-party checkout. Identify the owners of the domain, hosting and accounts; do not include passwords in a brief."
         ],
         [
@@ -40,7 +40,7 @@
           "Request mobile and desktop navigation and form tests, link checks, page titles, metadata and management access. Agree on documentation, revisions and post-handover support. Separate hosting, licensing and maintenance costs from initial development."
         ],
         [
-          "Contoh brief yang bisa langsung dipakai",
+          "Contoh ringkasan kebutuhan proyek yang bisa langsung dipakai",
           "A brief you can reuse",
           "Tujuan: memperoleh inquiry untuk jasa instalasi. Audiens: pemilik usaha di kota yang dilayani. Halaman: beranda, layanan, tentang, kontak. CTA: WhatsApp dengan konteks layanan. Bahan: logo dan daftar layanan tersedia; foto masih disiapkan. Kriteria selesai: tampilan mobile rapi, semua link dan CTA berfungsi, akses serta dokumentasi diserahkan. Target waktu dan anggaran: dibahas bersama penyedia.",
           "Goal: generate installation service inquiries. Audience: business owners in served cities. Pages: home, services, about, contact. CTA: WhatsApp with service context. Assets: logo and service list ready; photos pending. Acceptance: usable mobile layout, working links and CTAs, access and documentation handed over. Timeline and budget: discuss with the provider."
@@ -54,7 +54,7 @@
         ],
         [
           "/?service=website-development#contact",
-          "Siapkan brief proyek",
+          "Siapkan kebutuhan proyek",
           "Prepare a project brief"
         ]
       ],
@@ -324,7 +324,7 @@
         ],
         [
           "/?service=automation#contact",
-          "Siapkan brief otomasi",
+          "Siapkan kebutuhan proyek otomasi",
           "Prepare an automation brief"
         ]
       ],
