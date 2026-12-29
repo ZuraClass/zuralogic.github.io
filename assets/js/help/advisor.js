@@ -1,4 +1,4 @@
-import {assess,steps,version} from './advisor-rules.js'
+import {assess,steps,design,groups,recordName} from './advisor-rules.js'
 import {personalized} from '../website-studio/whatsapp.js'
 
 const advice={
@@ -38,7 +38,7 @@ export function openPlan(root,en){
    delete root.dataset.route
    const path=steps(a)
    const q=path[i]
-   el(root,'div',q?(en?'Step ':'Langkah ')+(i+1)+' / '+path.length+(a.deep?t(' · menyesuaikan jawaban| · adapts to answers'):''):version,'plan-tag')
+   el(root,'div',q?(en?'Step ':'Langkah ')+(i+1)+' / '+path.length+(a.deep?t(' · menyesuaikan jawaban| · adapts to answers'):''):'','plan-tag')
    const h=el(root,'h3',q?q.title:'Rencana awal Anda|Your first plan')
    if(q&&i>=3)el(root,'p',t('Fokus utama — |Primary focus — ')+t(path[2].options[a.work[0]]),'plan-tag')
    h.tabIndex=-1
@@ -52,12 +52,17 @@ export function openPlan(root,en){
  function question(q){
    const {id,multi}=q
    const f=el(root,'fieldset')
-   const legend=el(f,'legend',multi?'Urutan pilihan menentukan prioritas.|Selection order sets priority.':'Pilih satu atau lewati.|Choose one or skip.')
+   const legend=el(f,'legend',id==='data'?'Lewati bila belum tahu. Jangan isi data asli.|Skip if unsure. Do not enter actual records.':multi?'Urutan pilihan menentukan prioritas.|Selection order sets priority.':'Pilih satu atau lewati.|Choose one or skip.')
    legend.id='plan-instruction'
    root.querySelector('h3').id='plan-question'
    f.setAttribute('aria-labelledby','plan-question plan-instruction')
-   const grid=el(f,'div','','plan-grid')
-   for(const [k,title] of Object.entries(q.options)){
+   const sections=id==='data'?groups:[['',Object.keys(q.options)]]
+   for(const [name,items] of sections){
+    if(name)el(f,'h4',name)
+    const grid=el(f,'div','','plan-grid')
+    for(const k of items){
+     const title=q.options[k]
+     if(!title)continue
      const label=el(grid,'label')
      const input=el(label,'input')
      input.type=multi?'checkbox':'radio'
@@ -70,9 +75,10 @@ export function openPlan(root,en){
        const rest=Array.isArray(a[id])?a[id].filter(x=>!exclusive(x)&&x!==k):[]
        const value=multi?(input.checked?(exclusive(k)?[k]:[...rest,k]):rest):k
        change(id,value)
-       if(multi)for(const b of grid.querySelectorAll('input'))b.checked=value.includes(b.value)
+       if(multi)for(const b of f.querySelectorAll('input'))b.checked=value.includes(b.value)
        update()
      }
+   }
    }
    if(['sector','work','link'].includes(id))el(root,'p','Mengubah pilihan menghapus jawaban lanjutan yang terkait.|Changes clear dependent answers.')
    const nav=row(root)
@@ -99,52 +105,99 @@ export function openPlan(root,en){
    root.dataset.route=route
    if(goal){el(root,'strong',goal[0]);el(root,'p',goal[1])}
    el(root,'p',advice[route])
+   const {plans,shared,selected,links}=design(a)
+   const names=ids=>ids.map(k=>t(recordName(k))).join(', ')
+   if(a.goal==='outside')el(root,'a','Ke asisten cepat untuk website atau belajar|Quick help for websites or learning','primary').href='#assistant'
+   if(tasks.length){
+     el(root,'p',t('Uji pertama — |First trial — ')+t(tasks[0][0]),'plan-tag')
+     const compare=el(root,'details')
+     el(compare,'summary','Kapan perlu alat baru?|When is a new tool worth it?')
+     el(compare,'p','Pertahankan alat lama jika satu tim bisa menjaga satu versi data. Periksa ulang bila hak akses bercampur.|Keep current tools if one team can maintain one version. Reassess if permissions overlap.')
+     el(compare,'p','Uji low-code untuk formulir dan persetujuan berulang. Tunda jika hak akses, koneksi atau lisensi belum sesuai.|Try low-code for repeated forms and approvals. Wait if access, connectivity or licensing is unsuitable.')
+     el(compare,'p','Pertimbangkan aplikasi khusus atau penghubung hanya bila uji alur, beban atau pertukaran data menunjukkan celah. Pastikan ada pengelola.|Consider custom software or integration only for demonstrated workflow, load or exchange gaps. Confirm a maintenance owner.')
+   }
    const nav=row(root)
    if(tasks.length&&!a.deep&&a.goal!=='outside')button(nav,'Tambah detail & bandingkan pilihan|Add detail & compare options',()=>{a.deep=true;go(3)},'primary')
    button(nav,'Kembali|Back',()=>go(path.length-1))
-   const edit=el(root,'details')
+   const edit=el(root,'details','', 'plan-edit')
    el(edit,'summary','Lihat atau ubah jawaban|Review or edit answers')
    for(const [idx,q] of path.entries()){
      const values=[a[q.id]].flat().filter(Boolean)
      button(row(edit),t(q.title)+' — '+(values.map(k=>t(q.options[k])).join(', ')||t('Dilewati|Skipped')),()=>go(idx))
+   }
+   if(tasks.length){
+     el(root,'h4','Usulan per proses|Process proposals')
+     if(a.deep)el(root,'p',t('Tersedia menurut pilihan Anda — |Available per your selection — ')+(names(selected)||t('belum diketahui|unknown')))
+     tasks.forEach(([title,,relation,flow],idx)=>{
+       const plan=plans[idx]
+       const c=el(root,'details','','plan-card process')
+       c.open=idx===0
+       el(c,'summary',(idx+1)+'. '+t(title))
+       const list=el(c,'ul')
+       for(const feature of plan.features)el(list,'li',feature)
+       el(c,'strong','Contoh hubungan data|Sample data links')
+       el(c,'p',relation,'plan-tag')
+       for(const [source,extra] of plan.references)el(c,'p',t(recordName(source))+' ↔ '+t(recordName(extra)))
+       el(c,'p',t('Minimum usulan — |Proposed minimum — ')+names(plan.minimum))
+       if(a.deep&&plan.gaps.length)el(c,'p',t('Belum dikonfirmasi. Periksa sumber atau siapkan contoh untuk — |Unconfirmed. Check the source or prepare samples for — ')+names(plan.gaps))
+       el(c,'strong','Contoh alur kerja|Sample workflow')
+       const ol=el(c,'ol')
+       el(ol,'li',t(plan.start)+' — '+names((a.deep&&plan.gaps.length?plan.gaps:plan.minimum).slice(0,2))+'.')
+       el(ol,'li',t(flow)+' '+t(plan.safeguard))
+       if(plan.extras.length)el(ol,'li',t('Pelaksana mencocokkan referensi dengan transaksi — |Operator matches references against the event — ')+names(plan.extras))
+       el(ol,'li',t(plan.finish)+(plan.bySite?t(' per lokasi| by site'):'')+' — '+t(plan.output)+'.')
+     })
+     if(shared.length||links.length){
+       const handoff=card('Pemeriksaan lintas proses|Cross-process checks')
+       if(shared.length)el(handoff,'p',t('Samakan kode untuk — |Use common codes for — ')+names(shared))
+       for(const link of links)el(handoff,'p',link)
+       el(handoff,'p','Coba secara manual dulu. Koneksi otomatis belum dipastikan.|Try this manually first. Automatic integration is unconfirmed.')
+     }
    }
    if(route==='review'||route==='pilot'){
      const fields=path.filter(q=>['users','sites','peak','link','limits'].includes(q.id)&&a[q.id]&&a[q.id][0]!=='?')
      const ul=el(card('Dasar pertimbangan|What informed this plan'),'ul')
      for(const q of fields)el(ul,'li',t(q.title)+' — '+[a[q.id]].flat().map(k=>t(q.options[k])).join(', '))
    }
-   if(tasks.length){
-     if(path[1]?.options[a.sector])el(root,'p',path[1].options[a.sector],'plan-tag')
-     el(root,'h4','Urutan uji coba dan contoh hubungan data|Pilot priorities and sample data links')
-     el(root,'p','Mulai dari pilihan pertama. Ini contoh untuk dibahas, bukan rancangan basis data final.|Start with your first selection. These are examples to discuss, not a final database design.')
-     tasks.forEach(([title,,relation,flow],idx)=>{
-       const c=card((idx+1)+'. '+t(title))
-       el(c,'p',relation,'plan-tag')
-       el(c,'p',flow)
-     })
-     el(root,'p','Terakhir, bandingkan hasil dengan cara lama. Perbaiki selisih sebelum memperluas uji coba.|Finally, compare results with the current process. Resolve differences before expanding.')
-   }
    if(checks.length){
      const ul=el(card('Yang perlu diuji|What to verify'),'ul')
      for(const s of checks)el(ul,'li',s)
    }
    if(custom)el(root,'p','Jika alat yang ada gagal dalam uji ini, pertimbangkan aplikasi khusus atau layanan penghubung. Fleksibilitas tambahan memerlukan pemeliharaan dan pengamanan.|If existing tools fail these tests, evaluate a custom app or integration service. Added flexibility requires maintenance and security work.')
-   if(missing?.length)el(root,'p',t('Konfirmasi dulu — |Confirm first — ')+missing.map(t).join(' '))
+   if(missing?.length){
+     const pending=el(root,'details')
+     el(pending,'summary','Asumsi untuk dikonfirmasi|Assumptions to confirm')
+     const list=el(pending,'ul')
+     for(const title of missing)el(list,'li',title)
+   }
    el(row(root),'a','Baca Panduan Bisnis|Read Business Guides').href=en?'/en/insights/':'/insights/'
-   consultation(tasks.filter(task=>task[1]!=='kejadian|events'))
+   const lines=[]
+   if(tasks.length){
+     if(goal)lines.push(t('Kendala — |Challenge — ')+t(goal[0]))
+     if(path[1].options[a.sector]&&a.sector!=='?')lines.push(t('Bidang — |Sector — ')+t(path[1].options[a.sector]))
+     for(const task of tasks.slice(0,3))lines.push(t('Proses — |Process — ')+t(task[0]))
+     const next=['review','check','clarify'].includes(route)?'Tinjau kebutuhan sebelum memilih alat.|Review requirements before choosing tools.':'Uji satu alur dengan data contoh.|Test one workflow with sample records.'
+     lines.push(t('Usulan — |Proposal — ')+t(next))
+   }
+   consultation(lines)
  }
- function consultation(tasks){
+ function consultation(lines){
    const c=card('Diskusikan Kebutuhan Proyek|Discuss your project needs')
    const base=t('Halo Zuralogic, saya ingin membahas kebutuhan proyek saya.|Hello Zuralogic, I would like to discuss my project needs.')
-   const label=el(c,'label')
-   const consent=el(label,'input')
-   consent.type='checkbox'
-   consent.checked=false
-   el(label,'span','Sertakan satu topik pilihan saya|Include one topic I choose')
-   const topic=el(c,'select')
-   topic.setAttribute('aria-label',t('Topik diskusi|Discussion topic'))
-   for(const [title] of tasks)el(topic,'option',title)
-   if(!tasks.length){label.remove();topic.remove()}
+   const controls=[]
+   if(lines.length){
+     const f=el(c,'fieldset')
+     el(f,'legend','Pilih baris yang ingin dibagikan (opsional, hingga tiga proses pertama).|Choose lines to share (optional, up to the first three processes).')
+     for(const line of lines){
+       const label=el(f,'label')
+       const input=el(label,'input')
+       input.type='checkbox'
+       input.checked=false
+       input.onchange=update
+       controls.push(input)
+       el(label,'span',line)
+     }
+   }
    el(c,'p','Hanya pesan berikut yang diteruskan saat Anda lanjut. Anda memilih sendiri apakah akan mengirimnya di WhatsApp.|Only the message below is passed on when you continue. You decide whether to send it in WhatsApp.')
    const preview=el(c,'p')
    preview.setAttribute('role','status')
@@ -152,11 +205,10 @@ export function openPlan(root,en){
    chat.target='_blank'
    chat.rel='noopener noreferrer'
    function update(){
-     topic.hidden=!consent.checked
-     preview.textContent=base+(consent.checked?t(' Topik — | Topic — ')+topic.value:'')
-     chat.href=personalized(preview.textContent)
+     const message=[base,...lines.filter((_,i)=>controls[i].checked)].join('\n')
+     preview.textContent=message
+     chat.href=personalized(message)
    }
-   consent.onchange=topic.onchange=update
    update()
  }
  window.addEventListener('pagehide',()=>{a={};root.replaceChildren();button(root,'Mulai lagi|Start again',reset,'primary')})
