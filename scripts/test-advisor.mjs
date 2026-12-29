@@ -107,7 +107,7 @@ function verifyOffer(a){
  assert.ok(p.path&&!p.path.includes('?'))
  servicePaths.add(p.path)
  for(const field of [p.title,p.benefit,p.label,p.why,...p.flow,p.tech,p.source,p.alternative].filter(Boolean)){
-   if(field===p.tech&&['AppSheet + Google Sheets','Google Apps Script','ZURA POS Lite','ZURA SM'].includes(field))continue
+   if(field===p.tech&&['AppSheet + Google Sheets','Google Sheets + Apps Script','ZURA POS Lite','ZURA SM'].includes(field))continue
    const parts=field.split('|')
    assert.equal(parts.length,2,field)
    assert(parts.every(Boolean))
@@ -118,7 +118,7 @@ function verifyOffer(a){
  if(p.path.startsWith('products/'))assert(a.sector==='retail'&&a.work.every(x=>['sale','stock'].includes(x)))
  if(p.path.endsWith('/automation'))assert(['bill','report'].includes(a.work[0])&&['repeat','slow'].includes(a.goal)&&a.work.length===1)
  if(a.sector==='factory'&&a.work[0]==='stock')assert.match(p.title,/Factory inventory/)
- if(a.work[0]==='yield')assert.match(p.flow[2],/zero divisors/)
+ if(a.work[0]==='yield')assert.match(p.flow[2],/no good units yet, show a warning/)
 }
 for(const goal of Object.keys(steps({})[0].options)){
  if(goal==='outside'||goal==='website')continue
@@ -152,7 +152,66 @@ for(const patch of [{link:'sap'},{link:'oracle'},{peak:'3'},{access:['offline']}
 assert.equal(proposal({...manager,daily:'2'}).tech,'')
 assert.equal(proposal({...manager,users:undefined}).tech,'')
 assert.equal(proposal({...manager,work:['report'],goal:'repeat'}).tech,'AppSheet + Google Sheets')
-assert.equal(proposal({...manager,work:['report'],goal:'repeat',tools:['sheet']}).tech,'Google Apps Script')
+assert.equal(proposal({...manager,work:['report'],goal:'repeat',tools:['sheet']}).tech,'Google Sheets + Apps Script')
 assert.equal(proposal({...small,work:['stock']}).tech,'ZURA SM')
 assert.equal(proposal(small).tech,'ZURA POS Lite')
 console.log('PASS mappings',singles,'ordered pairs',pairs,'destinations',servicePaths.size*2)
+
+// Expected business outcome, error check, approval object and reusable input.
+// Check the changed step itself, so unrelated copy elsewhere cannot satisfy it.
+const expectations={
+ yield:['accepted unit','shift records','approve the summary','material list'],
+ output:['behind target','duplicate reports','return the output report','product targets'],
+ scrap:['causes of rejects','reject counts','corrective action','defect reasons'],
+ stock:['stock|physical','missing movements','balance adjustments','item code'],
+ sale:['cash differences','payment method','closing the register','basket'],
+ batch:['more material','recipe by material','recipe version','saved product recipe'],
+ quality:['reinspection','incorrect units','release approval','inspection template'],
+ ship:['outstanding deliveries','destination mismatches','dispatcher approval','existing orders'],
+ time:['spot gaps','off-shift','leave requests','shift roster'],
+ job:['available teams','conflicting appointments','coordinator approval','service template'],
+ order:['need packing','original order','warehouse approval','order lines'],
+ returns:['resalable','returned quantities','approve returns','copy items'],
+ bill:['invoices','duplicate payments','finance approval','outstanding balances'],
+ report:['compare periods','chart totals','data-owner approval','recurring charts'],
+ other:['delays','records first diverge','who decides','retyped']
+}
+for(const sector of Object.keys(steps({goal:'blind'})[1].options)){
+ for(const id of Object.keys(steps({sector,goal:'blind'})[2].options)){
+  if(id==='?')continue
+  const offer=goal=>proposal({goal,sector,work:[id]})
+  const base=offer('blind')
+  for(const [i,goal] of ['blind','errors','slow','repeat'].entries()){
+   const p=offer(goal)
+   const changed=p.flow.filter((s,j)=>s!==base.flow[j])
+   if(i)assert.equal(changed.length,1)
+   const step=i?changed[0]:p.benefit
+   const [outcome]=expectations[id]
+   assert.match(p.benefit,new RegExp(outcome,'i'))
+   assert.match(step.split('|')[1],new RegExp(expectations[id][i],'i'))
+   assert(step.split('|')[0].length>10)
+   console.log('SEMANTIC',JSON.stringify({sector,id,goal,expected:expectations[id][i],benefit:p.benefit,step}))
+  }
+ }
+}
+const sample=(sector,goal,...work)=>proposal({sector,goal,work})
+for(const [sector,id,idText,enText] of [
+ ['factory','yield',/menyetujui rekap/,/approve the summary/],
+ ['transport','ship',/sebelum berangkat/,/before departure/],
+ ['retail','sale',/tutup kas|menutup kas/,/closing the register/]
+]){
+ const p=sample(sector,'slow',id)
+ assert.match(p.flow.join(' '),idText);assert.match(p.flow.join(' '),enText)
+ assert.doesNotMatch(p.benefit,/pending approval|menunggu persetujuan/i)
+}
+assert.match(sample('factory','errors','scrap').benefit,/penyebab barang cacat.*causes of rejects/)
+assert.match(sample('mixed','repeat','report').why,/grafik di Google Sheets.*Apps Script.*jadwal.*charts in Google Sheets.*Apps Script.*schedule/)
+const hrPilot=sample('people','blind','time')
+assert(hrPilot.provisional&&hrPilot.tech==='AppSheet + Google Sheets')
+assert.match(hrPilot.why,/data tiruan.*akses per peran.*synthetic data/)
+assert.match(sample('factory','slow','yield','scrap').secondary[0].outcome,/tindakan perbaikan.*corrective action/)
+for(const patch of [{tools:['app']},{limits:['keep']},{limits:['secret']},{access:['offline']},{link:'sap'},{goal:'?'}]){
+ const p=proposal({...manager,...patch})
+ assert(p.provisional&&!p.tech)
+}
+console.log('PASS semantic checks')

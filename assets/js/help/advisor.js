@@ -124,7 +124,15 @@ export function openPlan(root,en){
      el(root,'strong','Usulan alur kerja|Suggested workflow')
      const stepsList=el(root,'ol','','digital')
      for(const step of suggestion.flow)el(stepsList,'li',step)
-     if(links.length)el(root,'p',links[0],'plan-tag')
+     if(suggestion.secondary?.length){
+       const panel=el(root,'div','','additional')
+       el(panel,'strong','Proses lain yang Anda pilih|Other selected processes')
+       for(const item of suggestion.secondary)el(panel,'p',t(item.title)+' — '+t(item.outcome))
+       for(const link of links)el(panel,'p',link,'plan-tag')
+       el(panel,'p','Coba alur ini secara terpisah sebelum menghubungkan sistem.|Test these workflows separately before connecting systems.')
+     }
+     if(plans[0]?.id==='yield')el(root,'p','Contoh shift dengan 100 kg bahan, 90 unit baik dan 5 unit cacat. Pemakaian sekitar 1,11 kg per unit baik.|Example shift with 100 kg input, 90 good units and 5 rejects. Usage is about 1.11 kg per good unit.')
+
      if(route==='check'){
        for(const [id,message] of conflicts){
          el(root,'p',message,'warning')
@@ -171,11 +179,9 @@ export function openPlan(root,en){
        if(plan.extras.length)el(ol,'li',t('Pelaksana mencocokkan referensi dengan transaksi — |Operator matches references against the event — ')+names(plan.extras))
        el(ol,'li',t(plan.finish)+(plan.bySite?t(' per lokasi| by site'):'')+' — '+t(plan.output)+'.')
      })
-     if(shared.length||links.length>1){
+     if(shared.length){
        const handoff=card('Pemeriksaan lintas proses|Cross-process checks')
        if(shared.length)el(handoff,'p',t('Samakan kode untuk — |Use common codes for — ')+names(shared))
-       for(const link of links.slice(1))el(handoff,'p',link)
-       el(handoff,'p','Coba secara manual dulu. Koneksi otomatis belum dipastikan.|Try this manually first. Automatic integration is unconfirmed.')
      }
    }
    if(route==='review'||route==='pilot'){
