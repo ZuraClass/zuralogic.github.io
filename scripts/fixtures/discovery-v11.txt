@@ -1,0 +1,55 @@
+systems,inventory|stok|inventory
+report,automation,workflow|laporan otomatis|automated reports
+issues|cetak struk|print receipt
+first,scope|saya punya usaha laundry|I run a laundry
+attendance|absensi karyawan|staff attendance
+invoice|invoice|invoice reminders
+scope|manufaktur|manufacturing
+development|bikin website jualan|build a sales website
+cost|berapa biayanya|how much does a website cost
+scope|integrasi SAP|SAP integration
+first|saya bingung mulai dari mana|where do I begin
+attendance|absensi tim lapangan|field team attendance
+attendance|catat kehadiran staf|track employee attendance
+attendance|jadwal inspeksi|inspection checklist
+invoice|pengingat tagihan|payment reminders
+invoice|buat invoice otomatis|automatic invoices
+invoice|pantau prospek|track leads
+systems,inventory|stok gudang|warehouse stock
+systems,inventory|barang masuk keluar|stock movements
+systems,inventory|stok toko|store inventory
+pos,compare,catalog|aplikasi kasir|POS app
+compare,inventory|kasir atau manajemen toko|POS vs store management
+catalog,list|katalog produk|product catalogue
+trial,compare|sebelum membeli|before buying
+setup|lisensi AppSheet|AppSheet license
+setup|akun Google|Google account
+setup|instalasi Zura SM|Zura SM installation
+issues|printer thermal|thermal printer
+issues|struk tidak tercetak|receipt not printing
+issues|tidak bisa cetak|cannot print
+payment|bantuan pembayaran|payment help
+payment|akses produk|product access
+cost|biaya website|website cost
+cost|harga aplikasi|app price
+development|website perusahaan|company website
+studio,studio-open|website studio|website studio
+redesign,when|desain ulang website|website redesign
+automation,workflow,report|laporan mingguan|weekly report
+automation,workflow,report|laporan otomtais|automtaed reports
+channel,watch|tutorial video|video tutorials
+scope|integrasi Oracle|Oracle integration
+scope|klinik kesehatan|healthcare clinic
+-|pajak luar negeri|foreign tax advice
+-|xyzzy|xyzzy
+-|tiket pesawat|flight tickets
+attendance|absensi staf lapangan|employee check in
+invoice|pengingat pembayaran|invoice PDF
+systems,inventory|stok barang|inventory reporting
+automation,workflow|otomasi pekerjaan|recurring tasks
+issues|printer struk|printing receipt
+cost|biaya aplikasi|custom app cost
+setup|akses AppSheet|Google AppSheet account
+development|buat website perusahaan|sales landing page
+attendance|inspeksi tim|field inspections
+invoice|prospek CRM|CRM leads

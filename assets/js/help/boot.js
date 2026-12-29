@@ -112,6 +112,19 @@ function result(kind,reasons=[],alternatives=[]){
   card.append(heading);
   if(reasons.length) card.append(node('p',t('because')+' · '+reasons.map(t).join(' · ')));
   card.append(node('p',text[2+Number(english)]));
+  if(kind==='neutral'){
+    const guide=node('a',english?'Map a task, such as recording orders':'Petakan satu tugas, misalnya mencatat pesanan');
+    guide.href='#answer-map';
+    guide.addEventListener('click',event=>{
+      event.preventDefault();
+      document.querySelector('#faq-business').open=true;
+      const answer=document.querySelector('#answer-map');
+      answer.open=true;
+      answer.querySelector('summary').focus();
+      answer.scrollIntoView({block:'center'});
+    });
+    card.append(guide);
+  }
   const cta={DEV:'studio',PROD:'catalog',products:'catalog',video:'watch',reading:'read'}[kind];
   const target=kind==='DEV'?'studio':kind;
   if(Object.hasOwn(routes,target)){

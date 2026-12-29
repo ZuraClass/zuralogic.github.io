@@ -39,7 +39,7 @@ const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 
 function searchBox(t) {
   const name=t('Cari di pusat bantuan','Search the help center');
-  return `<div id="discovery" role="search" aria-label="${name}">
+  return `<div id="discovery" data-knowledge-version="1.1" role="search" aria-label="${name}">
   <div class="hc-search">${icon('Search')}
     <input type="search" id="help-query" disabled maxlength="120" autocomplete="off" spellcheck="false"
       placeholder="${t('Cari layanan, panduan, FAQ','Search services, guides, FAQs')}" aria-label="${name}" aria-controls="matches">
@@ -54,6 +54,11 @@ function searchBox(t) {
     <div id="match-list"></div>
     <button type="button" id="more-search" hidden>${t('Tampilkan lebih banyak','Show more')}</button>
     <div id="no-match" hidden>
+      <p>${t('Pilih satu masalah untuk melihat langkah awal.','Pick one problem for practical first steps.')}</p>
+      <a href="#answer-inventory">${t('Stok berbeda','Stock mismatch')}</a>
+      <a href="#answer-attendance">${t('Absensi tim','Team attendance')}</a>
+      <a href="#answer-issues">${t('Kendala cetak','Printing issues')}</a>
+      <a href="#answer-scope">${t('Kebutuhan khusus','Other needs')}</a>
       <p>${t('Gunakan kata kunci seperti “stok”, “struk”, atau “website”, atau hapus filter kategori.','Try keywords like “inventory”, “receipt” or “website”, or clear the category filter.')}</p>
       <a href="#knowledge">${t('Lihat topik','Browse topics')}</a>
       <a href="#assistant">${t('Asisten Pintar','Smart Assistance')}</a>

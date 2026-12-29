@@ -39,7 +39,7 @@ try {
       assert.equal(await page.locator('.zl-aurora-motion').count(), 0);
     };
     await go('/?service=automation');
-    assert.equal(await el('#cfType').inputValue(), 'script');
+    assert.equal(await el('#cfType').inputValue(), 'automation');
     assert.equal(await el('#nav').evaluate(e=>getComputedStyle(e).position), 'sticky');
     assert.match(await el('#nav').evaluate(e=>getComputedStyle(e).backgroundColor), /0\.8\)$/);
     assert.equal(await el('#hero').evaluate(e=>e.getAnimations({subtree:true}).length),0);
