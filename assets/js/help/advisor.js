@@ -1,12 +1,10 @@
-import {assess,steps,design,groups,recordName} from './advisor-rules.js'
+import {assess,steps,proposal,design,groups,recordName} from './advisor-rules.js'
 import {personalized} from '../website-studio/whatsapp.js'
 
 const advice={
  clarify:'Perjelas dulu. Ambil satu contoh pekerjaan tanpa data pribadi. Catat siapa yang mulai, bagian yang sulit dan hasil yang diinginkan. Pilihan alat masih terbuka.|Clarify first. Take one anonymous example. Note who starts, where it gets difficult and the desired outcome. Keep tool choices open.',
- outline:'Mulai dengan menggambar alurnya bersama tim. Belum perlu memilih teknologi.|Map the steps with your team first. No technology choice is needed yet.',
  existing:'Coba alat yang ada atau satu spreadsheet bersama. Satu proses di satu lokasi dengan tim kecil bisa diuji tanpa aplikasi baru. Jika versi sering bentrok atau akses sulit dibatasi, tinjau lagi.|Try existing tools or one shared spreadsheet. A small team at one site can test one process without a new app. Reassess if versions conflict or access is hard to restrict.',
  pilot:'Bandingkan fitur alat saat ini dengan purwarupa low-code seperti AppSheet untuk formulir dan pembagian tugas. Uji izin, biaya lisensi dan kompatibilitas sumber data sebelum memilih. Pertahankan alat lama bila sudah cukup.|Compare current features with a low-code prototype such as AppSheet for forms and assignments. Check permissions, licensing cost and data compatibility before choosing. Keep current tools if sufficient.',
- check:'Ada jawaban yang bertentangan. Perbaiki dulu sebelum membandingkan alat.|Some answers conflict. Resolve them before comparing tools.',
  review:'Tinjau bersama pemilik proses dan tim teknis. Uji satu bagian terpisah dengan data tiruan sebelum mengubah sistem. Jangan pilih platform dulu.|Review with process owners and a technical specialist. Test one isolated step using synthetic data before changing systems. Defer platform selection.'
 }
 
@@ -39,7 +37,7 @@ export function openPlan(root,en){
    const path=steps(a)
    const q=path[i]
    el(root,'div',q?(en?'Step ':'Langkah ')+(i+1)+' / '+path.length+(a.deep?t(' · menyesuaikan jawaban| · adapts to answers'):''):'','plan-tag')
-   const h=el(root,'h3',q?q.title:'Rencana awal Anda|Your first plan')
+   const h=el(root,'h3',q?q.title:(proposal(a)?'Rekomendasi solusi untuk bisnis Anda|Recommended solution for your business':'Mari perjelas kebutuhan Anda|Let’s clarify your needs'))
    if(q&&i>=3)el(root,'p',t('Fokus utama — |Primary focus — ')+t(path[2].options[a.work[0]]),'plan-tag')
    h.tabIndex=-1
    if(q)question(q)
@@ -101,15 +99,37 @@ export function openPlan(root,en){
    a[id]=value
  }
  function result(path){
-   const {tasks,goal,route,checks,missing,custom}=assess(a)
+   const {tasks,goal,route,checks,missing,custom,conflicts}=assess(a)
    root.dataset.route=route
-   if(goal){el(root,'strong',goal[0]);el(root,'p',goal[1])}
-   el(root,'p',advice[route])
+   const suggestion=proposal(a)
+   if(suggestion){
+     const lead=el(root,'div','','solution')
+     el(lead,'h4',suggestion.title,'plan-tag')
+     el(lead,'p',suggestion.benefit)
+   }else el(root,'p',a.goal==='outside'?goal[1]:advice.clarify)
    const {plans,shared,selected,links}=design(a)
    const names=ids=>ids.map(k=>t(recordName(k))).join(', ')
    if(a.goal==='outside')el(root,'a','Ke asisten cepat untuk website atau belajar|Quick help for websites or learning','primary').href='#assistant'
-   if(tasks.length){
-     el(root,'p',t('Uji pertama — |First trial — ')+t(tasks[0][0]),'plan-tag')
+   const lines=[]
+   if(suggestion){
+     if(goal)lines.push(t('Kendala — |Challenge — ')+t(goal[0]))
+     if(path[1].options[a.sector]&&a.sector!=='?')lines.push(t('Bidang — |Sector — ')+t(path[1].options[a.sector]))
+     for(const task of tasks.slice(0,3))lines.push(t('Proses — |Process — ')+t(task[0]))
+     lines.push(t('Usulan — |Proposal — ')+t(suggestion.title)+'. '+t(suggestion.flow[0])+' '+t(suggestion.flow[2]))
+   }
+   consultation(lines)
+   if(suggestion){
+     el(root,'strong','Usulan alur kerja|Suggested workflow')
+     const stepsList=el(root,'ol','','digital')
+     for(const step of suggestion.flow)el(stepsList,'li',step)
+     if(links.length)el(root,'p',links[0],'plan-tag')
+     if(route==='check'){
+       for(const [id,message] of conflicts){
+         el(root,'p',message,'warning')
+         button(root,id==='peak'?'Ubah jumlah|Edit volume':'Ubah koneksi|Edit connectivity',()=>go(path.findIndex(q=>q.id===id)))
+       }
+     }else if(route==='clarify')el(root,'p','Konfirmasi dengan satu contoh pekerjaan dan siapa yang memeriksa hasilnya.|Confirm with one sample task and identify who checks the result.')
+     else if(route!=='outline')el(root,'p',advice[route])
      const compare=el(root,'details')
      el(compare,'summary','Kapan perlu alat baru?|When is a new tool worth it?')
      el(compare,'p','Pertahankan alat lama jika satu tim bisa menjaga satu versi data. Periksa ulang bila hak akses bercampur.|Keep current tools if one team can maintain one version. Reassess if permissions overlap.')
@@ -131,7 +151,7 @@ export function openPlan(root,en){
      tasks.forEach(([title,,relation,flow],idx)=>{
        const plan=plans[idx]
        const c=el(root,'details','','plan-card process')
-       c.open=idx===0
+       c.open=false
        el(c,'summary',(idx+1)+'. '+t(title))
        const list=el(c,'ul')
        for(const feature of plan.features)el(list,'li',feature)
@@ -147,10 +167,10 @@ export function openPlan(root,en){
        if(plan.extras.length)el(ol,'li',t('Pelaksana mencocokkan referensi dengan transaksi — |Operator matches references against the event — ')+names(plan.extras))
        el(ol,'li',t(plan.finish)+(plan.bySite?t(' per lokasi| by site'):'')+' — '+t(plan.output)+'.')
      })
-     if(shared.length||links.length){
+     if(shared.length||links.length>1){
        const handoff=card('Pemeriksaan lintas proses|Cross-process checks')
        if(shared.length)el(handoff,'p',t('Samakan kode untuk — |Use common codes for — ')+names(shared))
-       for(const link of links)el(handoff,'p',link)
+       for(const link of links.slice(1))el(handoff,'p',link)
        el(handoff,'p','Coba secara manual dulu. Koneksi otomatis belum dipastikan.|Try this manually first. Automatic integration is unconfirmed.')
      }
    }
@@ -171,19 +191,14 @@ export function openPlan(root,en){
      for(const title of missing)el(list,'li',title)
    }
    el(row(root),'a','Baca Panduan Bisnis|Read Business Guides').href=en?'/en/insights/':'/insights/'
-   const lines=[]
-   if(tasks.length){
-     if(goal)lines.push(t('Kendala — |Challenge — ')+t(goal[0]))
-     if(path[1].options[a.sector]&&a.sector!=='?')lines.push(t('Bidang — |Sector — ')+t(path[1].options[a.sector]))
-     for(const task of tasks.slice(0,3))lines.push(t('Proses — |Process — ')+t(task[0]))
-     const next=['review','check','clarify'].includes(route)?'Tinjau kebutuhan sebelum memilih alat.|Review requirements before choosing tools.':'Uji satu alur dengan data contoh.|Test one workflow with sample records.'
-     lines.push(t('Usulan — |Proposal — ')+t(next))
-   }
-   consultation(lines)
+
  }
  function consultation(lines){
-   const c=card('Diskusikan Kebutuhan Proyek|Discuss your project needs')
-   const base=t('Halo Zuralogic, saya ingin membahas kebutuhan proyek saya.|Hello Zuralogic, I would like to discuss my project needs.')
+   const box=el(root,'details','','consult-box')
+   el(box,'summary','Konsultasi gratis via WhatsApp|Free WhatsApp consultation','primary consult')
+   const c=card('Pratinjau pesan|Message preview',box)
+   el(c,'p','Diskusikan penerapannya dengan tim Zuralogic di +62 821-7775-5114.|Discuss implementation with the Zuralogic team at +62 821-7775-5114.')
+   const base=t('Halo Zuralogic, saya ingin konsultasi gratis tentang kebutuhan proyek saya.|Hello Zuralogic, I would like a free consultation about my project needs.')
    const controls=[]
    if(lines.length){
      const f=el(c,'fieldset')

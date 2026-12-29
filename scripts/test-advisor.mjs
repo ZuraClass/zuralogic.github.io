@@ -1,5 +1,5 @@
 import {strict as assert} from 'node:assert'
-import {steps,assess,version,design} from '../assets/js/help/advisor-rules.js'
+import {steps,assess,version,design,proposal} from '../assets/js/help/advisor-rules.js'
 const small={goal:'repeat',sector:'retail',work:['sale'],deep:true,data:['product','ticket','line','payment'],users:'1',roles:['entry'],sites:'0',daily:'0',peak:'1',lines:'1',tools:['sheet'],access:['net'],link:'none',limits:['none']}
 const fixtures=[
  ['existing',{}],['outline',{deep:false}],['clarify',{goal:'?'}],['clarify',{goal:'outside'}],
@@ -70,3 +70,30 @@ console.log('PASS catalog separation, deduplication, dependencies, gaps, optiona
 assert.deepEqual(first(manufacturing).references,[['material','vendor']])
 assert.deepEqual(first({...retail,data:['customer']}).references,[['ticket','customer']])
 assert.deepEqual(first({...hr,data:['leave']}).references,[['shift','leave']])
+
+const titles=new Set()
+for(const sector of ['retail','factory','people','transport','online','mixed']){
+ for(const work of Object.keys(steps({...small,sector})[2].options)){
+   const draft=proposal({goal:'blind',sector,work:[work]})
+   if(work==='?'){assert.equal(draft,null);continue}
+   assert.equal(draft.flow.length,3)
+   for(const text of [draft.title,draft.benefit,...draft.flow])assert.equal(text.split('|').filter(Boolean).length,2)
+   titles.add(draft.title)
+   console.log(sector,work,draft.title,...draft.flow)
+ }
+}
+assert.equal(titles.size,12)
+const stock={sector:'retail',work:['stock']}
+assert.notEqual(proposal({...stock,goal:'errors'}).benefit,proposal({...stock,goal:'blind'}).benefit)
+assert.equal(proposal({...stock,goal:'outside'}),null)
+for(const volume of [false,true])for(const net of [false,true]){
+ const r=assess({...small,daily:volume?'2':'0',access:net?['net','offline']:['net']})
+ assert.deepEqual(r.conflicts.map(([id])=>id),[...(volume?['peak']:[]),...(net?['access']:[])])
+ assert.equal(r.route==='check',volume||net)
+ for(const [id,message] of r.conflicts){
+   const [idText,enText]=message.split('|')
+   assert.match(idText,id==='peak'?/tersibuk/:/koneksi/)
+   assert.match(enText,id==='peak'?/Peak/:/connectivity/)
+ }
+ console.log('PASS volume',volume,'connectivity',net,r.conflicts)
+}
