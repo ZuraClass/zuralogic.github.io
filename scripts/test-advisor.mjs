@@ -147,11 +147,11 @@ assert.equal(proposal(manager).tech,'AppSheet + Google Sheets')
 assert.match(proposal(manager).source,/Excel copy/)
 for(const patch of [{link:'sap'},{link:'oracle'},{peak:'3'},{access:['offline']},{roles:['partner']},{limits:['secret']},{users:'3'},{sites:'2'}]){
  const p=proposal({...manager,...patch})
- assert(p.provisional&&!p.tech.includes('AppSheet'))
+ assert(p.provisional&&p.tech)
 }
 assert.equal(proposal({...manager,daily:'2'}).tech,'')
 assert.equal(proposal({...manager,users:undefined}).tech,'')
-assert.equal(proposal({...manager,work:['report'],goal:'repeat'}).tech,'AppSheet + Google Sheets')
+assert.equal(proposal({...manager,work:['report'],goal:'repeat'}).tech,'Aplikasi web + impor tabel|Web app + table import')
 assert.equal(proposal({...manager,work:['report'],goal:'repeat',tools:['sheet']}).tech,'Google Sheets + Apps Script')
 assert.equal(proposal({...small,work:['stock']}).tech,'ZURA SM')
 assert.equal(proposal(small).tech,'ZURA POS Lite')
@@ -212,6 +212,32 @@ assert.match(hrPilot.why,/data tiruan.*akses per peran.*synthetic data/)
 assert.match(sample('factory','slow','yield','scrap').secondary[0].outcome,/tindakan perbaikan.*corrective action/)
 for(const patch of [{tools:['app']},{limits:['keep']},{limits:['secret']},{access:['offline']},{link:'sap'},{goal:'?'}]){
  const p=proposal({...manager,...patch})
- assert(p.provisional&&!p.tech)
+ assert(p.provisional&&(patch.goal==='?'?!p.tech:!!p.tech))
 }
 console.log('PASS semantic checks')
+
+// A known process can have an option to test without confirming feasibility.
+for(const [patch,option,condition] of [
+ [{link:'sap',exchange:'read'},/API connector/,/permissions.*unverified/],
+ [{link:'oracle',exchange:'file'},/file import/,/format and export rights/],
+ [{access:['offline']},/AppSheet/,/conflicting changes on reconnect/],
+ [{limits:['secret']},/database/,/owner review/],
+ [{sector:'people',work:['time'],limits:['law']},/database/,/synthetic data/],
+ [{tools:['app'],limits:['keep']},/phased import/,/without changing/],
+ [{users:'3'},/database/,/peak load/],
+ [{work:['report'],goal:'repeat'},/table import/,/charts from an Excel copy/]
+]){
+ const p=proposal({...manager,...patch})
+ assert(p.provisional&&p.path==='services/business-systems')
+ assert.match(p.tech,option)
+ assert.match(p.why,condition)
+ assert.doesNotMatch(p.tech,/SAP|Oracle|offline|secret|Excel|restricted/i)
+}
+const joint=proposal({...manager,link:'sap',exchange:'sync',access:['offline'],limits:['keep','secret'],peak:'3',work:['yield','scrap']})
+assert.match(joint.tech,/API connector/)
+assert.match(joint.why,/synthetic data/)
+assert.match(joint.alternative,/reconnect.*peak load.*export rights/)
+assert.match(joint.secondary[0].outcome,/rejects/)
+assert.equal(proposal({...manager,link:'sap',access:['net','offline']}).tech,'')
+assert.equal(proposal({...manager,link:'?'}).tech,'')
+console.log('PASS conditional technology and combined safeguards')

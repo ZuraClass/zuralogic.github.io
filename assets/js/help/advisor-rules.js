@@ -1,5 +1,5 @@
 // Each process owns its unit, data relationship and handoff. No throughput estimates.
-export const version='advisor-1.2.1'
+export const version='advisor-1.2.2'
 const processes={
  yield:['Pemakaian bahan per unit jadi (yield)|Material use per finished unit (yield)','perintah produksi|work orders','Perintah produksi → pemakaian bahan → hasil baik dan cacat → rasio|Work order → material usage → good and rejected output → ratio','Operator mencatat bahan dan hasil per shift. Pengawas memeriksa satuan dan memisahkan hasil nol sebelum menghitung rasio.|Operators log inputs and output by shift. Supervisors check units and separate zero output before calculating ratios.'],
  output:['Hasil produksi per shift atau perintah kerja|Output by shift or work order','perintah produksi|work orders','Produk → perintah kerja → shift → hasil baik|Product → work order → shift → good output','Ketua tim mencatat target. Operator melaporkan hasil baik. Pengawas meninjau selisih per shift.|Team leads enter targets. Operators report good units. Supervisors check shift variances.'],
@@ -291,12 +291,39 @@ function technology(a,ids,state){
  const review=why=>({...result,provisional:true,tech:'',why})
  if(state.route==='check')return review('Perbaiki jawaban di bawah sebelum memilih teknologi.|Correct the answers below before choosing technology.')
  if(!known(a.goal)||!known(a.sector)||ids.includes('other'))return review('Diskusikan satu contoh dengan Zuralogic. Siapa mencatat dan siapa memeriksa hasilnya?|Discuss one example with Zuralogic. Who enters and reviews it?')
- if(restricted)return review('Gunakan data tiruan. Pastikan izin dan aturan akses sebelum menilai alat untuk catatan terbatas.|Use synthetic data. Confirm permissions and access rules before evaluating tools for restricted records.')
- if(offline)return review('Uji penyimpanan aman saat luring dan cara menangani perubahan ganda saat tersambung. Pastikan kebutuhan ini sebelum memilih aplikasi.|Test secure offline storage and conflicting edits on reconnect before selecting an app.')
- if(integrated)return review('Periksa izin, arah pertukaran dan antarmuka bersama pemilik sistem. Dukungan integrasi belum dipastikan.|Check permissions, exchange direction and interfaces with the system owner. Integration is unconfirmed.')
- if(has('limits','keep')||has('tools','app'))return review('Petakan fungsi dan ekspor aplikasi saat ini. Pastikan data yang boleh dipakai sebelum merancang penghubung.|Map current features and exports. Confirm permitted data before designing a connector.')
+ const keep=has('limits','keep')||has('tools','app')
+ const staff=ids.includes('time')
+ const evaluate=(tech,why,alternative)=>({...result,tech,why,alternative,provisional:true})
+ const web='Aplikasi web + basis data|Web app + database'
+ const access='Gunakan data tiruan dan batasi akses sesuai tugas. Minta pemilik data memeriksa izin sebelum uji nyata.|Use synthetic data and grant only the access each role needs. Require owner review before a live trial.'
+ const sync='Uji penyimpanan aman tanpa internet dan perubahan ganda saat tersambung kembali.|Test secure offline storage and conflicting changes on reconnect.'
+ const load='Uji beban jam sibuk dan akses antarunit dengan data tiruan sebelum menentukan kapasitas.|Test peak load and cross-team access with synthetic data before sizing.'
+ const existing='Periksa izin ekspor dan format sumber. Coba satu tahap tanpa mengubah sistem lama.|Check export rights and source formats. Trial one stage without changing the existing system.'
+ const combine=parts=>[0,1].map(i=>parts.filter(Boolean).map(x=>x.split('|')[i]).join(' ')).join('|')
+ const guard=combine([(restricted||staff)&&access,offline&&sync,scaled&&load,keep&&existing])
+ if(integrated){
+   const file=a.exchange==='file'
+   const tech=file?'Aplikasi web + impor berkas|Web app + file import':'Aplikasi web + penghubung API|Web app + API connector'
+   const why=file?'Uji impor contoh berkas untuk alur ini. Pemilik sistem perlu memastikan format dan izin ekspor.|Trial a sample file import for this workflow. The system owner must confirm format and export rights.':
+     'Kaji pertukaran data untuk alur ini. Pastikan API, izin dan arah data bersama pemilik sistem. Koneksi belum terverifikasi.|Assess data exchange for this workflow. Confirm APIs, permissions and direction with the system owner. Connectivity is unverified.'
+   return evaluate(tech,combine([why,(restricted||staff)&&access]),combine([offline&&sync,scaled&&load,keep&&existing,
+     file?'Untuk berkas yang cocok di Google Workspace, kaji Apps Script untuk impor berkala setelah izin disetujui.|For compatible Google Workspace files, evaluate Apps Script for scheduled imports after authorization.':
+     'Jika API tidak tersedia, periksa apakah pertukaran berkas diizinkan.|If APIs are unavailable, check whether file exchange is permitted.']))
+ }
  if(a.deep&&state.missing?.length)return review('Konfirmasi skala kerja, akses dan integrasi yang belum diketahui sebelum memilih alat.|Confirm unknown workload, permissions and integration requirements before choosing tools.')
- if(scaled)return {...review('Uji beban serentak dan akses antarunit dengan data tiruan. Pertimbangkan aplikasi khusus hanya bila uji tersebut menunjukkan keterbatasan.|Test concurrency and cross-team access with synthetic data. Consider custom development only if those tests reveal limits.'),tech:'Kajian aplikasi web dan basis data|Web app and database assessment'}
+ if(scaled||keep||restricted||(staff&&main!=='time')){
+   const tech=keep&&!scaled&&!restricted?'Aplikasi web + impor bertahap|Web app + phased import':web
+   return evaluate(tech,combine([main==='report'?'Uji grafik dari salinan tabel sumber.|Trial charts from a copy of the source table.':
+     main==='yield'?'Uji pencatatan bahan dan rekap hasil per shift.|Trial material entry and shift yield reports.':
+     'Uji alur di bawah dengan contoh tiruan.|Trial the workflow below with synthetic examples.',guard]),
+     'Lanjutkan hanya jika uji akses, keamanan dan kebutuhan operasional terpenuhi.|Proceed only if access, security and operational checks pass.')
+ }
+ if(offline)return evaluate('AppSheet + Google Sheets',combine([sync,staff&&access]),
+   'Jika uji gagal, kaji aplikasi khusus dengan penyimpanan lokal yang aman.|If testing fails, assess a custom app with secure local storage.')
+ if(recurring&&has('tools','excel'))return evaluate('Aplikasi web + impor tabel|Web app + table import',
+   main==='report'?'Uji grafik berkala dari salinan Excel. Periksa format dan izin sebelum menjadwalkan pembaruan.|Trial recurring charts from an Excel copy. Check format and permissions before scheduling updates.':
+   'Uji daftar jatuh tempo dari salinan Excel. Periksa izin sebelum memperbarui saldo.|Trial a due list from an Excel copy. Check permissions before updating balances.',
+   'Jika tabel boleh dipindah ke Google Workspace, kaji Google Sheets untuk tampilan dan Apps Script untuk pembaruan berkala.|If migration to Google Workspace is authorized, assess Google Sheets for display and Apps Script for scheduled updates.')
  if(main==='time')return {...result,provisional:true,tech:'AppSheet + Google Sheets',
    why:'Uji formulir absensi di AppSheet dan rekap terbatas di Google Sheets dengan data tiruan. Verifikasi akses per peran sebelum memakai data staf.|Pilot attendance forms in AppSheet and a restricted Google Sheets summary with synthetic data. Verify role access before using staff records.',
    alternative:'Jika izin per tim tidak dapat dibatasi, hentikan uji dan tinjau rancangan akses bersama pemilik data.|If team access cannot be restricted, stop the pilot and review permissions with the data owner.'}

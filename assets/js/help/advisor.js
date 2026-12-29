@@ -99,7 +99,7 @@ export function openPlan(root,en){
      const lead=el(root,'div','','solution')
      el(lead,'h4',suggestion.title,'plan-tag')
      el(lead,'p',suggestion.benefit)
-     if(suggestion.tech)el(lead,'strong',suggestion.tech)
+     if(suggestion.tech)el(lead,'strong',suggestion.provisional?t('Opsi untuk diuji — |Option to test — ')+t(suggestion.tech):suggestion.tech)
      if(suggestion.why)el(lead,'p',suggestion.why)
    }else el(root,'p',a.goal==='outside'?goal[1]:'Pilih satu kegiatan yang ingin Anda pantau atau bahas satu contoh pekerjaan dengan tim kami.|Choose one activity to track or discuss a sample task with our team.')
    const {plans,shared,selected,links}=design(a)
