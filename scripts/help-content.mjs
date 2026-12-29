@@ -15,7 +15,7 @@ export const directory=[
   ['systems','business','/services/business-systems/','Sistem bisnis khusus','Custom business systems','Stok gudang dan penjualan tidak cocok? Petakan cara tim mencatat transaksi sebelum menghubungkan data.','Inventory and sales don’t match? Map how your team records transactions before connecting systems.','sistem bisnis|custom business system|aplikasi custom|dashboard|custom app|gudang|stok gudang|integrasi data|warehouse|inventory and sales|data integration|stok tidak sinkron dengan penjualan|inventory and sales do not match|barang masuk keluar|warehouse stock|inventory reporting|stock movements'],
   ['automation','business','/services/automation/','Otomasi bisnis','Business automation','Pelajari otomasi laporan dan pekerjaan berulang.','Explore reporting and repetitive workflow automation.','otomatisasi bisnis|otomasi bisnis|business automation|automate|otomatisasi|automation|how to automate manual reporting|saya ingin laporan otomatis|recurring tasks'],
   ['catalog','digital','/products/','Katalog produk','Product catalog','Bandingkan aplikasi kasir dan pengelolaan toko.','Compare point-of-sale and store management apps.','katalog produk|product catalog|kasir|produk digital|digital products|POS|aplikasi toko'],
-  ['insights','technical','/insights/','Insights','Insights','Baca panduan praktis untuk bisnis Anda.','Read practical guides for your business.','artikel|articles|guides|panduan'],
+  ['insights','technical','/insights/','Panduan Bisnis','Business Guides','Baca panduan praktis untuk bisnis Anda.','Read practical guides for your business.','insights|artikel|articles|guides|panduan'],
   ['channel','technical','/#channel','ZuraClass','ZuraClass','Tonton tutorial teknologi dan jelajahi playlist.','Watch technology tutorials and browse playlists.','tutorial video|technology videos|youtube|belajar teknologi|learn technology'],
   ['formula','technical','/resources/formula-library/','Pustaka rumus','Formula library','Cari contoh rumus AppSheet dan Google Sheets.','Find AppSheet and Google Sheets formulas.','rumus spreadsheet|formulas|fungsi|cheat sheet'],
   ['icons','technical','/resources/svg-iconpack-free/','Pustaka ikon SVG','SVG icon library','Jelajahi ikon antarmuka dan kode SVG.','Browse interface icons and SVG code.','svg icons|ikon svg|data uri'],
@@ -24,7 +24,7 @@ export const directory=[
 ];
 // Insights titles, summaries and URLs come from the article registry.
 export const guides={
-  'website-brief-checklist':['brief','web','persiapan brief website|project brief|website checklist'],
+  'website-brief-checklist':['brief','web','persiapan kebutuhan proyek website|persiapan brief website|project brief|website checklist'],
   'website-redesign-checklist':['audit','web','website audit checklist|audit situs|redesign checklist'],
   'choose-business-app-platform':['platform','business','appsheet or apps script|pilih platform|app platform'],
   'business-automation-first-workflow':['workflow','business','laporan mingguan|weekly report|alur kerja|first workflow'],
@@ -33,7 +33,7 @@ export const guides={
 // ID, related resource IDs (first is the principal source), paired questions and answers, optional aliases.
 export const faq={
   start:[
-    ['first',['assistant','insights'],'Harus mulai dari mana?','Where should I start?','Pilih tujuan di Asisten Pintar atau baca panduan di Insights. Anda juga bisa langsung mencari topik.','Choose a goal in Smart Assistance or read an Insights guide. You can also search by topic.','saya bingung mulai dari mana|where do I begin'],
+    ['first',['assistant','insights'],'Harus mulai dari mana?','Where should I start?','Pilih tujuan di Asisten Pintar atau buka Panduan Bisnis. Anda juga bisa langsung mencari topik.','Choose a goal in Smart Assistance or explore Business Guides. You can also search by topic.','saya bingung mulai dari mana|where do I begin'],
     ['choose',['development','systems'],'Apa bedanya website dan sistem bisnis?','How do websites and business systems differ?','Website memperkenalkan bisnis ke pengunjung. Sistem bisnis membantu tim mengelola proses dan data operasional.','A website introduces your business to visitors. A business system helps your team manage workflows and records.'],
     ['prepare',['brief'],'Apa yang perlu disiapkan sebelum meminta penawaran website?','What do I need before requesting a website quote?','Siapkan tujuan, materi, kisaran anggaran, dan kriteria penerimaan untuk dibahas bersama.','Prepare your goals, content, budget range and acceptance criteria for discussion.','project preparation|persiapan proyek'],
     ['privacy',['assistant'],'Apakah saya harus mengisi identitas?','Do I need to identify myself?','Pencarian dan Asisten Pintar tidak meminta nama atau kontak. Gunakan kata kunci tanpa informasi pribadi.','Search and Smart Assistance do not ask for your name or contact details. Keep personal information out of queries.']
@@ -62,7 +62,7 @@ export const faq={
   ],
   technical:[
     ['watch',['channel'],'Di mana saya bisa menonton tutorial?','Where can I watch tutorials?','Buka ZuraClass di beranda, lalu pilih video terbaru, populer, atau playlist.','Open ZuraClass on the homepage and choose the latest videos, popular videos or playlist.'],
-    ['read',['insights'],'Di mana panduan tertulis tersedia?','Where are the written guides?','Insights memuat bacaan tentang website, aplikasi bisnis, dan otomasi.','Insights includes guides on websites, business apps and automation.'],
+    ['read',['insights'],'Di mana panduan tertulis tersedia?','Where are the written guides?','Panduan Bisnis memuat bacaan tentang website, aplikasi bisnis, dan otomasi.','Business Guides includes articles on websites, business apps and automation.'],
     ['sheets',['formula'],'Bagaimana menemukan contoh rumus?','How can I find formula examples?','Gunakan pustaka rumus untuk memeriksa sintaks dan contoh AppSheet atau Google Sheets.','Use the formula library to check syntax and examples for AppSheet or Google Sheets.'],
     ['svg',['icons'],'Di mana bisa mencari ikon antarmuka?','Where can I find interface icons?','Jelajahi pustaka ikon dan pilih format SVG atau Data URI.','Browse the icon library and choose SVG or Data URI format.']
   ],

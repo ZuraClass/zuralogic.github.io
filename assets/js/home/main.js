@@ -91,7 +91,7 @@ function sendMessage(text) {
   if (wa) { window.open(wa + (wa.includes('?') ? '&' : '?') + 'text=' + encodeURIComponent(text), '_blank', 'noopener'); return; }
   if (CONFIG.email) { location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Konsultasi Zuralogic') + '&body=' + encodeURIComponent(text); return; }
   try { navigator.clipboard && navigator.clipboard.writeText(text); } catch (e) {}
-  toast(t('Kontak belum diisi di CONFIG. Brief disalin ke clipboard.', 'Contact not set in CONFIG. Brief copied to clipboard.'));
+  toast(t('Kontak belum diisi di CONFIG. Ringkasan kebutuhan proyek disalin ke papan klip.', 'Contact not set in CONFIG. Brief copied to clipboard.'));
 }
 
 /* ======================= i18n ======================= */
@@ -339,7 +339,7 @@ function renderWizard() {
         </div>
       </div>
       <div class="mt-5 flex flex-col sm:flex-row gap-3">
-        <button id="wzSend" data-track="wizard_send" class="px-5 py-3 rounded-xl bg-zura-navy hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition"><i data-lucide="send" class="w-4 h-4"></i>${t('Kirim brief ini', 'Send this brief')}</button>
+        <button id="wzSend" data-track="wizard_send" class="px-5 py-3 rounded-xl bg-zura-navy hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition"><i data-lucide="send" class="w-4 h-4"></i>${t('Kirim ringkasan kebutuhan proyek', 'Send this brief')}</button>
         <button id="wzReset" class="px-5 py-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-sm hover:border-blue-400 transition flex items-center justify-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>${t('Ulangi', 'Start over')}</button>
       </div>`;
     next.style.visibility = 'hidden';
