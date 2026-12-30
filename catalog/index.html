@@ -11,9 +11,9 @@
   <script src="/assets/dist/icons.js?v=e904ec8f96eb"></script>
 
   <link rel="stylesheet" href="/assets/zl.css" />
-  <script src="/assets/zl-products.js?v=111"></script>
+  <script src="/assets/zl-products.js?v=113"></script>
   <script src="/assets/js/locale.js?v=ee40ed7c738c"></script>
-  <script src="/assets/js/product-pages.js?v=7"></script>
+  <script src="/assets/js/product-pages.js?v=8"></script>
 </head>
 <body class="text-slate-900 antialiased overflow-x-hidden min-h-screen">
 
@@ -480,12 +480,26 @@ $('#drawerFoot').addEventListener('click', e => {
 
 /* ===================== Editor ===================== */
 const rid = () => Math.random().toString(36).slice(2, 10);
+// Optional public copy. A stamp covers both languages, never pricing or payment links.
+function comparisonEditor(c) {
+  const labels=['Pilihan singkat','Batasan dan biaya penting','Cocok untuk','Periksa dulu','Isi paket','Biaya lain','Cara mulai','Bantuan']
+  return `<details class="rounded-2xl border p-4"><summary class="font-bold cursor-pointer">Perbandingan produk (opsional)</summary>
+    <p>Gunakan fakta produk yang sudah diperiksa. Tanpa ulasan lengkap, pembeli melihat informasi dasar. Setelah mengubah sumber atau ringkasan, tinjau ulang kedua bahasa sebelum menyimpan.</p>
+    <label>Nama pendek (opsional)<input class="field" id="comparisonName" value="${esc(c.name||'')}"></label>
+    <label><input type="checkbox" id="comparisonGuide" ${c.guide==='pos-stock'?'checked':''}> Relevan dengan panduan kasir dan stok</label>
+    ${['id','en'].map(lang=>`<fieldset><legend>${lang.toUpperCase()}</legend>${ZLProductPages.comparisonFields.map((key,i)=>`<label>${labels[i]}<textarea class="field" rows="2" data-copy="${key}" data-lang="${lang}">${esc(c[lang]?.[key]||'')}</textarea></label>`).join('')}</fieldset>`).join('')}
+    <label><input type="checkbox" id="reviewComparison"> Saya sudah memeriksa ringkasan lengkap terhadap data produk. Gunakan untuk bahasa yang lengkap.</label></details>`
+}
+function attachComparison(prod,c,review) {
+  if(review)c.stamp=ZLProductPages.copyStamp({...prod,comparison:c})
+  if(Object.keys(c).length)prod.comparison=c
+}
 function openEditor(id) {
   releaseEditor();
   const p = id ? S.data.products.find(x => x.id === id) : null;
   const mk = path => ({ key: rid(), path, blob: null, url: rawUrl(path) });
   E = {
-    isNew: !p, id: p ? p.id : 'p' + Date.now().toString(36) + rid().slice(0, 3), slug: p ? p.slug : '',
+    comparison: structuredClone(p?.comparison||{}), isNew: !p, id: p ? p.id : 'p' + Date.now().toString(36) + rid().slice(0, 3), slug: p ? p.slug : '',
     title: p ? p.title : '', category: p ? p.category : '', tags: p ? [...p.tags] : [], description: p ? p.description : '',
     en: {...(p&&p.en||{})},
     baseUpdatedAt: p ? p.updatedAt : null, published: p ? p.published : true, createdAt: p ? p.createdAt : null, checkoutUrl: p ? (p.checkoutUrl || '') : '',
@@ -519,6 +533,7 @@ function openEditor(id) {
         <div><label class="lbl" for="eTerms">3. Persyaratan dan Ketentuan</label>
           <textarea id="eTerms" class="field" rows="5" maxlength="${MAX_BLOCK}" placeholder="Platform | Google AppSheet dan Google Sheets&#10;Pengembalian dana | Produk digital, mengikuti ketentuan yang berlaku.">${esc(E.terms)}</textarea></div>
       </div>
+      ${comparisonEditor(E.comparison)}
       <details class="rounded-2xl border border-blue-100 bg-blue-50/40 p-4"><summary class="font-bold cursor-pointer">English content / International SEO</summary><p class="mt-2 text-xs text-slate-600">Isi terjemahan yang sesuai dengan konten Indonesia. URL Inggris hanya dibuat jika semua bagian yang diperlukan lengkap. Saat mengubah produk, periksa terjemahan agar informasi tetap konsisten.</p><div class="mt-4 space-y-3">${['title','category','description','features','includes','terms'].map(k=>`<div><label class="lbl" for="eEn-${k}">${k}</label><textarea id="eEn-${k}" data-en-field="${k}" class="field" rows="${k==='title'||k==='category'?2:5}" maxlength="${k==='title'?MAX_TITLE:k==='category'?MAX_CAT:k==='description'?MAX_DESC:MAX_BLOCK}">${esc(E.en[k]||'')}</textarea></div>`).join('')}</div></details>
       <div class="grid sm:grid-cols-2 gap-3">
         <div><label class="lbl" for="eNormalPrice">Harga Normal (Rp)</label>
@@ -567,9 +582,16 @@ function openEditor(id) {
   paintTags(); paintCover(); paintGallery(); paintDesc(); paintFit(); paintPricePreview();
   openDrawer(); lucide.createIcons();
 }
-const dirty = () => { if (E) E.dirty = true; };
+const dirty = () => { if (E) { E.dirty = true; const box=$('#reviewComparison'); if(box)box.checked=false; } };
 $('#drawerBody').addEventListener('input', e => {
   if (!E) return;
+  const {copy,lang}=e.target.dataset;
+  if(e.target.id==='reviewComparison'){E.dirty=true;return;}
+  if(e.target.id==='comparisonName'){E.comparison.name=e.target.value.trim();dirty();return;}
+  if(e.target.id==='comparisonGuide'){E.comparison.guide=e.target.checked?'pos-stock':'';dirty();return;}
+  if(['id','en'].includes(lang)&&ZLProductPages.comparisonFields.includes(copy)){
+    (E.comparison[lang]??={})[copy]=e.target.value.trim();dirty();return;
+  }
   if (e.target.dataset.enField && window.ZLLocale.fields.includes(e.target.dataset.enField)) { E.en[e.target.dataset.enField]=e.target.value; dirty(); }
   else if (e.target.id === 'eTitle') { E.title = e.target.value; dirty(); }
   else if (e.target.id === 'eCat') { E.category = e.target.value; dirty(); }
@@ -729,6 +751,8 @@ function validate() {
 }
 async function saveEditor() {
   if (!E) return; const e = E, err = $('#eErr');
+  const reviewed=$('#reviewComparison').checked;
+  if(reviewed&&!['id','en'].some(lang=>ZLProductPages.completeGuide(e.comparison[lang])))return toast('Lengkapi setidaknya satu bahasa untuk meninjau perbandingan.');
   const v = validate(); if (v) { err.textContent = v; err.classList.remove('hidden'); err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   err.classList.add('hidden');
   setBusy('Menyiapkan gambar…');
@@ -748,6 +772,7 @@ async function saveEditor() {
       cover: e.cover.path, images: e.gallery.map(i => i.path), shareImage: e.shareImage,
       published: e.published, createdAt: e.createdAt || now, updatedAt: now };
     prod.en=Object.fromEntries(window.ZLLocale.fields.map(k=>[k,String(e.en[k]||'').trim()]));
+    attachComparison(prod,e.comparison,reviewed);
     const previousProd = idx >= 0 ? fresh.products[idx] : null;
     if (idx >= 0) fresh.products[idx] = prod; else fresh.products.push(prod);
     fresh.updatedAt = now;

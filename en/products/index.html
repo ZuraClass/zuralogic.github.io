@@ -51,7 +51,7 @@
 
   <link rel="stylesheet" href="/assets/zl.css" />
   <!-- Katalog publik dan detail memakai price renderer 3-row dari shared library. -->
-  <script defer src="/assets/zl-products.js?v=112"></script>
+  <script defer src="/assets/zl-products.js?v=113"></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://zuralogic.com/en/products/#webpage","url":"https://zuralogic.com/en/products/","name":"Ready-to-Use Business Apps & Templates | Zuralogic","description":"Explore POS apps, store management and digital business templates. Review features, pricing, package contents and payment options.","isPartOf":{"@id":"https://zuralogic.com/#website"},"about":{"@id":"https://zuralogic.com/#organization"},"inLanguage":"en"}]}</script>
   <link rel="stylesheet" href="/assets/css/zl-footer.css?v=1">
@@ -59,7 +59,7 @@
   <link rel="stylesheet" href="/assets/css/zl-header.css?v=2">
   <script defer src="/assets/js/header.js?v=5"></script>
   <script defer src="/assets/js/home/icons.js?v=2"></script>
-<script defer src="/assets/js/product-pages.js?v=7"></script>
+<script defer src="/assets/js/product-pages.js?v=8"></script>
 <script defer src="/assets/js/locale.js?v=ee40ed7c738c"></script>
 <noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>
 <link rel="stylesheet" href="/assets/css/zl-aurora.css?v=111">
@@ -69,7 +69,7 @@
     #catChips { min-height:46px }
     #list[aria-busy="true"] { min-height:65vh }
   </style>
-<link rel="stylesheet" href="/assets/css/zl-buyer.css?v=2"><link rel="alternate" hreflang="id" href="https://zuralogic.com/products/">
+<link rel="stylesheet" href="/assets/css/zl-buyer.css?v=3"><link rel="alternate" hreflang="id" href="https://zuralogic.com/products/">
 <link rel="alternate" hreflang="en" href="https://zuralogic.com/en/products/">
 <link rel="alternate" hreflang="x-default" href="https://zuralogic.com/products/">
 </head>
@@ -114,14 +114,18 @@
     <div id="activeTag" class="mt-3"></div>
 
     <section id="productCompare" class="mt-5 rounded-2xl border border-slate-200 bg-white" aria-busy="true">
-      <h2 class="font-display text-xl font-bold text-zura-navy" data-i="Bandingkan aplikasi kasir dan stok|Compare checkout and inventory apps">Compare checkout and inventory apps</h2>
-      <div id="compareBody" class="choice-grid"></div>
+      <h2 class="font-display text-xl font-bold text-zura-navy" data-i="Bandingkan produk|Compare products">Compare products</h2>
+      <div id="pairPick" hidden>
+        <p data-i="Pilih dua produk. Filter daftar tidak mengubah pilihan ini.|Choose two products. List filters keep your selection.">Choose two products. List filters keep your selection.</p>
+        <div class="choice-grid"><label>A<select id="productA"></select></label><label>B<select id="productB"></select></label></div>
+      </div>
+      <div aria-live="polite" id="compareBody" class="choice-grid"></div>
       <details><summary class="font-bold text-zura-navy cursor-pointer" data-i="Isi paket, batasan dan biaya|Package, limits and costs">Package, limits and costs</summary><div id="compareFacts"></div><dl class="buyer-guide">
       <dt data-i="Template|Template">Template</dt><dd data-i="Salin dan atur sendiri jika fitur standar sesuai.|Copy and configure it yourself if the standard features fit.">Copy and configure it yourself if the standard features fit.</dd>
       <dt data-i="Bantuan pemasangan|Setup assistance">Setup assistance</dt><dd data-i="Periksa cakupan bantuan tiap produk sebelum meminta instalasi.|Check product support coverage before requesting installation.">Check product support coverage before requesting installation.</dd>
       <dt data-i="Sistem khusus|Custom system">Custom system</dt><dd><a href="/en/services/business-systems/#inquiry" data-i="Bahas alur cabang, peran atau integrasi terpisah|Discuss branch workflows, roles or integrations separately">Discuss branch workflows, roles or integrations separately</a></dd>
     </dl></details>
-      <div class="buyer-guide"><div><a href="/en/insights/pos-vs-store-management/" data-i="Panduan memilih|Buying guide">Buying guide</a><a href="/en/gethelp/#support" data-i="Sudah beli? Minta bantuan|Already purchased? Get help">Already purchased? Get help</a></div></div>
+      <div class="buyer-guide"><div><a id="generalGuide" hidden href="/en/gethelp/" data-i="Bantu saya memilih|Help me choose">Help me choose</a><a id="posGuide" hidden href="/en/insights/pos-vs-store-management/" data-i="Panduan memilih|Buying guide">Buying guide</a><a href="/en/gethelp/#support" data-i="Sudah beli? Minta bantuan|Already purchased? Get help">Already purchased? Get help</a></div></div>
     </section>
     <p id="catalogStatus" role="status" class="sr-only"></p><div id="list" class="mt-6" aria-busy="true"></div><noscript><p><span data-en="Enable JavaScript to browse the interactive catalog, or read our">Enable JavaScript to browse the interactive catalog, or read our</span> <a href="/en/insights/pos-vs-store-management/" data-en="product buying guide">product buying guide</a>.</p></noscript>
     <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h2 class="font-display text-xl font-bold text-zura-navy" data-i="Butuh sistem yang lebih sesuai kebutuhan?|Need a system tailored to your needs?">Need a system tailored to your needs?</h2><p class="mt-2 text-sm text-slate-600" data-i="Jika aplikasi standar belum cocok, diskusikan setup, customization, atau pengembangan sistem bisnis.|If a standard app does not fit, discuss setup, customization, or custom business systems.">If a standard app does not fit, discuss setup, customization, or custom business systems.</p><div class="mt-4 flex flex-wrap gap-4"><a href="/en/?service=business-systems#contact" class="text-sm font-bold text-blue-700 underline" data-i="Diskusikan kebutuhan|Discuss your needs">Discuss your needs</a><a href="/en/services/business-systems/" class="text-sm font-bold text-blue-700 underline" data-i="Lihat layanan sistem bisnis|Explore business systems">Explore business systems</a></div></div>
@@ -263,29 +267,42 @@ function renderList() {
 function refreshProductIcons(){try{if(window.lucide&&typeof window.lucide.createIcons==='function')window.lucide.createIcons();}catch(e){}if(window.zlFallbackIcons)window.zlFallbackIcons();}
 const decisions=new WeakMap()
 function renderComparison(){
-  const list=ALL.filter(matches).slice(0,6),box=$('#productCompare')
+  const box=$('#productCompare')
   box.setAttribute("aria-busy",String(!loaded))
-  box.hidden=loaded&&(loadError||list.length<2)
-  if(!loaded)return
-  if(box.hidden)return
-  const renderer=window.ZLProductPages
-  const cards=list.map(p=>{
-    const guide=decisions.get(p)
-    const amount=usd=>{
-      const price=renderer?.price(p,usd).final
-      const link=usd?lemonCheckoutHref(p):checkoutHref(p)
-      if(!link||price==null)return ''
-      return '<span>'+esc(usd?ZLP.fmtUSD(price):ZLP.fmtPrice(price))+'</span>'
-    }
-    return `<article><h3>${guide?.name||esc(p.title)}</h3><p>${guide?.focus||''}</p><strong>${amount(false)}${amount(true)}</strong><a href="${esc(detailHref(p))}">${t('Lihat detail','View details')} ↗</a></article>`
+  box.hidden=loaded&&(loadError||ALL.length<2)
+  if(!loaded||box.hidden)return
+  const picks=[$('#productA'),$('#productB')]
+  $('#pairPick').hidden=ALL.length===2
+  picks.forEach((select,i)=>{
+    ALL.forEach((p,j)=>select.add(new Option(p.title+(LANG==='en'&&!ZLLocale.complete(p)?' (ID)':''),String(j))))
+    select.selectedIndex=i
+    select.onchange=updatePair
   })
-  $('#compareBody').innerHTML=cards.join('')
-  const pair=list.map(p=>decisions.get(p))
-  $('#compareFacts').innerHTML=pair.length===2&&pair.every(g=>g?.rows)?
-    pair[0].rows.map(([q],i)=>`<div><h3>${q}</h3><div class="choice-grid">${pair.map(g=>`<p><b>${g.name}</b> ${g.rows[i][1]}</p>`).join('')}</div></div>`).join(''):
-    list.map(p=>decisions.get(p)?.details||'').join('')
+  updatePair()
+  function updatePair(){
+    picks.forEach((el,i)=>Array.from(el.options).forEach(o=>o.disabled=o.value===picks[1-i].value))
+    const list=picks.map(el=>ALL[el.selectedIndex])
+    const renderer=window.ZLProductPages
+    $('#posGuide').hidden=!list.every(p=>decisions.get(p)?.guide==='pos-stock')
+    $('#generalGuide').hidden=!$('#posGuide').hidden
+    const cards=list.map(p=>{
+      const guide=decisions.get(p)
+      const amount=usd=>{
+        const price=renderer?.price(p,usd).final
+        const link=usd?lemonCheckoutHref(p):checkoutHref(p)
+        if(price==null)return ''
+        return '<span>'+esc(usd?ZLP.fmtUSD(price):ZLP.fmtPrice(price))+(link?'':t(' · cek ketersediaan',' · check availability'))+'</span>'
+      }
+      const prices=amount(false)+amount(true)
+      return `<article><h3>${guide?.name||esc(p.title)}</h3><p>${guide?.focus||''}</p><strong>${prices||t('Tanyakan harga','Ask for pricing')}</strong><a href="${esc(detailHref(p))}">${t('Lihat detail','View details')}${LANG==='en'&&!ZLLocale.complete(p)?' (ID)':''} ↗</a></article>`
+    })
+    $('#compareBody').innerHTML=cards.join('')
+    const pair=list.map(p=>decisions.get(p))
+    $('#compareFacts').innerHTML=pair.every(Boolean)?(pair[0].rows||pair[0].comparisonRows).map(([q],i)=>
+      `<div><h3>${q}</h3><div class="choice-grid">${pair.map(g=>`<p><b>${g.name}</b> ${(g.rows||g.comparisonRows)[i][1]}</p>`).join('')}</div></div>`).join(''):''
+  }
 }
-function render() { renderChips(); renderList(); renderComparison(); refreshProductIcons(); }
+function render() { renderChips(); renderList(); refreshProductIcons(); }
 
 
 /* ===== REGION CHECKOUT · modal reusable + analytics sesuai provider ===== */
@@ -675,13 +692,13 @@ async function loadCatalog(){
   loadCatalog.running=true;loaded=false;loadError=false;render();
   const d = await loadProducts(CONFIG.dataUrl,false);
   loadCatalog.running=false;
-  if(d.error){loadError=true;loaded=true;render();return;}
+  if(d.error){loadError=true;loaded=true;renderComparison();render();return;}
   ALL = d.products.filter(p => p.published).map(raw=>{
     const p=ZLLocale.localProduct(raw,LANG)
     decisions.set(p,window.ZLProductPages?.decision(raw,LANG))
     return p
   }).sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
-  loaded = true; render();
+  loaded = true; renderComparison(); render();
   const params=new URLSearchParams(location.search), p=params.get('p');
   if(p){openDetail(p,false);if(params.get('checkout')==='1'){const product=ALL.find(x=>x.id===p||x.slug===p);if(product){history.replaceState(null,'',href(product));openCheckoutModal(product,document.querySelector('#detailBody [data-checkout-product]'));}}}
 }

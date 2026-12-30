@@ -35,3 +35,6 @@
 #productCompare[aria-busy=true] #compareBody::before,#productCompare[aria-busy=true] #compareBody::after{content:"";background:#f0f6ff;min-height:12rem;border-radius:.9rem}
 #productCompare[aria-busy=true] details{visibility:hidden}
 @media(max-width:640px){#catChips{min-height:2.5rem}#productCompare[aria-busy=true] #compareBody::before,#productCompare[aria-busy=true] #compareBody::after{min-height:14rem}}
+#productCompare [hidden]{display:none}
+#pairPick select{display:block;width:100%;min-height:44px;background:white;color:#173154;border:1px solid #64748b;border-radius:.6rem;font-size:1rem}
+#pairPick label{min-width:0;font-weight:700}

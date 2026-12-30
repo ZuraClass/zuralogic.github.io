@@ -173,6 +173,7 @@
   function normalize(d) {
     const ps = (d && Array.isArray(d.products) ? d.products : []).map(p => ({
       id: String(p.id), slug: String(p.slug || p.id), title: String(p.title || ''), category: String(p.category || ''),
+      comparison: p.comparison && typeof p.comparison==='object' ? p.comparison : undefined,
       en: p.en && typeof p.en==='object' ? p.en : null,
       tags: Array.isArray(p.tags) ? p.tags.map(String) : [], description: String(p.description || ''), checkoutUrl: String(p.checkoutUrl || ''),
       lemonCheckoutUrl: String(p.lemonCheckoutUrl || ''), shareImage: p.shareImage || null,

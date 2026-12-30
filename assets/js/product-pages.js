@@ -25,57 +25,47 @@
  const questions=[
   'Cocok untuk|Best for','Periksa dulu|Check first','Isi paket|Included','Biaya lain|Other costs','Cara mulai|Setup','Bantuan|Support'
  ]
- const decisions=new Map([
-  ['pmw9b1or1zyo',[
-   'Penjualan, struk dan selisih kas saat tutup shift. Untuk stok otomatis, lihat ZURA SM.|Sales, receipts and shift cash differences. For automatic stock updates, see ZURA SM.',
-   'Konfirmasi jumlah kasir bersamaan, cabang dan kecocokan printer atau pemindai.|Confirm simultaneous cashiers, store count and printer or scanner compatibility.',
-   'Template AppSheet, Google Sheets, panduan dan video pengembangan fitur. Tanpa perangkat.|AppSheet template, Google Sheets, setup guide and feature tutorials. No hardware.',
-   'Sekali beli. Lisensi AppSheet bisa berbayar sesuai pengguna dan cara penggunaan. Fitur tambahan dibahas terpisah.|One-time purchase. AppSheet fees may apply by user count and deployment. Extra features are separate.',
-   'Dengan akun Google dan akses AppSheet, salin template, siapkan Sheets lalu isi produk.|Use a Google account with AppSheet access, copy the template, configure Sheets and enter products.',
-   'Bantuan kendala pengaturan awal sesuai cakupan produk.|Initial setup troubleshooting within product support scope.'
-  ]],
-  ['pmwatjv35rtz',[
-   'Penjualan yang mengurangi stok otomatis, penerimaan barang dan hitung fisik. Ada peran admin dan kasir.|Sales that reduce stock automatically, goods receipts and physical counts. Admin and cashier roles.',
-   'Satu kasir aktif secara standar. Kasir bersamaan perlu konfigurasi tambahan. Konfirmasi penggunaan di beberapa cabang dan kecocokan printer.|One active cashier by default. Concurrent tills need extra configuration. Check branch requirements and printer compatibility.',
-   'Template Apps Script, basis data Google Sheets, panduan instalasi dan bantuan dalam aplikasi. Tanpa perangkat.|Apps Script template, Google Sheets database, installation guide and in-app help. No hardware.',
-   'Sekali beli. Kuota Google berlaku. Biaya penyedia bisa berlaku. Perubahan fitur terpisah. Hak jual ulang tidak otomatis diberikan.|One-time purchase. Google quotas and possible provider fees apply. Changes are separate. No automatic resale rights.',
-   'Perlu internet dan izin Google. Salin Sheets, jalankan pengaturan basis data, beri izin dan terbitkan aplikasi web.|Internet and Google permissions required. Copy Sheets, run database setup, authorize and deploy the web app.',
-   'Gunakan FAQ aplikasi. Instalasi oleh tim bersifat opsional dan berbayar.|Use the in-app FAQ. Team installation is optional and paid.'
-  ]]
- ])
  // Non-security change detector for reviewed catalog copy, before localization.
  // Never renew a stamp until the six answers and both summaries are reviewed.
  function copyStamp(p){
   const fields=['title','category','description','features','includes','terms']
-  const text=JSON.stringify([p.slug,p.tags,...[p,p.en].flatMap(r=>fields.map(k=>r?.[k]||''))])
+  const text=JSON.stringify([p.id,p.comparison?.name,p.comparison?.id,p.comparison?.en,p.comparison?.guide,p.slug,p.tags,...[p,p.en].flatMap(r=>fields.map(k=>r?.[k]||''))])
   let sum=2166136261
   for(let i=0;i<text.length;i++)sum=Math.imul(sum^text.charCodeAt(i),16777619)
   return text.length+'-'+(sum>>>0)
  }
- const reviewed=new Map([
-  ['pmw9b1or1zyo',{stamp:'10909-321589854',name:'POS Lite',
-   focus:'Penjualan dan tutup kas. Untuk stok otomatis, lihat SM.|Sales and cash closing. For stock updates, see SM.',
-   caveat:'Salin template ke akun Google. Lisensi AppSheet bisa berbayar. Cek jumlah kasir dan printer. Perangkat terpisah.|Copy to your Google account. AppSheet fees may apply. Check cashier count and printer fit. Hardware separate.'}],
-  ['pmwatjv35rtz',{stamp:'10588-4171952074',name:'ZURA SM',
-   focus:'Penjualan dan stok otomatis. Satu kasir aktif.|Sales and automatic stock updates. One active cashier.',
-   caveat:'Perlu internet dan izin Google. Kasir bersamaan perlu pengaturan tambahan. Instalasi tim berbayar. Biaya Google bisa berlaku. Perangkat terpisah.|Requires internet and Google permissions. Concurrent tills need extra setup. Team installation costs extra. Google fees may apply. Hardware separate.'}]
- ])
+ const comparisonFields=['shortFit','caveat','fit','check','included','costs','setup','support']
+ function completeGuide(data){
+  return comparisonFields.every(k=>typeof data?.[k]==='string'&&data[k].trim())
+ }
  function decision(p,lang){
   const en=lang==='en',t=value=>esc(value.split('|')[+en])
   const prefix=en?'/en':''
-  const item=reviewed.get(p.id)
+  const local=root.ZLLocale.localProduct(p,lang)
+  const name=esc(local.title)
+  const item=p.comparison?.[lang]
   const help='<a href="'+prefix+'/gethelp/#support">'+t('Sudah beli? Minta bantuan|Already bought it? Get help')+'</a>'
-  if(!item||item.stamp!==copyStamp(p)){
+  if(!completeGuide(item)||p.comparison.stamp!==copyStamp(p)||(en&&!root.ZLLocale.complete(p))){
    const prompt=t('Baca rincian terbaru dan konfirmasi syarat dengan tim sebelum membeli.|Read the current details and confirm the terms with the team before buying.')
-   return {intro:'<p class="pd-intro">'+esc(clean(root.ZLLocale.localProduct(p,lang).description).slice(0,135))+'… '+prompt+'</p>',details:'<div class="buyer-guide">'+help+'</div>',focus:prompt}
+   const unknown=t('Belum dicantumkan. Tanyakan kepada tim.|Not specified. Ask the team.')
+   const fact=(label,value)=>{
+    const text=clean(value)
+    return text&&text.length<=135?label+' '+esc(text):''
+   }
+   const description=fact(t('Deskripsi:|Description:'),local.description)
+   const category=fact(t('Kategori:|Category:'),local.category)
+   const focus=description||category||unknown
+   const facts=[description||category,fact(t('Ketentuan:|Terms:'),local.terms),fact(t('Isi paket:|Included:'),local.includes)]
+   const comparisonRows=questions.map((q,i)=>[t(q),facts[i]||unknown])
+   return {name,comparisonRows,intro:'<p class="pd-intro">'+focus+' '+prompt+'</p>',details:'<div class="buyer-guide">'+help+'</div>',focus:focus+' '+prompt}
   }
-  const focus=t(item.focus)
-  const rows=decisions.get(p.id).map((value,i)=>[t(questions[i]),t(value)])
-  const intro='<p class="pd-intro"><strong>'+focus+'</strong> '+t(item.caveat)+'</p>'
+  const focus=esc(item.shortFit)
+  const rows=questions.map((q,i)=>[t(q),esc(item[comparisonFields[i+2]])])
+  const intro='<p class="pd-intro"><strong>'+focus+'</strong> '+esc(item.caveat)+'</p>'
   const details='<div class="buyer-guide"><details><summary>'+t('Sebelum membeli · isi, biaya dan bantuan|Before buying · package, costs and support')+'</summary><dl>'+
    rows.map(([q,v])=>'<div><dt>'+q+'</dt><dd>'+v+'</dd></div>').join('')+
    '</dl></details><div><a href="'+prefix+'/gethelp/#answer-setup">'+t('Panduan awal|Setup checks')+'</a>'+help+'</div></div>'
-  return {intro,details,focus,rows,name:item.name}
+  return {intro,details,focus,rows,name:esc(p.comparison.name||local.title),guide:p.comparison.guide}
  }
  function buildRaw(p,all,shell,guide){
   if(!published(p))throw Error('Invalid published product');const url=origin+href(p),title=p.title+' | Zuralogic',desc=clean(p.description||p.title).slice(0,155),imgs=[p.cover,...(p.images||[])].map(asset).filter(Boolean),images=[...new Set(imgs)],social=asset(p.shareImage)||images[0]||'/assets/og-image.png';
@@ -106,5 +96,5 @@
  }
  function manifest(list){if(list.some(p=>p&&p.published!==false&&!published(p)))throw Error('Published products require a valid unique slug, title and ID');const base=list.filter(published);if(new Set(base.map(x=>x.slug)).size!==base.length)throw Error('Duplicate product slug');const pages=base.flatMap(p=>[{id:String(p.id),slug:p.slug,lang:'id',path:path(p),url:origin+href(p)},...(root.ZLLocale.complete(p)?[{id:String(p.id),slug:p.slug,lang:'en',path:'en/'+path(p),url:origin+'/en'+href(p)}]:[])]);if(new Set(pages.map(x=>x.path)).size!==pages.length)throw Error('Duplicate product slug');return {pages};}
  function sitemap(xml,previous,next){if(!xml.includes('</urlset>'))throw Error('Invalid sitemap');const old=new Set((previous.pages||[]).map(x=>x.url));const retained=new Set(next.pages.map(x=>x.url));const cleaned=xml.replace(/\s*<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g,(block,url)=>old.has(url)&&!retained.has(url)?'':block);const current=new Set([...cleaned.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]));return cleaned.replace('</urlset>',next.pages.filter(x=>!current.has(x.url)).map(x=>'  <url><loc>'+x.url+'</loc></url>\n').join('')+'</urlset>');}
- root.ZLProductPages={decision,copyStamp,build,manifest,sitemap,shellFrom,published,path,href,price};
+ root.ZLProductPages={comparisonFields,completeGuide,decision,copyStamp,build,manifest,sitemap,shellFrom,published,path,href,price};
 })(typeof window!=='undefined'?window:this);

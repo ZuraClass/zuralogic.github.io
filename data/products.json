@@ -42,6 +42,31 @@
         "features": "Sales transactions and product catalog\n- Visual catalog with images, names, categories and prices.\n- Product search, quantity controls and shopping cart with item details.\n- Automatic subtotal calculation.\n\nProduct data management\n- Add, edit or remove products and prices.\n- Group products by category; upload and download product data.\n\nCheckout and payments\n- Transaction total, cash and transfer/debit payment records.\n- Amount received, automatic cash change and payment reference.\n- Checkout and completion controls.\n\nReceipts\n- Receipt ID, date, time and cashier name.\n- Items, prices, quantities, total, payment and change.\n- Payment method and printable receipts using compatible devices.\n\nCash management\n- Cashier login and shift records.\n- Initial cash, additional cash and cash drops.\n- Cash transaction amounts and activity history.\n\nClosing reports\n- Report and shift IDs, cashier name, clock-in and clock-out.\n- Initial cash, cash drops and total cash sales.\n- Cash discrepancy calculation, validity status and closing report receipt.\n\nOrganize sales and cash reconciliation in one app.",
         "includes": "ZURA POS Lite app template\n- Google AppSheet POS with transactions, products, payment records, cash management and closing reports.\n\nGoogle Sheets database\n- Supporting database to use in your own Google account and adapt to your business.\n\nSetup guide\n- Instructions for copying the AppSheet template and preparing the database.\n\nFeature upgrade video tutorials\n- Learn to develop and improve the app.\n\nTechnical setup assistance\n- Help with initial configuration issues within the product support scope.\n\nOne-time purchase\n- One payment for the template package; no monthly template subscription charged by Zuralogic.\n- Google AppSheet licensing fees, if required, are not included.",
         "terms": "Usage requirements\n\nPlatform\n- Google AppSheet with Google Sheets as the supporting database.\n\nAccount\n- A Google account and appropriate AppSheet access are required to copy, manage and use the app.\n\nAppSheet licensing\n- Any fees depend on Google's plans, deployment rules and number of users.\n- Paid AppSheet subscriptions are not included in the template price.\n\nDevices\n- Thermal printers, barcode scanners and other accessories depend on device compatibility and app configuration. Buyers should confirm compatibility.\n\nPurchase terms\n\nDigital product\n- An app template and supporting materials, not physical POS hardware.\n\nPayment\n- One-time purchase of the listed template package; no monthly Zuralogic template subscription.\n\nCustomization\n- Buyers can adapt the app and database. Additional development outside the package is not included automatically.\n\nTechnical assistance\n- Setup assistance within the product support scope; additional customization or development can be discussed separately.\n\nRefunds\n- Refund requests are subject to purchase terms and applicable law.\n\nContact Zuralogic for access or setup issues."
+      },
+      "comparison": {
+        "name": "POS Lite",
+        "guide": "pos-stock",
+        "id": {
+          "shortFit": "Penjualan dan tutup kas. Untuk stok otomatis, lihat SM.",
+          "caveat": "Salin template ke akun Google. Lisensi AppSheet bisa berbayar. Cek jumlah kasir dan printer. Perangkat terpisah.",
+          "fit": "Penjualan, struk dan selisih kas saat tutup shift. Untuk stok otomatis, lihat ZURA SM.",
+          "check": "Konfirmasi jumlah kasir bersamaan, cabang dan kecocokan printer atau pemindai.",
+          "included": "Template AppSheet, Google Sheets, panduan dan video pengembangan fitur. Tanpa perangkat.",
+          "costs": "Sekali beli. Lisensi AppSheet bisa berbayar sesuai pengguna dan cara penggunaan. Fitur tambahan dibahas terpisah.",
+          "setup": "Dengan akun Google dan akses AppSheet, salin template, siapkan Sheets lalu isi produk.",
+          "support": "Bantuan kendala pengaturan awal sesuai cakupan produk."
+        },
+        "en": {
+          "shortFit": "Sales and cash closing. For stock updates, see SM.",
+          "caveat": "Copy to your Google account. AppSheet fees may apply. Check cashier count and printer fit. Hardware separate.",
+          "fit": "Sales, receipts and shift cash differences. For automatic stock updates, see ZURA SM.",
+          "check": "Confirm simultaneous cashiers, store count and printer or scanner compatibility.",
+          "included": "AppSheet template, Google Sheets, setup guide and feature tutorials. No hardware.",
+          "costs": "One-time purchase. AppSheet fees may apply by user count and deployment. Extra features are separate.",
+          "setup": "Use a Google account with AppSheet access, copy the template, configure Sheets and enter products.",
+          "support": "Initial setup troubleshooting within product support scope."
+        },
+        "stamp": "12476-2143354862"
       }
     },
     {
@@ -81,6 +106,31 @@
         "features": "Sales dashboard\n- Total sales, transaction count and items sold.\n- Daily sales chart and date range filters.\n\nPoint of sale\n- Product catalog and automatic inventory deductions for stock items.\n- Out-of-stock products listed at the end of the catalog with an out-of-stock label.\n- Total and change calculation; cash, transfer and debit/credit payment records.\n- Receipt creation and printing.\n\nProduct master data\n- Manage product records, stock and non-stock items.\n- Configure items for retail and prepared products without direct inventory tracking.\n\nUser settings\n- User account management with separate Admin and Cashier roles and permissions.\n\nStore and receipt settings\n- Store name, address, contact and additional information.\n- Configurable receipt header and footer.\n\nTransaction history\n- Record and review previous POS transactions.\n\nIncoming goods\n- Record stock receipts and update inventory.\n\nStocktaking\n- Compare physical stock against system records and adjust inventory.\n\nFAQ and help\n- Usage guidance and common troubleshooting.\n\nAll standard features are included in the ZURA SM template.",
         "includes": "ZURA SM template\n- Google Apps Script POS and store management app with the listed standard features.\n\nGoogle Sheets database\n- Database structure created through automatic setup after copying the template to the buyer's Google account.\n\nInstallation guide\n- Instructions for copying the template, setting up the database, authorizing and deploying the web app.\n\nIn-app guidance\n- FAQ and help menus covering features and common issues.\n\nGetting started\n- Open the template link received after purchase.\n- Copy the spreadsheet to your own Google account.\n- Follow the installation menu.\n- Run database setup.\n- Deploy the web app and authorize Google access.\n- Open the app and complete initial configuration.\n\nOne-time payment for template access. Installation by Zuralogic, custom features and additional development are not included in the standard package.",
         "terms": "Usage requirements\n- Platform: Google Apps Script and Google Sheets.\n- Account: a Google account with permissions to use Apps Script and deploy web apps.\n- Cashiers: standard configuration is intended for one active cashier; multi-cashier use requires additional configuration.\n- Internet: required to access the app and related Google services.\n- Platform limits: subject to Google's quotas, limits and policies.\n- Printing: requires a compatible printer and device configuration.\n\nProduct terms\n\nDigital product\n- Includes template access and listed supporting materials, not POS hardware.\n\nLicense\n- For buyer use under Zuralogic's license terms. Purchase does not automatically grant resale or redistribution rights.\n\nAdditional development\n- Custom features, integrations and workflow changes outside the standard package are separate services.\n\nSetup\n- Buyers may install the template independently. Paid optional installation assistance is available from Zuralogic.\n\nPlatform fees\n- No monthly template subscription from Zuralogic. Google or third-party fees, if applicable, follow their respective providers' terms.\n\nRefunds\n- Refund requests are handled according to purchase terms and applicable consumer protection rules.\n\nSupport\n- Contact Zuralogic for product questions, access issues or additional development:\n- WhatsApp: https://wa.me/6282177755114"
+      },
+      "comparison": {
+        "name": "ZURA SM",
+        "guide": "pos-stock",
+        "id": {
+          "shortFit": "Penjualan dan stok otomatis. Satu kasir aktif.",
+          "caveat": "Perlu internet dan izin Google. Kasir bersamaan perlu pengaturan tambahan. Instalasi tim berbayar. Biaya Google bisa berlaku. Perangkat terpisah.",
+          "fit": "Penjualan yang mengurangi stok otomatis, penerimaan barang dan hitung fisik. Ada peran admin dan kasir.",
+          "check": "Satu kasir aktif secara standar. Kasir bersamaan perlu konfigurasi tambahan. Konfirmasi penggunaan di beberapa cabang dan kecocokan printer.",
+          "included": "Template Apps Script, basis data Google Sheets, panduan instalasi dan bantuan dalam aplikasi. Tanpa perangkat.",
+          "costs": "Sekali beli. Kuota Google berlaku. Biaya penyedia bisa berlaku. Perubahan fitur terpisah. Hak jual ulang tidak otomatis diberikan.",
+          "setup": "Perlu internet dan izin Google. Salin Sheets, jalankan pengaturan basis data, beri izin dan terbitkan aplikasi web.",
+          "support": "Gunakan FAQ aplikasi. Instalasi oleh tim bersifat opsional dan berbayar."
+        },
+        "en": {
+          "shortFit": "Sales and automatic stock updates. One active cashier.",
+          "caveat": "Requires internet and Google permissions. Concurrent tills need extra setup. Team installation costs extra. Google fees may apply. Hardware separate.",
+          "fit": "Sales that reduce stock automatically, goods receipts and physical counts. Admin and cashier roles.",
+          "check": "One active cashier by default. Concurrent tills need extra configuration. Check branch requirements and printer compatibility.",
+          "included": "Apps Script template, Google Sheets database, installation guide and in-app help. No hardware.",
+          "costs": "One-time purchase. Google quotas and possible provider fees apply. Changes are separate. No automatic resale rights.",
+          "setup": "Internet and Google permissions required. Copy Sheets, run database setup, authorize and deploy the web app.",
+          "support": "Use the in-app FAQ. Team installation is optional and paid."
+        },
+        "stamp": "12485-1908240033"
       }
     }
   ],
