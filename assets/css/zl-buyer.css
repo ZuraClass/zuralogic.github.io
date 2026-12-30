@@ -1,0 +1,14 @@
+.buyer-guide{font-size:.92rem;line-height:1.5;text-align:left;overflow-wrap:anywhere;color:#233753;margin:1rem 0}
+.buyer-guide dl,.buyer-guide dd{margin:0}
+.buyer-guide dl>div{border-top:1px solid #ccd9ea;padding:.55rem 0}
+.buyer-guide dt{font-weight:750;color:#174aa2}
+.buyer-guide>div{display:flex;gap:.35rem 1rem;flex-wrap:wrap;margin-top:.4rem}
+.buyer-guide a{color:#124699;font-weight:700;text-decoration:underline;text-underline-offset:.2em;padding:.25rem 0}
+.pd-summary .buyer-guide{color:#ecf3ff}
+.pd-summary .buyer-guide :is(dt,a){color:#a8f1ff}
+.pd-summary .buyer-guide dl>div{border-color:#ffffff42}
+.buyer-guide a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(min-width:640px){.buyer-guide dl>div{display:grid;grid-template-columns:7rem 1fr;gap:.55rem}}
+#productCompare .zl-price-region,#productCompare .zl-price-old{color:#475569;font-size:.75rem}
+#productCompare .zl-price-col--usd .zl-price-region{color:#174aa2}
+#productCompare>dl dd{margin:0 0 .55rem}
