@@ -96,5 +96,18 @@
  }
  function manifest(list){if(list.some(p=>p&&p.published!==false&&!published(p)))throw Error('Published products require a valid unique slug, title and ID');const base=list.filter(published);if(new Set(base.map(x=>x.slug)).size!==base.length)throw Error('Duplicate product slug');const pages=base.flatMap(p=>[{id:String(p.id),slug:p.slug,lang:'id',path:path(p),url:origin+href(p)},...(root.ZLLocale.complete(p)?[{id:String(p.id),slug:p.slug,lang:'en',path:'en/'+path(p),url:origin+'/en'+href(p)}]:[])]);if(new Set(pages.map(x=>x.path)).size!==pages.length)throw Error('Duplicate product slug');return {pages};}
  function sitemap(xml,previous,next){if(!xml.includes('</urlset>'))throw Error('Invalid sitemap');const old=new Set((previous.pages||[]).map(x=>x.url));const retained=new Set(next.pages.map(x=>x.url));const cleaned=xml.replace(/\s*<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g,(block,url)=>old.has(url)&&!retained.has(url)?'':block);const current=new Set([...cleaned.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]));return cleaned.replace('</urlset>',next.pages.filter(x=>!current.has(x.url)).map(x=>'  <url><loc>'+x.url+'</loc></url>\n').join('')+'</urlset>');}
- root.ZLProductPages={comparisonFields,completeGuide,decision,copyStamp,build,manifest,sitemap,shellFrom,published,path,href,price};
+ // Shared by the locale build and the editor's existing atomic publication.
+ function catalogIndex(html,list,lang){
+  const slot=/<!--catalog-links-->[\s\S]*?<!--end-catalog-links-->/g;
+  if(html.match(slot)?.length!==1)throw Error('Catalog link slot missing or duplicated');
+  const links=list.filter(published).map(p=>{
+   const translated=lang==='en'&&root.ZLLocale.complete(p);
+   const title=root.ZLLocale.localProduct(p,lang).title;
+   const note=lang==='en'&&!translated?' <small>(Indonesian)</small>':'';
+   return '<a href="'+(translated?'/en':'')+href(p)+'"><span lang="'+(translated?'en':'id')+'">'+esc(title)+'</span>'+note+'</a>';
+  });
+  const content=links.join('')||(lang==='en'?'No published products yet.':'Belum ada produk yang diterbitkan.');
+  return html.replace(slot,()=>'<!--catalog-links--><div class="catalog-links">'+content+'</div><!--end-catalog-links-->');
+ }
+ root.ZLProductPages={catalogIndex,comparisonFields,completeGuide,decision,copyStamp,build,manifest,sitemap,shellFrom,published,path,href,price};
 })(typeof window!=='undefined'?window:this);
