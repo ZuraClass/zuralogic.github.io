@@ -17,7 +17,14 @@ try {
     const destinations = [];
     await page.route(/^https:/, async route => {
       const u = new URL(route.request().url());
+      if (u.hostname.endsWith('.supabase.co') && ['/auth/v1/token','/rest/v1/rpc/review_queue'].includes(u.pathname)) {
+        if(u.pathname.endsWith('token'))return route.fulfill({json:{access_token:'mock-moderator',expires_in:300}});
+        assert.equal(route.request().headers().authorization,'Bearer mock-moderator');
+        assert.equal(route.request().postDataJSON().stars,0);
+        return route.fulfill({json:{items:[],pending:0}});
+      }
       if (u.hostname === 'api.github.com') {
+        assert.equal(route.request().headers().authorization,'Bearer offline-fixture');
         // Exercise both editors against an offline, immutable repository fixture.
         assert.equal(route.request().method(), 'GET');
         const file = u.pathname.split('/contents/')[1];
@@ -133,7 +140,11 @@ try {
       }
     }
     console.log(width,'catalog retry, filter, galleries, intercepted Mayar and Gumroad navigation');
-    await go('/catalog/');
+    await go('/admin/');
+    await el('#moderator [type=email]').fill('fixture@example.invalid');
+    await el('#moderator [type=password]').fill('fixture');
+    await click('#moderator button');
+    await click('#protected a[href="/catalog/"]');
     for (const [key,value] of Object.entries({cOwner:'ZuraClass',cRepo:'zuralogic.github.io',cBranch:'test',cToken:'offline-fixture'})) await el('#'+key).fill(value);
     await click('#connectForm button[type=submit]');
     await click('[data-act=edit]');

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Pusat Admin | Zuralogic</title>
+  <link rel="icon" href="/contents/favicon.png">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script type="module" src="/assets/js/reviews/hub.js"></script>
+  <style>
+    [hidden]{display:none!important}
+    #moderator{max-width:465px;margin:5vh auto 0;background:white;box-shadow:0 16px 48px #183b7112;border:1px solid #d9e4f4;border-radius:24px;padding:clamp(20px,4vw,36px)}
+    #moderator h1{font-size:clamp(1.45rem,4vw,1.8rem)}
+    #moderator p{color:#465776;font-size:.93rem;margin-top:10px}
+    #moderator label{display:block;margin-top:20px;font-weight:650;font-size:.92rem}
+    #moderator input,button{font:inherit;color:inherit;border-radius:11px;padding:12px;border:1px solid #8196b4}
+    #moderator input{display:block;margin-top:6px;width:100%;font-size:1rem;font-weight:400}
+    button{background:#1749bd;color:white;font-weight:650;cursor:pointer;border:none}
+    button:focus-visible,input:focus-visible{outline:3px solid #1643bf;outline-offset:3px}
+    #moderator button{width:100%;margin-top:24px}
+    button:disabled{opacity:.65;cursor:wait}
+    #gateMessage:not(:empty){max-width:465px;margin:20px auto;text-align:center;font-weight:600}
+    #out{float:right;background:white;color:#143e9e;position:relative;margin:20px 24px 0 10px;font-size:.875rem}
+    #out:focus-visible{outline-color:#fff}
+    @media(max-width:540px){#out{margin:16px 12px 0 6px;padding:10px}#protected .hero h1{font-size:1.5rem}}
+
+    *{box-sizing:border-box}
+    body{margin:0;color:#102344;background:radial-gradient(ellipse at 90% 15%,#d9f3ff,transparent 50%),linear-gradient(140deg,#f1f5ff,#fafbff);min-height:100vh;font:1rem/1.55 Inter,sans-serif}
+    header,main{width:min(1112px,92%);margin:auto}
+    header,.heading,.card,.portal,.label{display:flex;align-items:center}
+    header{justify-content:space-between;padding:22px 0}
+    img{display:block;width:clamp(120px,20vw,156px);height:auto}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid #194bd1;outline-offset:4px}
+    header a{font-size:.875rem;font-weight:650;padding:10px 0;color:#1948ac}
+    main{padding-bottom:40px}
+    .hero{position:relative;isolation:isolate;overflow:hidden;padding:32px 38px;border-radius:24px;background:radial-gradient(ellipse at 94% 0%,#227caa,transparent 45%),linear-gradient(116deg,#0d1a37 12%,#213883 75%,#4f45ae);color:white}
+    .hero svg{position:absolute;right:0;top:0;height:100%;z-index:-1}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.3}
+    h1{font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-.04em}
+    .hero p{margin-top:9px;color:#e6efff;max-width:52ch}
+    h2{font-size:1.16rem;margin:30px 0 14px;letter-spacing:-.025em}
+    .work section{display:flex;flex-direction:column}
+    .work section>*:last-child{flex:1}
+    .work{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+    .pair,.portals{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card,.portal{border-radius:19px;background:rgba(255,255,255,.94);border:1px solid #d9e4f4;box-shadow:0 6px 20px #19356808;transition:border-color .15s,box-shadow .15s}
+    .card{padding:22px;flex-direction:column;align-items:stretch;gap:14px}
+    .card:hover,.portal:hover{border-color:#719bed;box-shadow:0 8px 22px #24447f17}
+    .card:hover h3,.portal:hover h3{color:#154aba}
+    .heading{justify-content:space-between}
+    .heading span{font-size:1.45rem;color:#345da7}
+    .icon{width:46px;height:46px;padding:11px;border-radius:14px;background:#e8f0ff;color:#1b54c4;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+    .violet{color:#6542b8;background:#f1ebff}
+    .teal{color:#046e69;background:#dcf8f3}
+    h3{font-size:1.12rem;letter-spacing:-.02em}
+    a p,section>p{font-size:.925rem;color:#465776;margin-top:6px}
+    .label{color:#405576;font-size:.82rem;font-weight:600;margin-top:auto}
+    .monitor h2{margin-bottom:5px}
+    .portals{margin-top:15px;gap:12px}
+    .portal{padding:17px 20px;gap:14px;border-radius:15px}
+    .portal h3{font-size:1rem}
+    .portal p{font-size:.88rem;margin-top:3px}
+    .portal span{color:#345da7;font-size:1.2rem;margin-left:auto;transform:rotate(-45deg)}
+    .portal svg{width:24px;height:24px;flex:none;fill:none;stroke:#365a98;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:850px){
+      .hero svg{opacity:.3}
+      .work,.pair,.portals{grid-template-columns:1fr;gap:10px}
+      .card{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:17px}
+      .heading{grid-row:1/3;align-self:start}
+      .heading span{display:none}
+      h2{margin:24px 0 12px}
+    }
+    @media(max-width:540px){
+      header{padding:12px 0}
+      .hero{padding:22px 19px;border-radius:18px}
+      .hero svg{right:-55%;opacity:.18}
+      .hero p{font-size:.925rem}
+      .card,.portal{padding:14px;gap:6px 11px}
+      .icon{width:37px;height:37px;padding:8px;border-radius:11px}
+      .card h3{font-size:1rem}
+      a p{font-size:.875rem}
+      .portal svg{width:20px}
+      .portal h3{font-size:.95rem}
+    }
+    @media(prefers-reduced-motion:reduce){a.card,a.portal{transition:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/contents/imgheader.png" alt="Zuralogic" width="1330" height="264">
+    <a href="/">Lihat situs <span aria-hidden="true">→</span></a>
+  </header>
+  <main>
+    <noscript>Aktifkan JavaScript untuk masuk ke Pusat Admin.</noscript>
+    <div id="gateMessage" role="status"></div>
+    <form id="moderator" method="post" hidden>
+      <h1>Masuk ke Pusat Admin</h1>
+      <p>Gunakan akun moderator ulasan. Akun pelanggan terpisah.</p>
+      <label>Email moderator<input type="email" autocomplete="username" required></label>
+      <label>Kata sandi<input type="password" autocomplete="current-password" required></label>
+      <button disabled>Masuk</button>
+      <a href="/admin/recovery/" style="display:inline-block;margin-top:16px;color:#1749bd;text-decoration:underline;font-weight:600">Lupa kata sandi?</a>
+      <p>Sesi berlaku hingga satu jam di tab ini. Katalog dan Panduan Bisnis tetap memerlukan izin GitHub terpisah. Gunakan profil browser pribadi.</p>
+    </form>
+    <div id="protected" hidden>
+    <div class="hero">
+      <button id="out">Keluar</button>
+      <svg aria-hidden="true" viewBox="0 0 465 186" fill="none">
+        <g stroke="#bfeaff" stroke-opacity=".35" transform="rotate(-22 283 96)">
+          <ellipse cx="283" cy="96" rx="221" ry="84"/>
+          <ellipse cx="283" cy="96" rx="193" ry="67"/>
+          <ellipse cx="283" cy="96" rx="163" ry="51"/>
+          <circle cx="174" cy="41" r="5" fill="#b5efff"/>
+          <circle cx="413" cy="127" r="4" fill="#d8eaff"/>
+        </g>
+        <g stroke="#c3edff" stroke-width="2" stroke-linejoin="round">
+          <path d="m209 112 69-34 69 34-69 35z" fill="#87a3ff" fill-opacity=".3"/>
+          <path d="m209 91 69-34 69 34-69 35z" fill="#a9beff" fill-opacity=".5"/>
+          <path d="m209 70 69-34 69 34-69 35z" fill="#adf2ff" fill-opacity=".8"/>
+        </g>
+      </svg>
+      <h1>Pusat Admin</h1>
+      <p>Pilih tugas Anda. Katalog dan Panduan Bisnis mungkin meminta koneksi GitHub secara terpisah.</p>
+    </div>
+    <!-- Tool directory: maintain each destination and its access hint here only. -->
+    <div class="work">
+      <section>
+        <h2>Konten dan Produk</h2>
+        <div class="pair">
+          <a class="card" href="/catalog/">
+            <div class="heading"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5v4"/></svg><span aria-hidden="true">→</span></div>
+            <div><h3>Kelola katalog</h3><p>Tambah produk, ubah harga, dan atur produk yang tampil di situs.</p></div>
+            <div class="label">Akses GitHub</div>
+          </a>
+          <a class="card" href="/insights-admin/">
+            <div class="heading"><svg class="icon violet" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8M17 3l4 4M9 11 18 2a2 2 0 0 1 4 4l-9 9-5 1z"/></svg><span aria-hidden="true">→</span></div>
+            <div><h3>Kelola Panduan Bisnis</h3><p>Tulis, pratinjau, dan terbitkan artikel dalam bahasa Indonesia dan Inggris.</p></div>
+            <div class="label">Akses GitHub</div>
+          </a>
+        </div>
+      </section>
+      <section>
+        <h2>Ulasan</h2>
+        <a class="card" href="/review-admin/">
+          <div class="heading"><svg class="icon teal" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2zM8 10l3 3 5-6"/></svg><span aria-hidden="true">→</span></div>
+          <div><h3>Moderasi ulasan</h3><p>Periksa ulasan masuk dan tentukan mana yang akan ditampilkan.</p></div>
+          <div class="label">Akun moderator</div>
+        </a>
+      </section>
+    </div>
+    <section class="monitor">
+      <h2>Monitoring &amp; Operasional</h2>
+      <p>Tautan eksternal dibuka di tab baru. Gunakan akun yang memiliki akses.</p>
+      <div class="portals">
+        <a class="portal" href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 11l3-3 2 2 3-3"/></svg>
+          <div><h3>Google Search Console</h3><p>Periksa indeks halaman dan kueri pencarian.</p></div><span aria-hidden="true">→</span>
+        </a>
+        <a class="portal" href="https://github.com/ZuraClass/zuralogic.github.io/actions" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v5a4 4 0 0 0 4 4h5M13 6l2 2 5-5"/></svg>
+          <div><h3>GitHub Actions</h3><p>Cek penerbitan situs dan pembaruan data YouTube.</p></div><span aria-hidden="true">→</span>
+        </a>
+        <a class="portal" href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-4M12 16V7M18 16V3"/></svg>
+          <div><h3>Google Analytics</h3><p>Masuk dan pilih properti. Integrasi situs belum terverifikasi.</p></div><span aria-hidden="true">→</span>
+        </a>
+        <a class="portal" href="https://tagmanager.google.com/" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12z"/><circle cx="8" cy="8" r="1"/></svg>
+          <div><h3>Google Tag Manager</h3><p>Periksa tag dan kondisi yang memicunya.</p></div><span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

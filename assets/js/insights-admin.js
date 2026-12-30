@@ -1,5 +1,6 @@
 /* Editorial admin: no backend, no credential persistence, no force pushes. */
-(function(){
+import {protect,authorized,requireSession} from './reviews/session.js';
+protect(()=>{
 'use strict';
 const $=id=>document.getElementById(id),I=window.ZLInsights,L=window.ZLLocale,G=window.ZLProductPages;
 const repo='ZuraClass/zuralogic.github.io',api='https://api.github.com/repos/'+repo;
@@ -10,7 +11,7 @@ function status(id,msg,error=false){const el=$(id);el.textContent=msg;el.classNa
 async function request(path,{method='GET',body,raw=false}={}){
  if(!token)throw Error('Hubungkan GitHub dahulu.');
  if(!path.startsWith('/'))throw Error('Invalid API path.');
- const res=await fetch(api+path,{method,cache:'no-store',headers:{Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+ const res=await fetch(api+path,{method,signal:requireSession(),cache:'no-store',headers:{Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
  if(!res.ok)throw Error('GitHub HTTP '+res.status+' — '+(res.status===401?'Token tidak valid.':res.status===403?'Periksa izin Contents dan pembatasan branch.':res.status===409||res.status===422?'Perubahan bersamaan atau branch dilindungi. Muat ulang sebelum mencoba.':'Periksa branch, izin dan file repository.'));
  return raw?res.text():res.json();
 }
@@ -130,5 +131,5 @@ $('importDraft').addEventListener('change',async()=>{
  }catch(e){draft=old.draft;editing=old.editing;upload=old.upload;dirty=old.dirty;$('slug').value=draft.slug;$('slug').readOnly=!!editing;renderFields();list();$('editingState').textContent=dirty?'Draft belum terbit':'Versi terbit';status('editorStatus',e.message,true);}finally{$('importDraft').value='';setBusy(false);}
 });
 $('publish').addEventListener('click',publish);
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
-})();
+window.addEventListener('beforeunload',e=>{if(authorized()&&dirty){e.preventDefault();e.returnValue='';}});
+});
