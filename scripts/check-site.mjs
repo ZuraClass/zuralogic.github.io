@@ -68,7 +68,7 @@ function auditSite(read,exists,selected){
    if(hash&&target.endsWith('.html')&&!load(target).ids.includes(hash))fail(path,'Missing destination anchor '+href);
   }
  }
- for(const p of ['auth/index.html','catalog/index.html','insights-admin/index.html','review-admin/index.html']){
+ for(const p of ['auth/index.html','catalog/index.html','insights-admin/index.html','review-admin/index.html','admin/recovery/index.html']){
   if(!exists(p)||!/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(read(p)))fail(p,'Admin/auth must remain noindex');
  }
  return {checked:targets.length,total:urls.length,errors};
