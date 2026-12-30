@@ -44,7 +44,7 @@ async function open(path,width=1440) {
       case 'token':return json({access_token:'fixture',expires_in:3600});
       case 'review_queue':return allowed && req.headers().authorization==='Bearer fixture'?
         json({pending:samples.filter(x=>x.moderation_status==='pending').length,
-          items:samples.filter(x=>(!body.stars||x.rating===body.stars)&&(!body.service||x.service_type===body.service))}):json({},403);
+          items:samples.filter(x=>(body.stars==null||x.rating===body.stars)&&(!body.service||x.service_type===body.service))}):json({},403);
       case 'review_moderate':{
         const row=samples.find(x=>x.id===body.entry_id);
         if(!allowed || (!row.publication_consent && body.action==='published')) return json(false);
@@ -131,9 +131,9 @@ try {
   }
   if(!safari){
     p=await open('/review-admin/');
-    const login=async()=>{await p.fill('[type=email]','fixture@example.invalid');await p.fill('[type=password]','fixture');await p.click('form button');};
-    await login();await p.waitForFunction(()=>document.querySelector('#notice').textContent.includes('gagal'));
-    assert(await p.isHidden('#queue'));allowed=true;await login();
+    const login=async()=>{await p.fill('[type=email]','fixture@example.invalid');await p.fill('[type=password]','fixture');await p.click('#moderator button');};
+    await login();await p.waitForFunction(()=>document.querySelector('#gateMessage')?.textContent.includes('gagal'));
+    assert(await p.isHidden('#protected'));allowed=true;await login();
     await p.locator('#items details').first().waitFor();
     assert.equal(await p.textContent('#pending'),'3');
     await p.locator('summary').first().click();await capture(p,'TEST-admin');
@@ -147,7 +147,7 @@ try {
       await p.waitForFunction(n=>document.querySelector('#pending').textContent===String(n),3-count);
       await story(count,true);
     }
-    await p.click('#out');assert(await p.isHidden('#queue'));await p.close();
+    await p.click('#out');await p.locator('#moderator').waitFor();assert(await p.isHidden('#protected'));await p.close();
     feed=samples.map(r=>({...r,publication_consent:true,moderation_status:'published'}));
     await story(3);await story(3,true,390);
     feed=[{...feed[0],review_text:'<script>throw Error()</script><img onerror=alert(1)>'}];

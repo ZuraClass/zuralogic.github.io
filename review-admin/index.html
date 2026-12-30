@@ -8,17 +8,13 @@
 <link rel="stylesheet" href="/assets/css/zl-tokens.css">
 <link rel="stylesheet" href="/assets/css/zl-reviews.css?v=a714aa33457b">
 <link rel="stylesheet" href="/assets/css/zl-review-admin.css">
-<script type="module" src="/assets/js/reviews/admin.js"></script>
+<script type="module" src="/assets/js/reviews/admin.js?v=2"></script>
 </head><body class="rv-admin">
-<header><a href="/"><img src="/contents/imgheader.png" alt="Zuralogic" width="150"></a><a href="/insights-admin/">Insights CMS ↗</a><button hidden id="out">Keluar</button></header>
+<noscript>Aktifkan JavaScript untuk masuk melalui <a href="/admin/">Pusat Admin</a>.</noscript>
+<div id="gateMessage" role="status"></div>
+<div id="protected" hidden><header><a href="/"><img src="/contents/imgheader.png" alt="Zuralogic" width="150"></a><a href="/admin/">← Kembali ke Pusat Admin</a><a href="/insights-admin/">Insights CMS ↗</a><button hidden id="out">Keluar</button></header>
 <main>
 <div class="rv-kicker">Zuralogic · Admin</div><h1>Moderasi ulasan</h1>
-<section id="login" class="rv-card">
-<form method="post">
-<label>Email moderator<input type="email" autocomplete="username" required></label>
-<label>Kata sandi<input type="password" autocomplete="current-password" required></label>
-<button disabled>Masuk</button>
-</form><p><a href="/admin/recovery/">Lupa kata sandi?</a></p></section>
 <p id="notice" role="status"></p>
 <section hidden id="queue">
 <div class="rv-card">
@@ -33,4 +29,4 @@
 <div id="items" class="rv-stack"></div>
 <nav><button id="prev">← Sebelumnya</button><button id="next">Berikutnya →</button></nav>
 </section>
-</main></body></html>
+</main></div></body></html>

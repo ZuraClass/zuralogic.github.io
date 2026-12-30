@@ -68,14 +68,15 @@ for(const width of [390,320,1440]){
     if(out) await page.screenshot({path:out+'/'+width+'-'+name+'.jpg',fullPage:true});
   }
   await p.goto(site+'/review-admin/');
+  await p.waitForSelector('#moderator');
   await shot(p,'login');
   if(width===390) for(mode of ['invalid','loginDenied','offline']){
-    await p.fill('#login input[type=email]','dummy@example.invalid');
-    await p.fill('#login input[type=password]','synthetic');
-    await p.click('#login button');
+    await p.fill('#moderator input[type=email]','dummy@example.invalid');
+    await p.fill('#moderator input[type=password]','synthetic');
+    await p.click('#moderator button');
     await p.getByText({invalid:/Masuk gagal/,loginDenied:/izin moderator gagal/,offline:/Koneksi atau/}[mode]).waitFor();
   }
-  await p.locator('#login a').focus();
+  await p.locator('#moderator a').focus();
   await p.keyboard.press('Enter');
   await p.waitForURL(callback);
   await shot(p,'request');
@@ -87,6 +88,7 @@ for(const width of [390,320,1440]){
     await p.getByText(expect).waitFor();
     return p.textContent('#notice');
   }
+  const cleanHub=async page=>assert(await page.evaluate(()=>!sessionStorage.length&&document.querySelector('#protected').hidden));
   const clean=async()=>{
     assert.equal(q.url(),callback);
     assert(await q.evaluate(()=>!localStorage.length&&!sessionStorage.length&&!document.cookie&&!document.body.innerText.includes('777')));
@@ -128,7 +130,8 @@ for(const width of [390,320,1440]){
     await ask();await q.goto(link);await q.waitForSelector('#update');mode='denied';
     await save();await q.getByText(/tidak dapat dikonfirmasi/).waitFor();assert.equal(writes,2);
     await ask();await q.goto(link);await q.waitForSelector('#update');
-    await q.click('a');await q.waitForURL(site+'/review-admin/');await q.goBack();await q.waitForSelector('#request');await clean();
+    await q.evaluate(()=>sessionStorage.setItem('zl.moderator.v1',JSON.stringify({token:'synthetic',until:Date.now()+50000})));
+    await q.click('a');await q.waitForURL(site+'/admin/');await q.waitForSelector('#moderator');await cleanHub(q);await q.goBack();await q.waitForSelector('#request');await clean();
     console.log('PASS login invalid/403/network, unknown, throttle, redirect, expired/used/bad/missing/wrong verifier, expiry, revoked, back, no signup');
   }
   assert.deepEqual(errors,[]);

@@ -68,8 +68,25 @@ function auditSite(read,exists,selected){
    if(hash&&target.endsWith('.html')&&!load(target).ids.includes(hash))fail(path,'Missing destination anchor '+href);
   }
  }
- for(const p of ['auth/index.html','catalog/index.html','insights-admin/index.html','review-admin/index.html','admin/recovery/index.html']){
+ for(const p of ['admin/index.html','admin/recovery/index.html','auth/index.html','catalog/index.html','insights-admin/index.html','review-admin/index.html']){
   if(!exists(p)||!/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(read(p)))fail(p,'Admin/auth must remain noindex');
+ }
+ if(exists('admin/index.html')){
+  const hub=load('admin/index.html').body;
+  if(!/<meta name="robots" content="noindex, nofollow">/.test(hub)||/<iframe\b/i.test(hub)
+    ||!hub.includes('id="protected" hidden')||!hub.includes('id="moderator" method="post" hidden')
+    ||!hub.includes('src="/assets/js/reviews/hub.js"'))
+   fail('admin/index.html','Keep the moderator gate closed by default and excluded from indexing');
+  for(const tool of ['catalog','insights-admin','review-admin']){
+   const file=tool+'/index.html';
+   if(!hub.includes('href="/'+tool+'/"')||!exists(file)||!load(file).body.includes('href="/admin/"')||!load(file).body.includes('id="protected" hidden'))
+    fail(file,'Missing admin round trip');
+  }
+  for(const url of urls){
+   const path=fileFor(new URL(url).pathname);
+   if(path==='admin/index.html'||(exists(path)&&load(path).body.includes('href="/admin/"')))
+    fail(path,'Keep the admin directory out of public navigation and sitemap');
+  }
  }
  return {checked:targets.length,total:urls.length,errors};
 }
