@@ -173,6 +173,7 @@
   function normalize(d) {
     const ps = (d && Array.isArray(d.products) ? d.products : []).map(p => ({
       id: String(p.id), slug: String(p.slug || p.id), title: String(p.title || ''), category: String(p.category || ''),
+      comparison: p.comparison && typeof p.comparison==='object' ? p.comparison : undefined,
       en: p.en && typeof p.en==='object' ? p.en : null,
       tags: Array.isArray(p.tags) ? p.tags.map(String) : [], description: String(p.description || ''), checkoutUrl: String(p.checkoutUrl || ''),
       lemonCheckoutUrl: String(p.lemonCheckoutUrl || ''), shareImage: p.shareImage || null,
@@ -184,12 +185,12 @@
     }));
     return { products: ps, updatedAt: (d && d.updatedAt) || null };
   }
-  async function loadProducts(url) {
+  async function loadProducts(url,localize=true) {
     try {
       const r = await fetch(url || '/data/products.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error(r.status);
       const data=normalize(await r.json());
-      if(LANG==='en'&&window.ZLLocale&&document.documentElement.dataset.locale) data.products=data.products.map(p=>window.ZLLocale.localProduct(p,'en'));
+      if(localize&&LANG==='en'&&window.ZLLocale&&document.documentElement.dataset.locale) data.products=data.products.map(p=>window.ZLLocale.localProduct(p,'en'));
       return data;
     } catch (e) { return { products: [], updatedAt: null, error: e.message }; }
   }
@@ -214,9 +215,9 @@
     </div>` : '';
     return `
     <article class="spot lift glass rounded-2xl overflow-hidden group flex flex-col fade-up" style="--d:${o.delay || 0}ms">
-      ${open} class="block text-left w-full flex-1 flex flex-col" aria-label="${esc(p.title)}">
+      ${open} class="block text-left w-full flex-1 flex flex-col"${o.naturalLabel?'':' aria-label="'+esc(p.title)+'"'}>
         <div class="relative aspect-square bg-white overflow-hidden">
-          ${cover ? `<img src="${esc(window.ZLLocale?.previewImage?.(cover,true) || cover)}" decoding="async" loading="lazy" alt="${esc(p.title)}" class="w-full h-full object-contain group-hover:scale-105 transition duration-500" />`
+          ${cover ? `<img src="${esc(window.ZLLocale?.previewImage?.(cover,true) || cover)}" decoding="async" loading="lazy" alt="${o.naturalLabel?'':esc(p.title)}" class="w-full h-full object-contain group-hover:scale-105 transition duration-500" />`
             : `<span class="absolute inset-0 grid place-items-center text-blue-300"><i data-lucide="image" class="w-10 h-10"></i></span>`}
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-zura-navy/85 text-white text-[11px] font-semibold backdrop-blur">${esc(catLabel(p.category))}</span>
           ${n ? `<span class="absolute bottom-3 right-3 px-2 py-1 rounded-md bg-black/45 text-white text-[11px] font-bold backdrop-blur flex items-center gap-1"><i data-lucide="images" class="w-3 h-3"></i>${n}</span>` : ''}

@@ -5,6 +5,7 @@ import {helpPages} from "./help-pages.mjs";
 import {reviewPages} from './review-pages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import {buyerPage,stripBuyer} from './buyer-pages.mjs';
 import vm from 'node:vm';
 const read=p=>fs.readFileSync(p,'utf8');
 const write=(p,s)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s);};
@@ -39,10 +40,11 @@ const routes=[...L.core,'/gethelp/',...insightRoutes,...productRoutes];
 const outputs=new Map();
 for(const route of L.core){
  const file=route==='/'?'index.html':route.slice(1)+'index.html';
- const source=helpNavigation(read(file));
- outputs.set(file,L.variant(source,route,'id',{},routes));
+ const source=helpNavigation(stripBuyer(read(file)));
+ const local=(html,lang)=>buyerPage(html,route,lang);
+ outputs.set(file,local(L.variant(source,route,'id',{},routes),'id'));
  const english=L.variant(source,route,'en',meta[route],routes);
- outputs.set('en/'+file,route==='/' ? englishHomeCards(english) : english);
+ outputs.set('en/'+file,route==='/' ? englishHomeCards(english) : local(english,'en'));
 }
 for (const [file,page] of helpPages(outputs,L,routes,insights.articles)) outputs.set(file,page);
 for (const [file,page] of reviewPages(outputs.get('about/index.html'),L,routes)) outputs.set(file,page);
