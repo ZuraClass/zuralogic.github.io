@@ -1,4 +1,5 @@
 // Run against the same static server as test-browser.mjs. No live tracking.
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 
@@ -17,6 +18,14 @@ async function open(locale, width, reduced) {
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
   await page.route(/^https:/, route => route.fulfill({status:204}));
+  // Assert historical lab interactions only via an offline test spy.
+  // The public build discards these payloads, including before opt-in.
+  await page.route('**/assets/dist/home.js*',route=>{
+    const body=['header','footer','leads','locale','home/main','home/studio']
+      .map(name=>fs.readFileSync('assets/js/'+name+'.js','utf8')).join('\n;\n')
+      .replace('function track() {}','window.dataLayer=[];function track(event,data){dataLayer.push({event,...data})}');
+    return route.fulfill({contentType:'application/javascript',body});
+  });
   if (!reduced) await page.clock.install();
   await page.goto(base + (locale === 'id' ? '/' : '/en/'));
   await page.evaluate(() => document.fonts.ready);

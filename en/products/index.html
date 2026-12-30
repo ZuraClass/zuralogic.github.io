@@ -31,20 +31,6 @@
   <link rel="icon" type="image/png" href="/contents/favicon.png" />
 <link rel="apple-touch-icon" href="/contents/favicon.png" />
 
-<!-- Google Tag Manager -->
-<script>
-(function(w,d,s,l,i){
-  w[l]=w[l]||[];
-  w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-  var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),
-      dl=l!='dataLayer'?'&l='+l:'';
-  j.async=true;
-  j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-  f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-567FLHZT');
-</script>
-<!-- End Google Tag Manager -->
 
   <link rel="stylesheet" href="/assets/dist/utilities.css?v=e44cf8cc6437">
   <link rel="preload" href="/assets/dist/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/dist/sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css?v=111">
@@ -80,16 +66,6 @@
 <body class="text-slate-900 antialiased overflow-x-hidden min-h-screen flex flex-col" data-zl-theme="catalog">
 <a class="zl-skip-link" href="#main" data-en="Skip to content">Skip to content</a>
 
-  <!-- Google Tag Manager (noscript) -->
-<noscript>
-  <iframe
-    src="https://www.googletagmanager.com/ns.html?id=GTM-567FLHZT"
-    height="0"
-    width="0"
-    style="display:none;visibility:hidden">
-  </iframe>
-</noscript>
-<!-- End Google Tag Manager (noscript) -->
 
   <div class="absolute inset-x-0 top-0 h-[700px] bg-grid pointer-events-none -z-10"></div>
   <div class="absolute inset-x-0 top-0 h-[800px] overflow-hidden pointer-events-none -z-10">
@@ -361,16 +337,12 @@ function paymentProvider(p, region) {
 function selectRegion(region) {
   const p = checkoutProduct; if (!p) return;
   const url = region === 'international' ? lemonCheckoutHref(p) : checkoutHref(p);
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'select_payment_region', item_id: String(p.id), payment_region: region,
-    payment_provider: paymentProvider(p, region) });
   if (!url) {
     if (region === 'international') checkoutNotice('We’re sorry, this product is currently available for checkout in Indonesia only. Please contact Customer Service for more information or assistance.');
     else checkoutNotice(t('Maaf, pembayaran untuk Indonesia belum tersedia. Silakan hubungi Customer Service.',
       'Sorry, Indonesian checkout is currently unavailable. Please contact Customer Service.'));
     return;
   }
-  trackBeginCheckout(p, region);
   // Buka di tab ini supaya browser tidak memblokir popup pembayaran.
   window.location.assign(url);
 }
@@ -406,55 +378,6 @@ document.addEventListener('click', e => {
   if (o && /^\/(?:en\/)?products\/\?p=/.test(o.getAttribute('href')) && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); openDetail(o.dataset.open, true); }
 });
 let qT; $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { F.q = e.target.value.trim(); render(); }, 150); });
-
-/* ===== PRODUCT ANALYTICS ===== */
-function trackProductView(p) {
-  const normal = ZLP.parsePrice(p.normalPrice);
-  const promo = ZLP.parsePrice(p.promoPrice);
-
-  const price =
-    normal !== null && promo !== null && promo < normal
-      ? promo
-      : normal;
-
-  window.dataLayer = window.dataLayer || [];
-
-  // Bersihkan ecommerce dari event sebelumnya
-  window.dataLayer.push({ ecommerce: null });
-
-  window.dataLayer.push({
-    event: "view_item",
-    ecommerce: {
-      currency: "IDR",
-      ...(price !== null ? { value: price } : {}),
-      items: [{
-        item_id: String(p.id),
-        item_name: p.title,
-        item_category: p.category,
-        ...(price !== null ? { price: price } : {}),
-        quantity: 1
-      }]
-    }
-  });
-}
-
-
-/* ===== BEGIN CHECKOUT ANALYTICS ===== */
-function trackBeginCheckout(p, region) {
-  const price = priceSelected(p, region);
-  const currency = region === 'international' ? 'USD' : 'IDR';
-  const provider = paymentProvider(p, region);
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ ecommerce: null });
-  window.dataLayer.push({
-    event: 'begin_checkout', payment_region: region, payment_provider: provider,
-    ecommerce: {
-      currency, ...(price !== null ? { value: price } : {}),
-      items: [{ item_id: String(p.id), item_name: p.title, item_category: p.category,
-        ...(price !== null ? { price } : {}), quantity: 1 }]
-    }
-  });
-}
 
 /* ===== RENDER DETAIL PRODUK BERSTRUKTUR =====
    Kompatibel dengan field multiline di Catalog:
@@ -627,7 +550,7 @@ function openDetail(id, push) {
   if (push) history.pushState({ detail: 1 }, '', href(p));
 
   // Kirim event analytics saat detail produk dibuka
-  trackProductView(p);
+
 
   refreshProductIcons();
   $('#detailBody [data-close]')?.focus({preventScroll:true});

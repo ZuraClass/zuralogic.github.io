@@ -100,7 +100,7 @@ try {
     const draft = new URL(await page.evaluate(()=>window.lastDraft));
     assert.equal(draft.hostname,'wa.me');
     assert(draft.searchParams.get('text').includes('Test brief'));
-    assert(await page.evaluate(()=>dataLayer.some(item=>item.event==='contact_form_submit')));
+    assert(await page.evaluate(()=>!window.dataLayer?.length));
     console.log(width, 'home, keyboard, wizard, ID/EN, local WhatsApp draft');
     for (const lang of ['/', '/en/']) {
       await go(lang+'services/');
@@ -132,11 +132,8 @@ try {
       for (const [region,link] of [['indonesia',product.checkoutUrl],['international',product.lemonCheckoutUrl]]) {
         await click('[data-region="'+region+'"]');
         assert.equal(destinations.at(-1),link);
-        const events = await page.evaluate(()=>window.dataLayer
-          .filter(x=>['select_payment_region','begin_checkout'].includes(x.event))
-          .slice(-2).map(x=>[x.event,x.payment_provider]));
-        const provider = region==='international' ? 'gumroad' : 'mayar';
-        assert.deepEqual(events,[['select_payment_region',provider],['begin_checkout',provider]]);
+        // No consent, no regional or checkout analytics. Navigation checked above.
+        assert(await page.evaluate(()=>!window.dataLayer?.length));
       }
     }
     console.log(width,'catalog retry, filter, galleries, intercepted Mayar and Gumroad navigation');
