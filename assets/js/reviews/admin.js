@@ -62,7 +62,16 @@ async function run(fn) {
   $('queue').inert=login.inert=true;
   say('Memuat…');
   try {await fn();if($('notice').textContent==='Memuat…')say('');}
-  catch {clear();say('Akses atau operasi gagal. Masuk lagi dan periksa status terbaru.');}
+  catch (error) {
+    const session=token;
+    clear();
+    if(session) api('/auth/v1/logout?scope=local',{},session).catch(()=>{});
+    if(session && error.message==='403') say('Login berhasil, tetapi pemeriksaan izin moderator gagal. Periksa izin akun dengan pengelola.');
+    else if(session) say('Pemeriksaan akses atau operasi gagal. Masuk lagi dan periksa status terbaru.');
+    else if(error.message==='429') say('Terlalu banyak percobaan. Tunggu sebelum mencoba lagi.');
+    else if(['400','401','403'].includes(error.message)) say('Masuk gagal. Periksa email dan kata sandi moderator atau gunakan tautan pemulihan.');
+    else say('Koneksi atau layanan masuk bermasalah. Coba lagi nanti.');
+  }
   finally {busy=false;$('queue').inert=login.inert=false;}
 }
 login.onsubmit=e=>{

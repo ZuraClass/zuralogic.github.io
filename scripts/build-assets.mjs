@@ -1,13 +1,20 @@
 // GitHub Pages serves committed files. No Node runtime or build step on the host.
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {transformSync} from 'esbuild';
+import {transformSync,buildSync} from 'esbuild';
 import {icons} from 'lucide';
 import config from '../tailwind.config.cjs';
 
 const read = file => fs.readFileSync(file, 'utf8');
 const write = (name, data) => fs.writeFileSync('assets/dist/' + name, data);
 fs.mkdirSync('assets/dist', {recursive: true});
+// Only bundle the official PKCE helpers. No session persistence or auto-refresh.
+buildSync({
+  entryPoints:['src/review-recovery.js'],outfile:'assets/dist/review-recovery.js',
+  bundle:true,minify:true,format:'iife',platform:'browser',supported:{'template-literal':false},
+  banner:{js:'/*! '+read('node_modules/@supabase/auth-js/LICENSE')+' */'}
+});
+
 execFileSync(process.execPath, ['node_modules/tailwindcss/lib/cli.js', '--minify',
   '-o', 'assets/dist/utilities.css'], {stdio:'inherit'});
 
