@@ -30,16 +30,9 @@ const examples={
  ]
 }
 export const stripBuyer=html=>html.replace(/<!--buyer-->[\s\S]*?<!--endbuyer-->/g,'')
-export function buyerPage(html,route,lang,products,renderer){
+export function buyerPage(html,route,lang){
  const en=lang==='en',t=s=>s.split('|')[+en],prefix=en?'/en':''
  const wrap=s=>'<!--buyer-->'+s+'<!--endbuyer-->'
- if(route==='/products/'){
-  const templates=products.filter(renderer.published).map(p=>{
-   const body=renderer.buyerGuide(p,lang)
-   return body?'<template id="buyer-'+p.id+'">'+body+'</template>':''
-  }).join('')
-  return html.replace('</body>',wrap(templates)+'</body>')
- }
  const key=route.split('/')[2],row=examples[key]
  if(!row)return html
  const card=(label,copy)=>'<article class="card"><h3>'+t(label)+'</h3><p>'+t(copy)+'</p></article>'

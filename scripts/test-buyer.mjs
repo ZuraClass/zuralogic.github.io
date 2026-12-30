@@ -2,6 +2,11 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const read=f=>readFileSync(f,'utf8')
+import vm from 'node:vm'
+const context=vm.createContext({window:{}})
+for(const file of ['locale','product-pages'])vm.runInContext(read('assets/js/'+file+'.js'),context)
+const renderer=context.window.ZLProductPages
+const shell=renderer.shellFrom(read('index.html'))
 const records=JSON.parse(read('data/products.json')).products.filter(p=>p.published!==false)
 const ids=new Set(['pmw9b1or1zyo','pmwatjv35rtz'])
 for(const lang of ['id','en']){
@@ -9,8 +14,26 @@ for(const lang of ['id','en']){
  const catalog=read(prefix+'products/index.html')
  for(const p of records.filter(p=>ids.has(p.id))){
   const page=read(prefix+'products/'+p.slug+'/index.html')
-  const guide=catalog.split('<template id="buyer-'+p.id+'">')[1]?.split('</template>')[0]
-  assert(guide&&page.includes(guide))
+  const decision=renderer.decision(p,lang)
+  const guide=decision.details
+  assert(decision.rows&&page.includes(guide)&&page.includes(decision.intro))
+  assert(catalog.includes('ZLProductPages?.decision(raw,LANG)'))
+  assert(page.indexOf('checkout=1')<page.indexOf(guide))
+  for(const locale of ['id','en'])for(const field of ['title','category','description','features','includes','terms']){
+   const changed=structuredClone(p)
+   const source=locale==='en'?changed.en:changed
+   source[field]+=' QA-REVISION'
+   const fallback=renderer.decision(changed,lang)
+   assert(!fallback.rows&&fallback.details.includes('#support'))
+   assert.match(fallback.intro,/konfirmasi syarat|confirm the terms/)
+   const output=renderer.build(changed,records,shell,lang)
+   assert(!output.includes(guide)&&output.includes(fallback.details))
+   if(lang===locale&&['description','features','includes','terms'].includes(field))assert(output.includes('QA-REVISION'))
+  }
+  const priced={...p,promoPrice:123456,usdPromoPrice:8}
+  const output=renderer.build(priced,records,shell,lang)
+  assert(output.includes(guide)&&output.includes('Rp123.456')&&output.includes('US$8'))
+  console.log(lang,p.id,'12 changes suppressed + price-only retained')
   assert.equal(guide.match(/<dt>/g).length,6)
   assert.match(guide,/printer/i)
   for(const hash of ['support','answer-setup']){

@@ -41,7 +41,7 @@ const outputs=new Map();
 for(const route of L.core){
  const file=route==='/'?'index.html':route.slice(1)+'index.html';
  const source=helpNavigation(stripBuyer(read(file)));
- const local=(html,lang)=>buyerPage(html,route,lang,data.products,G);
+ const local=(html,lang)=>buyerPage(html,route,lang);
  outputs.set(file,local(L.variant(source,route,'id',{},routes),'id'));
  const english=L.variant(source,route,'en',meta[route],routes);
  outputs.set('en/'+file,route==='/' ? englishHomeCards(english) : local(english,'en'));

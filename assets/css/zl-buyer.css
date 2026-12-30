@@ -9,6 +9,26 @@
 .pd-summary .buyer-guide dl>div{border-color:#ffffff42}
 .buyer-guide a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media(min-width:640px){.buyer-guide dl>div{display:grid;grid-template-columns:7rem 1fr;gap:.55rem}}
-#productCompare .zl-price-region,#productCompare .zl-price-old{color:#475569;font-size:.75rem}
-#productCompare .zl-price-col--usd .zl-price-region{color:#174aa2}
-#productCompare>dl dd{margin:0 0 .55rem}
+#productCompare{padding:clamp(.65rem,2vw,1.3rem);color:#233753;line-height:1.48}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.5rem,2vw,1.25rem);font-size:.95rem;overflow-wrap:anywhere}
+#compareBody{margin:.75rem 0}
+#compareBody article{display:flex;flex-direction:column;gap:.55rem;padding:clamp(.5rem,1.5vw,1rem);background:#f0f6ff;border-radius:.9rem}
+#compareBody article+article{background:#ecf9f6}
+#compareBody h3,#compareBody strong{font-weight:750;color:#112c54;font-size:1.03rem}
+#compareBody strong{margin-top:auto;display:flex;flex-wrap:wrap;gap:.15rem .75rem}
+#compareBody a{font-weight:700;color:#124699;text-decoration:underline;padding:.3rem 0}
+#compareFacts>div{padding:.7rem 0;border-bottom:1px solid #cbd5e1}
+#compareFacts h3{font-weight:750;color:#174aa2;margin-bottom:.4rem}
+#compareFacts b{display:block}
+#productCompare .buyer-guide dd{margin:0 0 .55rem}
+#productCompare .buyer-guide{margin-bottom:0}
+#productCompare summary,.buyer-guide summary{cursor:pointer;font-weight:700;padding:.5rem 0;list-style:inside disclosure-closed}
+#productCompare details[open]>summary,.buyer-guide details[open]>summary{list-style-type:disclosure-open}
+.pd-summary .buyer-guide summary{color:#fff}
+#productCompare :focus-visible,.buyer-guide summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:480px){.pd-summary h1{font-size:1.45rem}.pd-summary .pd-tags{display:none}.pd-summary .pd-intro{font-size:.94rem;line-height:1.5;margin:.7rem 0}}
+@media(max-width:390px){
+ .pd-summary .pd-prices{gap:6px}
+ .pd-summary .pd-prices>div{padding:9px 6px}
+ .pd-summary .pd-prices strong{font-size:clamp(1rem,5vw,1.2rem)}
+}
