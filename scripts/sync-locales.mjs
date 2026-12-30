@@ -25,6 +25,17 @@ const meta={
 // ID sharing tags and the versioned image URL come from index.html.
 // Override only EN homepage cards after variant() applies its SEO defaults.
 function englishHomeCards(html) {
+ // Use the same localized Service identifiers as the linked detail pages.
+ html=html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi,(_,open,raw,close)=>{
+  const schema=JSON.parse(raw);
+  for(const node of schema['@graph']||[schema]){
+   if(node['@type']!=='Service'||!node.url?.startsWith(origin+'/services/'))continue;
+   const localized=origin+L.urlFor(node.url.slice(origin.length),routes);
+   if(node['@id']===node.url+'#service')node['@id']=localized+'#service';
+   node.url=localized;
+  }
+  return open+JSON.stringify(schema).replace(/</g,'\\u003c')+close;
+ });
  const copy = {
   title: 'Website, App & Business System Solutions',
   description: 'Zuralogic is a technology studio specializing in website development and redesign, ready-to-use apps, custom business systems, and automation.',
@@ -37,6 +48,7 @@ const data=JSON.parse(read('data/products.json')),insights=JSON.parse(read('data
 const productRoutes=data.products.filter(p=>G.published(p)&&L.complete(p)).map(G.href);
 const insightRoutes=['/insights/',...insights.articles.map(I.route)];
 const routes=[...L.core,'/gethelp/',...insightRoutes,...productRoutes];
+const origin='https://zuralogic.com';
 const outputs=new Map();
 for(const route of L.core){
  const file=route==='/'?'index.html':route.slice(1)+'index.html';
@@ -51,7 +63,7 @@ for (const [file,page] of reviewPages(outputs.get('about/index.html'),L,routes))
 const shell=G.shellFrom(outputs.get('index.html'));
 for(const page of next.pages)outputs.set(page.path,G.build(data.products.find(p=>String(p.id)===page.id),data.products,shell,page.lang));
 let xml=G.sitemap(read('sitemap.xml'),old,next);
-const origin='https://zuralogic.com',coreUrls=[...L.core,'/gethelp/'].map(p=>origin+'/en'+p);
+const coreUrls=[...L.core,'/gethelp/'].map(p=>origin+'/en'+p);
 xml=xml.replace('</urlset>',coreUrls.filter(u=>!xml.includes('<loc>'+u+'</loc>')).map(u=>'  <url><loc>'+u+'</loc></url>\n').join('')+'</urlset>');
 for(const f of I.publication(insights,outputs.get('index.html'),xml,productRoutes))outputs.set(f.path,f.text);
 outputs.set('data/product-pages.json',JSON.stringify(next,null,2)+'\n');

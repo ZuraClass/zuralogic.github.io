@@ -231,6 +231,11 @@
           "/products/",
           "Bandingkan aplikasi siap pakai",
           "Compare ready-to-use apps"
+        ],
+        [
+          "/insights/daily-production-yield/",
+          "Contoh laporan produksi dan yield di Excel",
+          "Worked example of production yield in Excel"
         ]
       ],
       "sources": [
@@ -326,6 +331,11 @@
           "/?service=automation#contact",
           "Siapkan kebutuhan proyek otomasi",
           "Prepare an automation brief"
+        ],
+        [
+          "/insights/daily-production-yield/",
+          "Contoh laporan produksi dan yield di Excel",
+          "Worked example of production yield in Excel"
         ]
       ],
       "sources": [
@@ -446,6 +456,109 @@
           [
             "Evaluasi biaya",
             "Evaluate costs"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "daily-production-yield",
+      "category": [
+        "Manufaktur",
+        "Manufacturing"
+      ],
+      "title": [
+        "Cara menghitung yield produksi harian di Excel",
+        "How to calculate daily production yield in Excel"
+      ],
+      "summary": [
+        "Gudang mengeluarkan 120 kg bahan, tetapi produksi memakai 100 kg. Ikuti contoh laporan per batch untuk menghitung hasil baik, produk gagal, dan selisih.",
+        "The warehouse issued 120 kg, but the line used 100 kg. Follow a batch report to calculate good output, rejects and the gap to investigate."
+      ],
+      "sections": [
+        [
+          "Mengapa hasilnya 90%, bukan 75%?",
+          "Why is the yield 90% instead of 75%?",
+          "Bayangkan satu batch menghasilkan 90 kg produk baik. Membaginya dengan 120 kg yang keluar dari gudang memberi angka 75%. Namun, 15 kg dikembalikan dan 5 kg masih utuh di lini. Hanya 100 kg yang dipakai. Untuk contoh ini, yield berarti berat produk baik dibagi berat bahan yang benar-benar dikonsumsi.",
+          "Imagine a batch that produces 90 kg of accepted goods. Dividing by the 120 kg issued gives 75%. But 15 kg went back to the warehouse and 5 kg remained unused on the line. Only 100 kg went into production. Here, yield means the weight of accepted output divided by the weight of material actually consumed."
+        ],
+        [
+          "Satu baris untuk satu batch selesai",
+          "Use one row per completed batch",
+          "Beri kolom A sampai E judul tanggal, shift, nomor perintah kerja (WO), kode produk, dan nomor batch. Contoh ini memakai satu bahan, tanpa sisa awal atau barang dalam proses. Jika batch melewati dua shift, catat kejadian tiap shift terpisah. Hitung hasil akhir sekali saat batch ditutup agar bahan tidak terhitung dua kali.",
+          "Label columns A through E with date, shift, work order (WO), product code and batch number. This example uses one material with no opening balance or work in progress. If a batch spans two shifts, record events for each shift separately. Calculate final yield once at batch close to avoid counting the input twice."
+        ],
+        [
+          "Catat bahan yang benar-benar dipakai",
+          "Record actual consumption",
+          "Di baris 2, isi F2 dengan bahan keluar (120), G2 dengan retur ke gudang (15), dan H2 dengan sisa yang belum dipakai di lini (5). Semuanya dalam kg. Di I2 ketik =F2-G2-H2 untuk mendapatkan 100 kg. Jika ada sisa awal, tambahkan jumlah itu ke bahan keluar sebelum mengurangi retur dan sisa akhir.",
+          "In row 2, enter material issued (120) in F2, returns to stores (15) in G2 and unused material still on the line (5) in H2. Use kg throughout. Enter =F2-G2-H2 in I2 to get 100 kg. If opening material exists, add it to issues before subtracting returns and closing material."
+        ],
+        [
+          "Pisahkan hasil baik, produk gagal, dan selisih",
+          "Separate accepted output, rejects and the remaining gap",
+          "Setelah pemeriksaan mutu, isi J2 dengan hasil baik (90 kg) dan K2 dengan produk gagal (6 kg). Di L2 ketik =I2-J2-K2. Selisih 4 kg perlu ditelusuri. Periksa timbangan, catatan yang tertinggal, dan kemungkinan penguapan. Jangan langsung mencatatnya sebagai limbah. Pisahkan barang yang masih menunggu pengerjaan ulang.",
+          "After quality checks, put accepted output (90 kg) in J2 and rejects (6 kg) in K2. Enter =I2-J2-K2 in L2. Investigate the 4 kg gap by checking scales, missing entries and possible evaporation. Do not automatically classify it as waste. Track items awaiting rework separately."
+        ],
+        [
+          "Hitung yield dan cek satuannya",
+          "Calculate yield and check the units",
+          "Jika data sudah lengkap dan I2 positif, ketik =J2/I2 di M2 lalu pilih format Persentase. Hasilnya 90%. Jika bahan terpakai nol atau negatif, periksa catatan terlebih dahulu. Jika hasil dicatat dalam unit dan bahan dalam kg, laporkan kg per unit baik dengan =I2/J2 hanya saat J2 positif. Jangan menyebutnya persentase yield.",
+          "Once records are complete and I2 is positive, enter =J2/I2 in M2 and apply Percentage format. The result is 90%. For zero or negative consumption, check the records first. If output is in pieces and input in kg, report kg per accepted piece using =I2/J2 only when J2 is positive. That measure is not a yield percentage."
+        ],
+        [
+          "Gabungkan batch tanpa merata-ratakan persentase",
+          "Combine batches without averaging percentages",
+          "Misalnya batch kedua untuk produk dan proses yang sama memakai 50 kg dan menghasilkan 40 kg produk baik. Untuk dua batch ini gunakan =(J2+J3)/(I2+I3). Hasil harian 130/150 atau sekitar 86,7%, sedangkan rata-rata sederhana memberi 85%. Bandingkan hanya batch dengan dasar pengukuran yang sama.",
+          "Suppose a second batch of the same product under the same process consumes 50 kg and yields 40 kg of accepted goods. For these two batches use =(J2+J3)/(I2+I3). Daily yield is 130/150 or about 86.7%, while a simple average would give 85%. Only combine batches measured on the same basis."
+        ],
+        [
+          "Apa yang perlu dilihat kepala produksi?",
+          "What should the production manager see?",
+          "Mulai dengan daftar batch yang selisihnya belum dijelaskan. Gudang mencocokkan pengeluaran dan retur, operator memeriksa sisa dan hasil, lalu petugas mutu mengonfirmasi status produk. Tambahkan kolom penyebab, penanggung jawab, dan tindak lanjut. Tampilkan jumlah bahan terpakai, hasil baik, dan yield per produk setelah verifikasi.",
+          "Start with batches that have unexplained gaps. Stores checks issues and returns, operators check leftovers and output, and quality staff confirm product status. Add columns for cause, owner and follow-up. Show consumption, accepted output and yield by product after verification."
+        ],
+        [
+          "Kapan perlu aplikasi produksi?",
+          "When would a production app help?",
+          "Uji dulu satu WO di Excel. Jika beberapa operator menyalin ulang angka, coba formulir AppSheet dengan Google Sheets memakai data contoh dan periksa hak akses. Apps Script dapat dievaluasi untuk rekap terjadwal di Google Workspace. Jika perlu persetujuan bertingkat atau pertukaran data dengan ERP, kaji aplikasi web dan basis data setelah memeriksa izin serta antarmuka yang tersedia.",
+          "Test one work order in Excel first. If operators retype figures, try an AppSheet form with Google Sheets using sample data and check access rights. Evaluate Apps Script for scheduled summaries in Google Workspace. For multiple approval levels or ERP data exchange, assess a web app and database after checking permissions and available interfaces."
+        ]
+      ],
+      "links": [
+        [
+          "/gethelp/#advisor",
+          "Buka Perencana solusi dan pilih Manufaktur",
+          "Open the Advisor and choose Manufacturing"
+        ],
+        [
+          "/services/business-systems/",
+          "Bahas sistem produksi khusus",
+          "Discuss a custom production system"
+        ]
+      ],
+      "sources": [],
+      "visual": {
+        "cover": "/assets/insights/daily-production-yield.svg",
+        "alt": [
+          "Neraca bahan dari 100 kg menjadi 90 kg produk baik, 6 kg produk gagal, dan 4 kg selisih",
+          "Mass balance from 100 kg to 90 kg accepted output, 6 kg rejects and a 4 kg gap"
+        ],
+        "caption": [
+          "Contoh perhitungan satu batch, bukan data pelanggan.",
+          "Illustrative batch calculation using fictional data."
+        ],
+        "steps": [
+          [
+            "Terpakai 100 kg",
+            "Consumed 100 kg"
+          ],
+          [
+            "Baik 90 kg · gagal 6 kg",
+            "Accepted 90 kg · rejected 6 kg"
+          ],
+          [
+            "Telusuri 4 kg",
+            "Investigate 4 kg"
           ]
         ]
       }

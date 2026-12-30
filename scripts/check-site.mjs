@@ -39,7 +39,20 @@ function auditSite(read,exists,selected){
    }
   }
   for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
-   try{if(m[1].includes('application/ld+json'))JSON.parse(m[2]);else if(!/\bsrc=|type=["']module/.test(m[1]))new Function(m[2]);}
+   try{
+    if(m[1].includes('application/ld+json')){
+     const schema=JSON.parse(m[2]);
+     if(path==='index.html'||path==='en/index.html'){
+      const serviceRoot=origin+(path==='en/index.html'?'/en':'')+'/services/';
+      for(const node of schema['@graph']||[schema]){
+       if(node['@type']!=='Service')continue;
+       if(!urlSet.has(node.url)||!node.url.startsWith(serviceRoot)||node['@id']!==node.url+'#service'){
+        fail(path,'Service must reference its localized detail URL and identifier: '+node.url);
+       }
+      }
+     }
+    }else if(!/\bsrc=|type=["']module/.test(m[1]))new Function(m[2]);
+   }
    catch(e){fail(path,'Script/JSON-LD syntax: '+e.message);}
   }
   for(const m of body.matchAll(/<(?:a|img|script|link|iframe|source)\b[^>]*>/gi)){
