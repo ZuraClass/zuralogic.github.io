@@ -16,7 +16,6 @@ const CONFIG = {
   threads: "threads.com/@zuralogic",
   facebook: "facebook.com/zuraclass",
   discord: "https://discord.gg/QBjWZEdY2",
-  ga4Id: "",               // contoh: "G-XXXXXXXXXX" (opsional, untuk analitik)
   /* Proyek asli. Kalau diisi, section "Studi kasus" muncul otomatis. Contoh:
   projects: [
     { title: "Sistem Stok Gudang", tag: "AppSheet", desc: "Ringkasan masalah dan hasilnya.", image: "/assets/proyek-1.png", link: "https://..." }
@@ -40,15 +39,8 @@ if(document.documentElement.dataset.locale) LANG=document.documentElement.datase
 const t = (id, en) => (LANG === 'id' ? id : en);
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 
-/* ======================= Analytics (opsional) ======================= */
-window.dataLayer = window.dataLayer || [];
-function gtag() { dataLayer.push(arguments); }
-if (CONFIG.ga4Id) {
-  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + CONFIG.ga4Id; document.head.appendChild(s);
-  gtag('js', new Date()); gtag('config', CONFIG.ga4Id);
-}
-function track(name, params) { try { const payload = { event: name, ...(params || {}) }; if (CONFIG.ga4Id) gtag('event', name, params || {}); else window.dataLayer.push(payload); if (DEV) console.log('[track]', payload); } catch (e) {} }
-document.addEventListener('click', e => { const el = e.target.closest('[data-track]'); if (el) track(el.dataset.track); });
+// Retired legacy payloads. No dataLayer, console logging or tag loader.
+function track() {}
 
 /* ======================= Toast ======================= */
 let toastTimer;
