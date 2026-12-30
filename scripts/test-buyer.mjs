@@ -57,3 +57,26 @@ for(const lang of ['id','en']){
  }
 }
 console.log('PASS buyer contracts')
+
+// Check the initial response without executing any catalog JavaScript.
+for(const lang of ['id','en']){
+ const L=context.window.ZLLocale
+ const html=read((lang==='en'?'en/':'')+'products/index.html')
+ const slot=s=>s.split('<!--catalog-links-->')[1].split('<!--end-catalog-links-->')[0]
+ const paths=s=>Array.from(slot(s).matchAll(/href="([^"]+)"/g),m=>m[1])
+ assert.equal(renderer.catalogIndex(html,records,lang),html)
+ assert.deepEqual(paths(html),records.map(p=>(lang==='en'&&L.complete(p)?'/en':'')+renderer.href(p)))
+ for(const path of paths(html))assert(read(path.slice(1)+'index.html').includes('rel="canonical" href="https://zuralogic.com'+path+'"'))
+ const extra={id:'example',slug:'example',published:true,title:'Contoh <b> & $1',en:{title:'Example <b> & $1',category:'Demo',description:'Demo'}}
+ const draft={...extra,slug:'hidden',id:'hidden',published:false}
+ const render=list=>renderer.catalogIndex(html,list,lang)
+ const sample=render([...records,extra,draft])
+ assert.equal(paths(sample).length,records.length+1)
+ assert.equal(paths(sample).at(-1),(lang==='en'?'/en':'')+'/products/example/')
+ assert(slot(sample).includes((lang==='en'?'Example':'Contoh')+' &lt;b&gt; &amp; $1'))
+ assert(!slot(sample).includes('hidden'))
+ assert.deepEqual(paths(render([draft])),[])
+ assert.deepEqual(paths(render([{...extra,en:null}])),['/products/example/'])
+ assert.throws(()=>renderer.catalogIndex('',[],lang))
+ console.log('PASS initial HTML, canonical destinations, future product, escaping, draft and missing translation',lang)
+}

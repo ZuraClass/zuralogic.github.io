@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/assets/zl.css" />
   <script src="/assets/zl-products.js?v=113"></script>
   <script src="/assets/js/locale.js?v=ee40ed7c738c"></script>
-  <script src="/assets/js/product-pages.js?v=8"></script>
+  <script src="/assets/js/product-pages.js?v=9"></script>
 </head>
 <body class="text-slate-900 antialiased overflow-x-hidden min-h-screen">
 
@@ -177,6 +177,13 @@ async function commit({ message, files = [], deletePaths = [], deletePrefixes = 
     const data=JSON.parse(productData.text),list=data.products||[];
     const [home,xml,oldManifest]=await Promise.all([readSiteText('index.html',head),readSiteText('sitemap.xml',head),readSiteText('data/product-pages.json',head)]);
     const previous=JSON.parse(oldManifest),next=generator.manifest(list),shell=generator.shellFrom(home);
+    const indexes=await Promise.all(['id','en'].map(async lang=>{
+      const path=(lang==='en'?'en/':'')+'products/index.html';
+      const source=await readSiteText(path,head);
+      const text=generator.catalogIndex(source,list,lang);
+      return text===source?[]:[{path,text}];
+    }));
+    files.push(...indexes.flat());
     const active=new Set(next.pages.map(p=>p.path));
     const stale=(previous.pages||[]).filter(p=>!active.has(p.path)&&/^(?:en\/)?products\/[a-z0-9-]+\/index\.html$/.test(p.path)&&p.path!=='products/share/index.html').map(p=>p.path);
     files=[...files,...next.pages.map(page=>({path:page.path,text:generator.build(list.find(p=>String(p.id)===page.id),list,shell,page.lang)})),{path:'data/product-pages.json',text:JSON.stringify(next,null,2)+'\n'},{path:'sitemap.xml',text:generator.sitemap(xml,previous,next)}];

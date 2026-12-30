@@ -65,10 +65,13 @@
 <noscript><style>@media(max-width:1023px){#nav.zl-site-header{position:relative}#nav #menuBtn{display:none!important}#nav #mobileMenu{display:block!important;max-height:none}}</style></noscript>
 <link rel="stylesheet" href="/assets/css/zl-aurora.css?v=111">
 <style>
-    @media (scripting:none) { #productCompare, #list { display:none } }
+    #main:not(.interactive) #catalogControls, #main:not(.interactive) #productCompare { display:none }
+    .catalog-links { display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)) }
+    .catalog-links a { background:white;color:#163c84;border:1px solid #b8cbe3;border-radius:1rem;padding:1rem;font-weight:700;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px }
+    .catalog-links a:focus-visible { outline:3px solid #1746b8;outline-offset:3px }
     #q { padding-left:2.5rem }
     #catChips { min-height:46px }
-    #list[aria-busy="true"] { min-height:65vh }
+    #list { scroll-margin-top:6rem }
   </style>
 <link rel="stylesheet" href="/assets/css/zl-buyer.css?v=3"><link rel="alternate" hreflang="id" href="https://zuralogic.com/products/">
 <link rel="alternate" hreflang="en" href="https://zuralogic.com/en/products/">
@@ -101,11 +104,13 @@
     <div class="max-w-2xl" data-zl-aurora="catalog">
       <div class="text-xs font-extrabold uppercase tracking-[.2em] text-blue-600">Showcase</div>
       <h1 class="font-display mt-2 text-3xl sm:text-5xl font-extrabold text-zura-navy tracking-tight leading-[1.1]"><span data-i="Aplikasi Siap Pakai Untuk Bisnismu|Ready to use app for your Business">Aplikasi Siap Pakai Untuk Bisnismu</span></h1>
-      <p class="mt-3 text-slate-600 text-base sm:text-lg" data-i="Cari berdasarkan nama atau kategori. Bandingkan harga, isi paket dan batasan sebelum memilih produk.|Search by name or category. Compare prices, what’s included and limitations before choosing a product.">Cari berdasarkan nama atau kategori. Bandingkan harga, isi paket dan batasan sebelum memilih produk.</p><a class="zl-aurora-action" href="#q" data-aurora-action><span data-en="Browse products">Jelajahi produk</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+      <p class="mt-3 text-slate-600 text-base sm:text-lg" data-i="Cari berdasarkan nama atau kategori. Bandingkan harga, isi paket dan batasan sebelum memilih produk.|Search by name or category. Compare prices, what’s included and limitations before choosing a product.">Cari berdasarkan nama atau kategori. Bandingkan harga, isi paket dan batasan sebelum memilih produk.</p><a class="zl-aurora-action" href="#list" data-aurora-action><span data-en="Browse products">Jelajahi produk</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
     </div>
 
+    <!-- Reserve the interactive layout before first paint, even on slow connections. -->
+    <script>document.getElementById('main').classList.add('interactive');</script>
     <!-- Controls -->
-    <div class="mt-8 flex flex-col lg:flex-row lg:items-center gap-4 fade-up" style="--d:80ms">
+    <div id="catalogControls" class="mt-8 flex flex-col lg:flex-row lg:items-center gap-4 fade-up" style="--d:80ms">
       <div class="relative w-full lg:w-80 shrink-0">
         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
         <input id="q" aria-label="Cari produk" data-en-aria="Search products" type="search" class="field pl-10" data-ph="Cari produk, tag, atau kata kunci...|Search products, tags or keywords..." />
@@ -128,7 +133,7 @@
     </dl></details>
       <div class="buyer-guide"><div><a id="generalGuide" hidden href="/gethelp/" data-i="Bantu saya memilih|Help me choose">Bantu saya memilih</a><a id="posGuide" hidden href="/insights/pos-vs-store-management/" data-i="Panduan memilih|Buying guide">Panduan memilih</a><a href="/gethelp/#support" data-i="Sudah beli? Minta bantuan|Already purchased? Get help">Sudah beli? Minta bantuan</a></div></div>
     </section>
-    <p id="catalogStatus" role="status" class="sr-only"></p><div id="list" class="mt-6" aria-busy="true"></div><noscript><p><span data-en="Enable JavaScript to browse the interactive catalog, or read our">Aktifkan JavaScript untuk menjelajahi katalog, atau baca</span> <a href="/insights/pos-vs-store-management/" data-en="product buying guide">panduan memilih aplikasi</a>.</p></noscript>
+    <p id="catalogStatus" role="status" class="sr-only"></p><div id="list" tabindex="-1" class="mt-6"><!--catalog-links--><div class="catalog-links"><a href="/products/zura-pos-lite-aplikasi-kasir-siap-pakai-untuk-usaha-kecil/"><span lang="id">ZURA POS Lite — Aplikasi Kasir Siap Pakai untuk Usaha Kecil</span></a><a href="/products/zura-sm-aplikasi-manajemen-toko-berbasis-web/"><span lang="id">ZURA SM — Aplikasi Manajemen Toko Berbasis Web</span></a></div><!--end-catalog-links--></div><div id="catalogRetry"></div><noscript><p><span data-en="Enable JavaScript to browse the interactive catalog, or read our">Aktifkan JavaScript untuk menjelajahi katalog, atau baca</span> <a href="/insights/pos-vs-store-management/" data-en="product buying guide">panduan memilih aplikasi</a>.</p></noscript>
     <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h2 class="font-display text-xl font-bold text-zura-navy" data-i="Butuh sistem yang lebih sesuai kebutuhan?|Need a system tailored to your needs?">Butuh sistem yang lebih sesuai kebutuhan?</h2><p class="mt-2 text-sm text-slate-600" data-i="Jika aplikasi standar belum cocok, diskusikan setup, customization, atau pengembangan sistem bisnis.|If a standard app does not fit, discuss setup, customization, or custom business systems.">Jika aplikasi standar belum cocok, diskusikan setup, customization, atau pengembangan sistem bisnis.</p><div class="mt-4 flex flex-wrap gap-4"><a href="/?service=business-systems#contact" class="text-sm font-bold text-blue-700 underline" data-i="Diskusikan kebutuhan|Discuss your needs">Diskusikan kebutuhan</a><a href="/services/business-systems/" class="text-sm font-bold text-blue-700 underline" data-i="Lihat layanan sistem bisnis|Explore business systems">Lihat layanan sistem bisnis</a></div></div>
   <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h2 class="font-display text-xl font-bold text-zura-navy" data-i="Aplikasi kasir atau sistem manajemen toko?|POS or store management system?">Aplikasi kasir atau sistem manajemen toko?</h2><p class="mt-2 text-sm text-slate-600" data-i="Pahami kebutuhan transaksi, closing kasir dan persediaan sebelum memilih aplikasi.|Understand transaction, cash closing and inventory needs before choosing an app.">Pahami kebutuhan transaksi, closing kasir dan persediaan sebelum memilih aplikasi.</p><a class="inline-flex mt-4 text-sm font-bold text-blue-700 underline" href="/insights/pos-vs-store-management/" data-i="Baca panduan memilih aplikasi|Read the app buying guide">Baca panduan memilih aplikasi ↗</a></section>
 </main>
@@ -191,6 +196,10 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+if (!window.ZLP || !window.ZLLocale) {
+  document.getElementById('main').classList.remove('interactive');
+  return;
+}
 /* ===== CONFIG (halaman Product) ===== */
 const CONFIG = {
   whatsappUrl: "https://wa.me/6282177755114",   // samakan dengan CONFIG.whatsappUrl di index.html
@@ -237,10 +246,14 @@ function renderChips() {
 }
 function renderList() {
   const box = $('#list');
-  box.setAttribute('aria-busy',String(!loaded));
-  $('#catalogStatus').textContent=!loaded?t('Memuat produk…','Loading products…'):loadError?t('Katalog gagal dimuat.','Catalog failed to load.'):t('Produk ditemukan: ','Products found: ')+ALL.filter(matches).length;
-  if(loadError){box.innerHTML=`<div class="glass rounded-2xl p-7 text-center"><p class="font-bold text-zura-navy">${t('Katalog belum dapat dimuat.','The catalog could not be loaded.')}</p><p class="mt-2 text-sm text-slate-600">${t('Periksa koneksi dan coba kembali.','Check your connection and try again.')}</p><button type="button" data-retry-catalog class="mt-4 px-5 py-3 rounded-xl bg-zura-navy text-white font-bold">${t('Coba lagi','Try again')}</button></div>`;return;}
-  if (!loaded) { box.innerHTML = `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">${[0, 1, 2].map(() => '<div class="rounded-2xl overflow-hidden glass"><div class="aspect-square skel"></div><div class="p-4 space-y-2"><div class="h-4 w-3/4 rounded skel"></div><div class="h-3 w-1/2 rounded skel"></div></div></div>').join('')}</div>`; return; }
+  const retry = $('#catalogRetry');
+  retry.replaceChildren();
+  $('#catalogStatus').textContent=!loaded?t('Memuat produk…','Loading products…'):loadError?t('Fitur interaktif tidak tersedia.','Interactive features unavailable.'):t('Produk ditemukan: ','Products found: ')+ALL.filter(matches).length;
+  if(loadError){
+    retry.innerHTML=`<button type="button" data-retry-catalog class="mt-4 px-5 py-3 rounded-xl bg-zura-navy text-white font-bold">${t('Muat ulang fitur interaktif','Retry interactive features')}</button>`;
+    return;
+  }
+  if (!loaded) return;
   if (!ALL.length) {
     box.innerHTML = `<div class="glass rounded-3xl p-10 sm:p-14 text-center max-w-2xl mx-auto">
       <div class="mx-auto w-14 h-14 rounded-2xl bg-zura-navy text-white grid place-items-center"><i data-lucide="package-open" class="w-7 h-7"></i></div>
@@ -690,16 +703,27 @@ async function shareTo(kind) {
 /* ===== Init ===== */
 async function loadCatalog(){
   if(!loaded&&loadCatalog.running)return;
+  const retrying = document.activeElement.matches('[data-retry-catalog]');
+  $('#main').classList.add('interactive');
   loadCatalog.running=true;loaded=false;loadError=false;render();
   const d = await loadProducts(CONFIG.dataUrl,false);
   loadCatalog.running=false;
-  if(d.error){loadError=true;loaded=true;renderComparison();render();return;}
+  if(d.error){
+    $('#main').classList.remove('interactive');
+    loadError=true;loaded=true;renderComparison();render();
+    if(retrying) $('[data-retry-catalog]').focus();
+    return;
+  }
   ALL = d.products.filter(p => p.published).map(raw=>{
     const p=ZLLocale.localProduct(raw,LANG)
     decisions.set(p,window.ZLProductPages?.decision(raw,LANG))
     return p
   }).sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+  const focusedLink=document.activeElement.closest('.catalog-links a');
   loaded = true; renderComparison(); render();
+  $('#main [data-aurora-action]').setAttribute('href','#q');
+  if(retrying) $('#q').focus();
+  if(focusedLink) Array.from($('#list').querySelectorAll('a')).find(a=>a.href===focusedLink.href)?.focus();
   const params=new URLSearchParams(location.search), p=params.get('p');
   if(p){openDetail(p,false);if(params.get('checkout')==='1'){const product=ALL.find(x=>x.id===p||x.slug===p);if(product){history.replaceState(null,'',href(product));openCheckoutModal(product,document.querySelector('#detailBody [data-checkout-product]'));}}}
 }
