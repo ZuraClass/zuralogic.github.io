@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html class="scroll-smooth" lang="en" data-locale="en">
 <head>
+  <link rel="preload" href="/data/products.json" as="fetch" crossorigin="anonymous">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ready-to-Use Business Apps &amp; Templates | Zuralogic</title>
@@ -112,8 +113,8 @@
     </div>
     <div id="activeTag" class="mt-3"></div>
 
-    <section id="productCompare" class="mt-5 rounded-2xl border border-slate-200 bg-white" hidden>
-      <h2 class="font-display text-xl font-bold text-zura-navy" data-i="Bandingkan produk|Compare products">Compare products</h2>
+    <section id="productCompare" class="mt-5 rounded-2xl border border-slate-200 bg-white" aria-busy="true">
+      <h2 class="font-display text-xl font-bold text-zura-navy" data-i="Bandingkan aplikasi kasir dan stok|Compare checkout and inventory apps">Compare checkout and inventory apps</h2>
       <div id="compareBody" class="choice-grid"></div>
       <details><summary class="font-bold text-zura-navy cursor-pointer" data-i="Isi paket, batasan dan biaya|Package, limits and costs">Package, limits and costs</summary><div id="compareFacts"></div><dl class="buyer-guide">
       <dt data-i="Template|Template">Template</dt><dd data-i="Salin dan atur sendiri jika fitur standar sesuai.|Copy and configure it yourself if the standard features fit.">Copy and configure it yourself if the standard features fit.</dd>
@@ -263,7 +264,9 @@ function refreshProductIcons(){try{if(window.lucide&&typeof window.lucide.create
 const decisions=new WeakMap()
 function renderComparison(){
   const list=ALL.filter(matches).slice(0,6),box=$('#productCompare')
-  box.hidden=!loaded||loadError||list.length<2
+  box.setAttribute("aria-busy",String(!loaded))
+  box.hidden=loaded&&(loadError||list.length<2)
+  if(!loaded)return
   if(box.hidden)return
   const renderer=window.ZLProductPages
   const cards=list.map(p=>{

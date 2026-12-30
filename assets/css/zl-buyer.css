@@ -32,3 +32,6 @@
  .pd-summary .pd-prices>div{padding:9px 6px}
  .pd-summary .pd-prices strong{font-size:clamp(1rem,5vw,1.2rem)}
 }
+#productCompare[aria-busy=true] #compareBody::before,#productCompare[aria-busy=true] #compareBody::after{content:"";background:#f0f6ff;min-height:12rem;border-radius:.9rem}
+#productCompare[aria-busy=true] details{visibility:hidden}
+@media(max-width:640px){#catChips{min-height:2.5rem}#productCompare[aria-busy=true] #compareBody::before,#productCompare[aria-busy=true] #compareBody::after{min-height:14rem}}
