@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+ <defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#162957"/><stop offset="1" stop-color="#075665"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" opacity=".07"/></pattern>
+ </defs>
+ <rect width="960" height="540" fill="url(#bg)"/><rect width="960" height="540" fill="url(#grid)"/>
+ <path d="M313 270H462M585 103H490Q462 103 462 131V409Q462 437 490 437H585M462 270H585" stroke="#bcd9ff" stroke-width="9" fill="none"/>
+ <rect x="60" y="175" width="280" height="190" rx="32" fill="#e9f2ff"/>
+ <g fill="#11234a" font-family="sans-serif" font-weight="700" font-size="52">
+  <text x="106" y="288">100 kg</text>
+  <rect x="554" y="40" width="350" height="126" rx="26" fill="#86f4d1"/><text x="684" y="121">90 kg</text>
+  <rect x="554" y="207" width="350" height="126" rx="26" fill="#ffbaa9"/><text x="684" y="288">6 kg</text>
+  <rect x="554" y="374" width="350" height="126" rx="26" fill="#ffe39a"/><text x="684" y="455">4 kg</text>
+  <path d="m593 104 17 17 34-40M599 250l40 40m0-40-40 40" stroke="#11234a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="600" y="458" font-size="62">?</text>
+ </g>
+</svg>

@@ -35,11 +35,11 @@ export function buyerPage(html,route,lang){
  const wrap=s=>'<!--buyer-->'+s+'<!--endbuyer-->'
  const key=route.split('/')[2],row=examples[key]
  if(!row)return html
- const card=(label,copy)=>'<article class="card"><h3>'+t(label)+'</h3><p>'+t(copy)+'</p></article>'
+ const card=(label,copy,extra='')=>'<article class="card"><h3>'+t(label)+'</h3><p>'+t(copy)+extra+'</p></article>'
  const link=(href,label)=>'<a style="text-decoration:underline;font-weight:700" href="'+prefix+href+'">'+t(label)+' ↗</a>'
  const choices=key==='business-systems'?'<p>'+link('/products/','Template|Template')+' '+t('untuk alur standar. Bantuan pemasangan mengikuti paket. Untuk proses khusus, petakan kebutuhan bersama tim.|for standard workflows. Setup help depends on the package. For custom workflows, map requirements with the team.')+'</p>':''
  const panel='<div class="buyer-scope" style="margin-bottom:20px"><div class="intro"><h2>'+t('Apa yang memengaruhi biaya?|What affects the cost?')+'</h2><p>'+t('Contoh untuk diskusi. Pastikan rincian dalam penawaran sebelum mulai.|Examples for discussion. Confirm the scope in the proposal before starting.')+'</p></div><div class="grid two">'+
-  card('Contoh sederhana|Simple example',row[0])+card('Contoh lebih kompleks|More complex example',row[1])+card('Pekerjaan awal|Initial work',row[2])+card('Biaya berjalan yang perlu dicek|Ongoing costs to check',row[3])+
+  card('Contoh sederhana|Simple example',row[0])+card('Contoh lebih kompleks|More complex example',row[1],(key==='business-systems'?' '+link('/insights/daily-production-yield/','Lihat cara menghitung yield produksi di Excel|Calculate production yield in Excel'):''))+card('Pekerjaan awal|Initial work',row[2])+card('Biaya berjalan yang perlu dicek|Ongoing costs to check',row[3])+
   '</div><div class="card" style="margin-top:16px"><h3>'+t('Dari diskusi hingga serah terima|From discovery to handover')+'</h3><p>'+t('Bahas kebutuhan → sepakati penawaran → terapkan dan uji → serah terima.|Discuss needs → agree on a proposal → implement and test → hand over.')+'</p><p>'+t(row[4])+'</p>'+choices+
   (key.startsWith('website')?link(key==='website-development'?'/services/website-redesign/':'/services/website-development/',key==='website-development'?'Sudah punya website? Lihat opsi desain ulang|Already have a site? Explore redesign':'Belum punya website? Lihat opsi pembuatan|No site yet? Explore a new build'):link('/gethelp/#advisor','Petakan alur kerja Anda|Map your workflow'))+'</div></div>'
  const marker='<section class="section" id="inquiry">'
