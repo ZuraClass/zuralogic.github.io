@@ -13,7 +13,7 @@ const context=vm.createContext({window:{}});
 for(const file of ['assets/js/locale.js','assets/js/product-pages.js','assets/js/insights-pages.js'])vm.runInContext(read(file),context,{filename:file});
 const L=context.window.ZLLocale,G=context.window.ZLProductPages,I=context.window.ZLInsights;
 const meta={
- '/':{title:'Zuralogic | Websites, Business Apps & Automation',description:'Zuralogic helps small businesses and enterprises build or redesign websites, develop apps for daily operations and automate routine work. Get a free consultation.'},
+ '/':{title:'Zuralogic | Digitalization Services for Business Optimization',description:'Zuralogic helps small businesses and enterprises build websites, develop apps for daily operations and automate routine work. Get a free consultation.'},
  '/services/':{title:'Website, Business Systems & Automation Services | Zuralogic',description:'Explore professional website development, website redesign, custom business systems and automation services from Zuralogic.',breadcrumb:'Services'},
  '/services/website-development/':{title:'Professional Website Development Services | Zuralogic',description:'Build a responsive business website, company profile or landing page with a practical SEO foundation and contact integrations.',breadcrumb:'Website development'},
  '/services/website-redesign/':{title:'Website Redesign & UI/UX Modernization | Zuralogic',description:'Refresh your business website with clearer navigation, responsive design and a plan to preserve important URLs and existing functionality.',breadcrumb:'Website redesign'},
