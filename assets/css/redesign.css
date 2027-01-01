@@ -1,0 +1,86 @@
+/* Only loaded by the bilingual website redesign service. */
+.rd-links{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 0;font-size:14px}
+.rd-links a,#redesign .rd-scope{color:#d7e9ff;text-decoration:underline;text-underline-offset:4px}
+#redesign{container-type:inline-size;scroll-margin-top:16px}
+#redesign h2{margin-bottom:6px;color:white}
+.rd-disclosure,.rd-reason{color:#d3def2;font-size:14px;line-height:1.5}
+.rd-disclosure{margin-bottom:15px}
+#redesign button,#rd-dialog button{font:inherit;cursor:pointer;min-height:44px}
+#redesign button{font-weight:700;font-size:14px;line-height:1.25}
+#redesign .lab-tabs button{min-width:0;padding:5px 1px}
+#redesign .lab-tabs [aria-pressed=true]{color:#081930;background:#8bf1de;border-color:#8bf1de}
+.rd-sector{display:flex;gap:16px;margin-bottom:12px}
+#redesign .rd-sector button{color:#bcceea;background:transparent;padding:0 2px;border:0;border-bottom:3px solid transparent}
+#redesign .rd-sector [aria-pressed=true]{border-color:#84edff;color:white}
+#redesign .rd-open{width:100%;border:1px solid #9fb5d4;background:transparent;color:white;border-radius:10px;margin-top:14px}
+#redesign button:hover{filter:brightness(1.14);text-decoration:underline}
+#redesign :focus-visible,.rd-links a:focus-visible,.hero .actions a:focus-visible{outline:3px solid #ffcd65;outline-offset:3px}
+#redesign.rd-ready h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#redesign h3{margin:12px 0}
+.rd-reason{margin-top:10px}
+#redesign:not(.rd-ready) .rd-reason{margin-bottom:24px}
+#redesign .rd-scene{height:clamp(288px,72cqw,358px);font-size:14px;line-height:1.35;padding:16px;border:1px solid #ffffff42;justify-content:space-between}
+.rd-scene .rd-mast,.rd-pitch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rd-mast b{font-size:18px;letter-spacing:-.04em}
+.rd-mast span,.rd-list,.rd-foot{font-size:13px}
+.rd-list{text-align:center;border-top:1px solid;padding:9px 0 0;font-weight:700}
+.rd-scene img{display:block;object-fit:contain;max-width:100%;height:auto}
+#redesign .old{background:white;color:#253049;align-items:center;text-align:center;font-family:Arial,sans-serif}
+.old .rd-mast{width:100%;background:#813711;color:white;padding:7px 10px}
+.old img{width:28%;max-height:30%}
+.old .rd-list{width:100%;border-color:#bac4cc}
+.old .rd-welcome{font:bold 18px Georgia,serif}
+[data-example=workshop] .old .rd-mast{background:#17405b}
+[data-example=workshop] .old{background:#edf3f6}
+#redesign .fresh{background:#fff4da;color:#70260b}
+.fresh .rd-mast b,.fresh strong{font-family:Georgia,serif;font-weight:700}
+.rd-pitch strong{display:block;font-size:clamp(23px,6.8cqw,36px);line-height:1.04;letter-spacing:-.04em}
+.rd-pitch span{display:block;margin:10px 0;font-size:14px}
+.rd-pitch b{display:inline-block;padding:8px 12px;background:#943211;color:white;border-radius:20px;font-size:13px}
+.rd-pitch img{width:42%;flex:none}
+.fresh .rd-list{border-color:#c09472}
+#redesign [data-example=workshop] .fresh{background:linear-gradient(120deg,#061f33,#103e51);color:#f1fcff}
+[data-example=workshop] .fresh .rd-mast b{letter-spacing:.15em;color:#76f8e8;font-family:Inter,sans-serif}
+[data-example=workshop] .rd-pitch{flex-direction:row-reverse}
+[data-example=workshop] .rd-pitch strong{font-family:Inter,sans-serif}
+[data-example=workshop] .rd-pitch b{border-radius:3px;background:#80f2dd;color:#0b2636}
+[data-example=workshop] .fresh .rd-list{color:#92fff0;border-color:#47818e}
+#redesign .rd-checks{padding:20px;font-size:15px;line-height:1.55;justify-content:center;margin-bottom:12px}
+.rd-checks ol{padding-left:22px;margin-bottom:0}
+.rd-checks li+li{margin-top:8px}
+#rd-dialog{width:min(94vw,500px);max-height:90vh;max-height:90dvh;padding:24px;border:0;border-radius:21px;background:white;color:#102445;line-height:1.42;font-size:15px;overflow:auto;overscroll-behavior:contain}
+#rd-dialog::backdrop{background:#04162aca}
+#rd-dialog h2{font-size:23px;margin:6px 40px 10px 0}
+#rd-dialog p{color:#354664;margin:0 0 15px;font-size:15px}
+#rd-close{position:absolute;right:12px;top:12px;width:44px;border:0;border-radius:50%;background:#edf2fa;color:#152541}
+#rd-dialog label,#rd-dialog strong{display:block;font-weight:700}
+#rd-dialog select,#rd-dialog textarea{display:block;width:100%;padding:10px;border:1px solid #647591;background:white;color:#102445;border-radius:9px;font:inherit;font-size:16px;margin:6px 0}
+#rd-dialog select{white-space:normal}
+#rd-dialog .rd-tick{display:flex;font-weight:500;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer;margin:10px 0;padding:6px 0}
+.rd-tick input{width:20px;height:20px;margin:0;flex:none}
+#rd-field{margin-bottom:16px}
+#rd-preview{white-space:pre-line;overflow-wrap:anywhere;border-radius:10px;padding:14px;background:#eef4ff;margin-top:6px}
+#rd-dialog small{display:block;font-size:13px;color:#415574;margin-top:7px}
+#rd-error{color:#9a1c22;font-weight:600}
+#rd-dialog #rd-next{width:100%;background:#1639b2;color:white;font-weight:bold}
+#rd-dialog #rd-next:disabled{background:#e1e7ef;color:#45566c;cursor:default}
+#rd-dialog :focus-visible{outline:3px solid #1639b2;outline-offset:2px}
+@container(max-width:380px){
+ #redesign .rd-scene{padding:11px;height:320px}
+ .rd-pitch img{width:33%}
+ .old .rd-mast{display:block}
+ .old .rd-mast span{display:block}
+ .rd-mast b{font-size:16px}
+ .rd-pitch b{padding:7px 9px}
+ #redesign button{font-size:13px}
+}
+@media(max-width:600px){
+ .hero .actions .btn{width:100%}
+ #rd-dialog{padding:17px}
+ .rd-links{gap:12px}
+}
+/* Avoid inert stage buttons when the shared tab script is unavailable. */
+#redesign:not(.rd-ready):not(:has([data-demo-panel][hidden])) .lab-tabs{display:none}
+#redesign [data-demo-panel]:has(.rd-scene){min-height:calc(clamp(288px,72cqw,358px) + 73px)}
+#rd-dialog #rd-close{font-size:24px}
+@media(prefers-reduced-motion:reduce){html:has(#redesign){scroll-behavior:auto}}

@@ -1,3 +1,4 @@
+import {redesign} from './redesign.mjs';
 import {helpNavigation} from './help-navigation.mjs';
 import {helpPages} from "./help-pages.mjs";
 // Run from repository root: node scripts/sync-locales.mjs
@@ -55,6 +56,7 @@ for(const route of L.core){
  const source=helpNavigation(stripBuyer(read(file)));
  const local=(html,lang)=>{
   const page=buyerPage(html,route,lang);
+  if(route==='/services/website-redesign/')return redesign(page,lang);
   return route==='/products/'?G.catalogIndex(page,data.products,lang):page;
  };
  outputs.set(file,local(L.variant(source,route,'id',{},routes),'id'));
