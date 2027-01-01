@@ -1,3 +1,4 @@
+import {businessStudio} from './business-studio.mjs';
 import {redesign} from './redesign.mjs';
 import {helpNavigation} from './help-navigation.mjs';
 import {helpPages} from "./help-pages.mjs";
@@ -56,6 +57,7 @@ for(const route of L.core){
  const source=helpNavigation(stripBuyer(read(file)));
  const local=(html,lang)=>{
   const page=buyerPage(html,route,lang);
+  if(route==='/services/business-systems/')return businessStudio(page,lang,data.products);
   if(route==='/services/website-redesign/')return redesign(page,lang);
   return route==='/products/'?G.catalogIndex(page,data.products,lang):page;
  };
