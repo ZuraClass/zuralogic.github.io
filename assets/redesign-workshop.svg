@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#59b3c9" opacity=".22"/></pattern>
+<linearGradient id="steel"><stop stop-color="#527483"/><stop offset=".16" stop-color="#e6f6fb"/><stop offset=".35" stop-color="#839da8"/><stop offset=".7" stop-color="#314f64"/><stop offset=".91" stop-color="#99b6c1"/><stop offset="1" stop-color="#324b63"/></linearGradient>
+<linearGradient id="surface" x2=".95" y2=".44"><stop stop-color="#7098b1"/><stop offset=".36" stop-color="#effbff"/><stop offset=".77" stop-color="#89aabc"/><stop offset="1" stop-color="#d0e2eb"/></linearGradient>
+<g id="flange">
+<path d="M-160 0v42a160 92 0 0 0 320 0V0" fill="url(#steel)" stroke="#183853"/>
+<ellipse rx="160" ry="92" fill="url(#surface)" stroke="#eefaff" stroke-width="2"/>
+<ellipse rx="93" ry="54" fill="#13354d" stroke="#90aebe" stroke-width="4"/>
+<path d="M-93 0a93 54 0 0 1 186 0l-5 17a93 54 0 0 0-176 0" fill="url(#steel)"/>
+<g fill="#112e45" stroke="#d4edf6" stroke-width="2">
+<ellipse cx="-128" rx="13" ry="8"/><ellipse cx="128" rx="13" ry="8"/><ellipse cy="74" rx="13" ry="8"/><ellipse cy="-74" rx="13" ry="8"/>
+<ellipse cx="90" cy="52" rx="13" ry="8"/><ellipse cx="-90" cy="52" rx="13" ry="8"/><ellipse cx="90" cy="-52" rx="13" ry="8"/><ellipse cx="-90" cy="-52" rx="13" ry="8"/></g></g>
+</defs>
+<path fill="#0b263b" d="M0 0h500v430H0z"/><path fill="url(#grid)" d="M0 0h500v430H0z"/>
+<g stroke="#66ead9" stroke-width="1.5" fill="none"><path d="M90 129V32m320 97V32M90 42H410M83 49l14-14m306 14 14-14M416 133h50m-50 174h50m-12-174v174m-7-167 14-14m-14 188 14-14"/><path stroke-dasharray="6 5" d="M250 8V422M19 222H483"/></g>
+<use href="#flange" x="250" y="265"/>
+<g stroke="#50ebcf" stroke-width="2" fill="none" stroke-dasharray="5 5"><path d="M122 140V265M378 140V265M160 186V317M340 186V317M250 208V339"/></g>
+<use href="#flange" x="250" y="134"/>
+<g fill="#65f3dd" font-family="monospace" font-size="15"><text x="17" y="28">FIG. 01</text><text x="19" y="409">+ ──── +</text><text x="389" y="409">AXIS / Z</text></g>
+</svg>

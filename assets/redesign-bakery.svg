@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430">
+<defs>
+<pattern id="check" width="38" height="38" patternUnits="userSpaceOnUse"><path fill="#e88049" fill-opacity=".19" d="M0 0H19V38H0ZM19 0H38V19H19Z"/></pattern>
+<radialGradient id="bread" cx=".45" cy=".26" r=".73"><stop stop-color="#ffd982"/><stop offset=".62" stop-color="#df792a"/><stop offset=".83" stop-color="#b94a18"/><stop offset="1" stop-color="#76270e"/></radialGradient>
+<linearGradient id="score" x2=".3" y2="1"><stop stop-color="#81311b"/><stop offset=".42" stop-color="#f7be62"/><stop offset="1" stop-color="#ffeaba"/></linearGradient>
+<path id="cut" d="M-36-76Q-60-21-6 49Q-16 3-36-76" fill="url(#score)" stroke="#973412" stroke-width="3"/>
+<path id="seed" d="M0 0q11 2 10 7Q2 8 0 0" fill="#fff1b6"/>
+<g id="bunch"><use href="#seed"/><use href="#seed" transform="translate(18 14) rotate(-60)"/><use href="#seed" transform="translate(-2 22) rotate(25)"/></g>
+<g id="leaf"><path d="M0 0Q85-23 116-106Q28-94 0 0" fill="#426141"/><path d="M0 0L94-83" fill="none" stroke="#cad377" stroke-width="3"/></g>
+</defs>
+<path fill="#ffd29d" d="M0 0h500v430H0z"/><path fill="url(#check)" d="M0 0h500v430H0z"/>
+<circle cx="249" cy="238" r="182" fill="#a64c25" opacity=".25"/><circle cx="240" cy="216" r="181" fill="#fffcdf"/><circle cx="240" cy="216" r="164" fill="#ffe9c2" stroke="#cc5a2b" stroke-width="3"/>
+<g transform="translate(240 213) rotate(-28)">
+<ellipse rx="179" ry="106" cy="23" fill="#823111" opacity=".35"/>
+<ellipse rx="180" ry="110" fill="url(#bread)" stroke="#7a2f18" stroke-width="5"/>
+<use href="#cut" transform="translate(-65 6) scale(.8)"/><use href="#cut" transform="translate(-7 -5) scale(1.12)"/><use href="#cut" transform="translate(61 -4)"/><use href="#cut" transform="translate(115 0) scale(.73)"/>
+<use href="#bunch" x="-139" y="-27"/><use href="#bunch" x="-91" y="39"/><use href="#bunch" x="3" y="-76"/><use href="#bunch" x="61" y="36"/><use href="#bunch" x="127" y="-26"/><use href="#bunch" x="34" y="-5"/><use href="#bunch" x="-29" y="57"/>
+</g>
+<use href="#leaf" transform="translate(307 349) rotate(5)"/><use href="#leaf" transform="translate(307 349) rotate(47) scale(.89)"/>
+<path fill="#aa391a" d="M66 49l6 26 23 9-23 6-6 28-7-27-25-7 25-8ZM427 44l6 18 19 6-19 5-6 20-6-20-17-5 17-6Z"/>
+</svg>
