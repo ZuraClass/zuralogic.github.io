@@ -23,8 +23,8 @@
   }
   function production([raw,good,reject]){
     const gap = raw-good-reject;
-    if(!raw) return {bad:[0],error:t('Masukkan bahan lebih dari 0 kg.','Enter more than 0 kg of material.')};
-    if(gap<0) return {bad:[0,1,2],error:t('Hasil baik dan ditolak melebihi bahan sebesar ','Outputs exceed input by ')+n(-gap/100)+' kg. '+t('Periksa berat dan satuan.','Check weights and units.')};
+    if(!raw) return {bad:[0],error:t('Berat bahan baku harus lebih dari 0 kg.','Enter more than 0 kg of material.')};
+    if(gap<0) return {bad:[0,1,2],error:t('Total berat produk melebihi berat bahan baku sebanyak ','Outputs exceed input by ')+n(-gap/100)+' kg. '+t('Periksa kembali angkanya. Gunakan kg untuk semua berat.','Check weights and units.')};
     const bar = node('div','');
     bar.className='bs-bar';
     for(const part of [good,reject,gap]){
@@ -33,33 +33,33 @@
       bar.append(segment);
     }
     const kg = x => n(x/100)+' kg';
-    return [row(kg(raw)+t(' bahan → Hasil baik (%)',' input → Yield'),percent(good,raw)),bar,
-      row(t('Hasil baik','Good output'),kg(good)),
-      row(t('Ditolak','Rejected'),kg(reject)+' · '+percent(reject,raw)),
-      row(t('Belum tercatat','Unaccounted'),kg(gap)),
-      node('small',gap?t('Periksa sisa bahan atau catatan yang terlewat.','Check for leftover material or missing entries.'):t('Berat cocok. Bandingkan hasil antarshift.','Mass balances. Compare shifts.'))];
+    return [row(kg(raw)+t(' → Produk baik (%)',' input → Yield'),percent(good,raw)),bar,
+      row(t('Berat produk baik','Good output'),kg(good)),
+      row(t('Produk ditolak','Rejected'),kg(reject)+' · '+percent(reject,raw)),
+      row(t('Selisih yang belum tercatat','Unaccounted'),kg(gap)),
+      node('small',gap?t('Cek apakah ada bahan tersisa atau hasil produksi yang belum dicatat.','Check for leftover material or missing entries.'):t('Semua bahan sudah tercatat. Coba bandingkan hasilnya dengan shift lain.','Mass balances. Compare shifts.'))];
   }
   function inventory([start,received,issued,count,min]){
     const stock=start+received-issued;
-    if(stock<0) return {bad:[2],error:t('Barang keluar maksimal ','Maximum issue is ')+n(start+received)+'.'};
+    if(stock<0) return {bad:[2],error:t('Barang keluar tidak boleh melebihi jumlah yang tersedia, yaitu ','Maximum issue is ')+n(start+received)+'.'};
     const delta=count-stock;
-    return [row(t('Stok buku','Book stock'),n(stock)),
-      row(t('Mutasi','Movements'),n(start)+' + '+n(received)+' − '+n(issued)),
-      row(t('Fisik − buku','Physical − book'),(delta>0?'+':'')+n(delta)),
-      node('small',(delta?t('Cek selisih dulu. ','Check the discrepancy first. '):'')+
-        (stock<=min?t('Stok buku rendah. Tinjau pemesanan.','Low book stock. Review replenishment.'):t('Stok buku di atas batas pesan.','Book stock exceeds the reorder level.')))];
+    return [row(t('Stok sesuai catatan','Book stock'),n(stock)),
+      row(t('Awal + masuk − keluar','Movements'),n(start)+' + '+n(received)+' − '+n(issued)),
+      row(t('Selisih (fisik − catatan)','Physical − book'),(delta>0?'+':'')+n(delta)),
+      node('small',(delta?t('Cek dulu selisihnya dengan menghitung ulang stok fisik. ','Check the discrepancy first. '):'')+
+        (stock<=min?t('Stok tercatat sudah rendah. Periksa apakah perlu memesan lagi.','Low book stock. Review replenishment.'):t('Stok tercatat masih di atas batas pesan ulang.','Book stock exceeds the reorder level.')))];
   }
   function sales([a,p,b,q]){
-    if(a>12 || b>8) return {bad:[...(a>12?[0]:[]),...(b>8?[2]:[])],error:t('Jumlah melebihi stok. Maksimal 12 kopi dan 8 teh.','Quantity exceeds stock. Maximum 12 coffee and 8 tea.')};
-    return [row(t('Total contoh','Sample total'),money(a*p+b*q)),
+    if(a>12 || b>8) return {bad:[...(a>12?[0]:[]),...(b>8?[2]:[])],error:t('Jumlah yang dijual melebihi stok. Tersedia 12 bungkus kopi dan 8 bungkus teh.','Quantity exceeds stock. Maximum 12 coffee and 8 tea.')};
+    return [row(t('Total belanja','Sample total'),money(a*p+b*q)),
       row(t('Kopi × ','Coffee × ')+a,money(a*p)),row(t('Teh × ','Tea × ')+b,money(b*q)),
-      node('small',t('Terjual ','Sold ')+(a+b)+t(' · Sisa kopi ',' · Coffee left ')+(12-a)+t(', teh ',', tea ')+(8-b))];
+      node('small',t('Jumlah terjual: ','Sold ')+(a+b)+t(' · Sisa stok: kopi ',' · Coffee left ')+(12-a)+t(', teh ',', tea ')+(8-b))];
   }
   function inspection(values){
     const actions=[t('Periksa kebersihan filter.','Check filter cleanliness.'),t('Minta teknisi memeriksa keausan sabuk.','Ask a technician to check belt wear.'),t('Tinjau jadwal pelumasan.','Review lubrication schedule.')].filter((_,i)=>values[i]!=='ok');
-    return [row(t('Perlu ditinjau','Needs review'),actions.length+' / 3'),
+    return [row(t('Perlu dicek','Needs review'),actions.length+' / 3'),
       ...actions.map(action=>node('div','• '+action)),
-      node('small',actions.length?t('Tentukan penanggung jawab dan cek ulang.','Assign an owner and recheck.'):t('Tidak ada temuan contoh. Jadwalkan pemeriksaan berikutnya.','No sample findings. Schedule the next check.'))];
+      node('small',actions.length?t('Tunjuk petugas untuk menindaklanjuti temuan, lalu periksa kembali.','Assign an owner and recheck.'):t('Tidak ada bagian yang ditandai. Jadwalkan pemeriksaan berikutnya.','No sample findings. Schedule the next check.'))];
   }
   const dialog=el('dialog'), topic=el('topic'), ok=el('ok'), send=el('send'), preview=el('preview');
   const target=new URL(el('direct').href);
@@ -104,7 +104,7 @@
         if(!pattern.test(value)) bad.push(j);
         return i===0?Math.round(Number(value.replace(',','.'))*100):Number(value);
       });
-      const out=bad.length?{bad,error:i===0?t('Isi 0–999999,99 kg. Maksimal dua desimal.','Enter 0–999999.99 kg with at most two decimals.'):t('Isi angka bulat sesuai batas, tanpa pemisah.','Enter whole numbers within limits, without separators.')}:calculate(values);
+      const out=bad.length?{bad,error:i===0?t('Masukkan berat dari 0 sampai 999.999,99 kg tanpa pemisah ribuan. Gunakan maksimal dua angka di belakang koma.','Enter 0–999999.99 kg with at most two decimals.'):t('Masukkan angka sesuai batas di atas, tanpa titik, koma, atau tanda minus.','Enter whole numbers within limits, without separators.')}:calculate(values);
       inputs.forEach((input,j)=>input.setAttribute('aria-invalid',String(!!out.bad?.includes(j))));
       error.hidden=!out.error;
       error.textContent=out.error||'';

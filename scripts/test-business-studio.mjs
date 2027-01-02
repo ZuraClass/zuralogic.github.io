@@ -72,8 +72,8 @@ for(const lang of ['id','en']){
   }
   testing=true
   await check();await matches(/90%/);await matches(/10%/);await matches(/\n0 kg/)
-  assert.equal(await l('#demo-0 h3').innerText(),lang==='id'?'Hasil satu proses produksi':'Batch yield')
-  assert((await result()).includes(lang==='id'?'100 kg bahan → Hasil baik (%)':'100 kg input → Yield'))
+  assert.equal(await l('#demo-0 h3').innerText(),lang==='id'?'Hasil produksi':'Batch yield')
+  assert((await result()).includes(lang==='id'?'100 kg → Produk baik (%)':'100 kg input → Yield'))
   assert(!/↗/.test(await l('.bs-products').textContent()+await l('#bs-send').textContent()))
   await capture('production','#business-studio')
   await fill('good',80);await matches(/80%/);await matches(/10 kg\n/)
@@ -91,7 +91,7 @@ for(const lang of ['id','en']){
   await capture('inventory','#business-studio')
   await fill('out',151);await invalid();await fill('out','0.1');await invalid()
   await fill('out',110);await matches(/rendah|Low/);await fill('out',109);await matches(/di atas|exceeds/)
-  await fill('actual',41);await matches(/book\n0|buku\n0/)
+  await fill('actual',41);await matches(/book\n0|catatan\)\n0/)
   await reset();await matches(/-2/)
   await choose(2);await matches(lang==='id'?/Rp68.000/:/IDR 68,000/)
   await capture('sales','#business-studio')
